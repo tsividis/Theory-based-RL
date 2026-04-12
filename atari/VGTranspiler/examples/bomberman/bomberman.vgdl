@@ -1,0 +1,97 @@
+Portals : game_type=BasicGame gravity=(0, 0) grid=True eos=(800, 800)
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+            Player:     shape=Square(40) 
+                        sprite=Image(avatar) 
+                        actionset=Orientation()
+                        controller=Keyboard()
+                        color=YELLOW
+                        score=RESOURCE(0, 100, 0)
+                        inv=INVENTORY(key)
+                        mass=60
+                        mask=2
+            Bomb:       shape=Square(40)
+                        sprite=Circle(20)
+                        actionset=Explode()
+                        controller=Timer(100)
+                        color=RED
+                        mass=60
+                        mask=0
+
+            Bullet:  
+                        shape=Square(40)
+                        sprite=Square(10)
+                        controller=Walker(UP)
+                        actionset=Projectile()
+                        color=YELLOW
+                        mass=60
+                        mask=0
+
+            NPC: color=GREEN
+				shape=Square(40)
+				sprite=Square(40)
+				actionset=OrientationNPC()
+				controller=Random(0.1, 20)
+				mass=60
+				mask=4
+
+		}
+
+        Wall {
+            Barrier: color=WHITE 
+                shape=Rect(40, 40) 
+                sprite=Rect(40, 40)
+                body=Static()
+                mask=7 
+            CrackBarrier: color=GREY 
+                shape=Rect(40, 40) 
+                sprite=Rect(40, 40)
+                body=Static()
+                mask=7 
+        }
+
+        Goal: color=ORANGE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+
+	ActionSets
+		Orientation {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+			SPACE +> PlaceObjectAccordingToOrientation(Bomb)
+		}
+
+        OrientationNPC {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+		}
+
+        Explode {
+            SPACE +> PlaceOnAllSides(Bullet), Kill()
+        }
+
+        Projectile {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+		}
+
+
+	Rules
+        GridOverlap(Bomb, Wall) > Kill(Bomb)
+        GridOverlap(Bullet, Barrier) > Kill(Bullet)
+        GridOverlap(Bullet, CrackBarrier) > Kill(CrackBarrier), Kill(Bullet)
+        GridOverlap(Bullet, NPC) > Kill(NPC), Kill(Bullet)
+        GridOverlap(Bullet, Player) > LoseGame()
+        GridOverlap(NPC, Player) > LoseGame()
+        GridOverlap(Player, Goal) > WinGame()
+
+        InstanceCount(Bomb, 1, =) > SwapActionSet(Player, OrientationNPC)
+        InstanceCount(Bomb, 0, =) > SwapActionSet(Player, Orientation)
+
+        PropertyEval(Bullet, age, 3, >) > Kill(Bullet)

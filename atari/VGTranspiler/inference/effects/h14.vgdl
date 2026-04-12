@@ -1,0 +1,48 @@
+H14 : game_type = BasicGame gravity=(0, -1000)
+	
+	Classes
+		Square : shape=SQUARE(20) {
+			Player : body=DYNAMIC()
+			 		 color=BLUE
+
+
+			KillBlock : body=STATIC()
+						color=GOLD
+
+			CreateBlock : body=STATIC()
+						  color=RED
+
+			PortalEnter : body=STATIC()
+						  color=YELLOW
+
+			PortalExit : body=STATIC()
+						 color=ORANGE
+
+			ColorBlock : body=STATIC()
+						 color=GREEN
+
+			SpawnTrigger : body=STATIC()
+						   color=FUCHSIA
+
+			SpawnPoint   : body=STATIC()
+						   color=LIGHTGREY
+
+			KillCondition : body=STATIC()
+							color=GREY
+
+			SpawnBlock : body=DYNAMIC()
+						 color=BROWN
+
+			CloneBlock : body=DYNAMIC()
+						 color=CYAN
+
+			AdjacentBlock : body=DYNAMIC()
+							color=REDBROWN
+		}
+
+		Wall : shape=RECT(800, 20)
+			   body=STATIC()
+			   color=WHITE
+
+
+

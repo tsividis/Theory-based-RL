@@ -1,0 +1,92 @@
+Dodge : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+			Player : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=Grid()
+					 controller=EMPAgent()
+					 # controller=Keyboard()
+					 color=YELLOW
+					 score=RESOURCE(0, 100000, 0)
+					 mass=60
+					 mask=8 # (0b11)
+			GhostBlue    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=Grid()
+					 controller=ChaserController(Player)
+					 color=CYAN
+					 mass=60
+					 mask=2 # (0b01)
+			GhostRed    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=Grid()
+					 controller=ChaserController(Player)
+					 color=RED
+					 mass=60
+					 mask=3 # (0b01)
+		}
+		Inanimates:
+			body=Static()
+		{
+			Dots:
+				shape=Circle(5)
+				sprite=Circle(5)
+				color=WHITE
+				mask=0
+				elasticity=1
+
+			VerticalWall:
+				color=GRAY
+				shape=Rect(40, 520)
+				sprite=Rect(40, 520)
+				mask=15
+				elasticity=1
+
+			HorizontalWall:
+				color=GRAY2
+				shape=Rect(520, 40)
+				sprite=Rect(520, 40)
+				mask=15
+				elasticity=1
+
+			VerticalBarrier:
+				color=DARKGREY
+				shape=Rect(40, 80)
+				sprite=Rect(40, 80)
+				mask=15
+				elasticity=1
+
+			HorizontalBarrier:
+				color=GRAY3
+				shape=Rect(80, 40)
+				sprite=Rect(80, 40)
+				mask=15
+				elasticity=1
+
+			Center:
+				color=PURPLE
+				shape=Rect(120, 120)
+				sprite=Rect(120, 120)
+				mask=15
+				elasticity=1
+
+		}
+	ActionSets
+		Grid {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+		}
+
+	Rules
+		GridOverlap(Player, Dots) > IncrementAttribute(Player, score, 1)
+
+		GridOverlap(Player, Dots) > Kill(Dots)
+
+		GridOverlap(Player, GhostBlue) > Kill(Player), LoseGame()
+		GridOverlap(Player, GhostRed) > Kill(Player), LoseGame()
+
+		InstanceCount(Dots, 0, =) > WinGame()

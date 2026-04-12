@@ -1,0 +1,120 @@
+RealPortals : game_type=BasicGame gravity=(0, 0) grid=True eos=(800, 800)
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+            Player :    shape=Square(40) 
+                        sprite=Image(avatar) 
+                        actionset=OrientationRed()
+                        controller=Keyboard()
+                        color=YELLOW
+                        score=RESOURCE(0, 100, 0)
+                        inv=INVENTORY(key)
+                        mass=60
+                        mask=2
+
+            Bullet :    shape=Square(40)
+                        sprite=Circle(5)
+                        actionset=BulletWalk()
+                        controller=Walker(UP, 2)
+                        mass=60
+                        mask=0
+                        {
+                            BulletRed:  color=RED
+                            BulletBlue: color=BLUE
+                        }
+
+		}
+	  	Barrier: color=WHITE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=7 
+        Lock: color=GREY 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=7
+              grid=40
+        Portal:
+			  shape=Rect(40, 40) 
+			  sprite=Circle(20)
+			  body=Static()
+              mask=0
+        {
+            PortalRed:   color=RED
+            PortalBlue:  color=BLUE
+        } 
+        Weapon:
+            shape=Rect(10, 30)
+            sprite=Rect(10, 30)
+            body=Static()
+            mask=0
+        {
+            RedWeapon:  color=RED
+            BlueWeapon: color=BLUE
+        }
+        Water: color=BLUE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+        Goal: color=ORANGE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+        Key: color=BROWN
+			shape=Rect(40,40)
+			sprite=Rect(10,10)
+			body=Static()
+			mask=0
+
+	ActionSets
+        OrientationNothing {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+		}
+		OrientationRed {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+			SPACE +> PlaceObjectAccordingToOrientation(BulletRed)
+		}
+        OrientationBlue {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+			SPACE +> PlaceObjectAccordingToOrientation(BulletBlue)
+		}
+        Nothing {
+            SPACE +> Rotate(LEFT, 90)
+        }
+        BulletWalk {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+		}
+        Projectile {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+		}
+
+	Rules
+        GridOverlap(Player, Water) > LoseGame()
+
+        GridOverlap(Player, RedWeapon) > SwapActionSet(Player, OrientationRed)
+        GridOverlap(Player, BlueWeapon) > SwapActionSet(Player, OrientationBlue)
+
+        GridOverlap(Bullet, Portal) > Kill(Bullet)
+
+        GridOverlap(BulletRed, Barrier) > Spawn(Barrier, PortalRed), KillAll(PortalRed), Spawn(PortalRed, Barrier), Kill(Barrier), Kill(BulletRed)
+        GridOverlap(BulletBlue, Barrier) > Spawn(Barrier, PortalBlue), KillAll(PortalBlue), Spawn(PortalBlue, Barrier), Kill(Barrier), Kill(BulletBlue)
+
+        GridOverlap(Player, PortalRed) & InstanceCount(PortalBlue, 1, =) > Teleport(Player, PortalBlue)
+        GridOverlap(Player, PortalRed) & InstanceCount(PortalBlue, 1, <) > LoseGame()
+
+		GridOverlap(Player, Key) > Kill(Key), SetAttribute(Player,inv,key)
+		GridAdjacent(Player, Lock) & InventoryEval(Player, inv, key, 1) > Kill(Lock)
+
+        GridOverlap(Player, Goal) > WinGame()

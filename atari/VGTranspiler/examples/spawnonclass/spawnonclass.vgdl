@@ -1,0 +1,72 @@
+SpawnOnClass: game_type = BasicGame gravity = (0, 0)
+    Classes
+        GridMover: body = Dynamic()
+        {
+            Player: shape = Square(40)
+            sprite = Square(40)
+            actionset = Grid()
+            controller = Keyboard()
+            color = BLUE
+            score = RESOURCE(0, 100, 0)
+            mass = 60
+            mask = 4
+
+            NPC: color = YELLOW
+            shape = Square(40)
+            sprite = Square(40)
+            actionset = Grid()
+            controller = Random()
+            mass = 60
+            mask = 4
+
+            NPC2: color = ORANGE
+            shape = Square(40)
+            sprite = Square(40)
+            actionset = Grid()
+            controller = Random()
+            mass = 60
+            mask = 4
+
+        }
+        Barrier: color = WHITE
+            shape = Rect(40, 40)
+            sprite = Rect(40, 40)
+            body = Static()
+            mask = 7  # something to do with whether they can overlap
+
+        Button: color = RED
+            shape = Rect(40, 40)
+            sprite = Rect(40, 40)
+            body = Static()
+            mask = 4
+
+        Source: color = PINK
+            shape = Rect(40, 40)
+            sprite = Rect(40, 40)
+            body = Static()
+            mask = 4
+
+        Goal: color = GREEN
+            shape = Rect(40, 40)
+            sprite = Rect(40, 40)
+            body = Static()
+            mask = 2
+
+    ActionSets
+        Grid {
+            LEFT +> GridMove(-40, 0)
+            RIGHT +> GridMove(40, 0)
+            UP +> GridMove(0, 40)
+            DOWN +> GridMove(0, -40)
+            NONE +> GridMove(0, 0)
+        }
+
+    Rules
+    # still a little confused about freeze
+        LastMoveWasGrid(GridMover) > Freeze(GridMover, 40)
+        Adjacent(Player, Goal, 38) > IncrementAttribute(
+            Player, score, 1), QuitGame()
+        Adjacent(Player, NPC, 38) > QuitGame()
+            Adjacent(Player, NPC2, 38) > QuitGame()
+        Adjacent(NPC, Button, 38) > SpawnOnClass(NPC2, Source)
+        

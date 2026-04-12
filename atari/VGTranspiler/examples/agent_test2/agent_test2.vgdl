@@ -1,0 +1,43 @@
+Agenttest : game_type=BasicGame gravity=(0, 0)
+    Classes
+        Player : shape=Circle(20)
+                 sprite=Circle(20)
+                 body=Dynamic()
+                 actionset=Grid()
+                 controller=Agent()
+                 color=BLUE
+                 score=RESOURCE(0, 100, 0)
+                 elasticity=1
+                 mass=1
+                 mask=2
+
+       Blob: color=ORANGE
+           shape=Square(30)
+           sprite=Square(30)
+           body=Static()
+           elasticity=1
+           mask=4 # (0b11)
+
+       Blob2: color=PURPLE
+           shape=Square(30)
+           sprite=Square(30)
+           body=Static()
+           elasticity=1
+           mask=4 # (0b11)
+
+        Barrier: color=WHITE
+            shape=Square(40)
+            sprite=Square(40)
+            body=Static()
+            elasticity=1
+            mask=3 # (0b11)
+
+    ActionSets
+        Grid {
+            SPACE +> ApplyImpulse(-60,60)
+        }
+
+    Rules
+        Adjacent(Player, Barrier, 50) > Kill(Barrier)
+        Adjacent(Player, Blob, 50) > Teleport(Player, Blob2)
+        Adjacent(Player, Blob2, 50) > Kill(Blob2)

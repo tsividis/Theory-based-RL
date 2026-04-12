@@ -1,0 +1,81 @@
+Freeway : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+            Player :    shape=Square(40) 
+                        sprite=Square(40)
+                        actionset=Move()
+                        controller=Keyboard()
+                        color=BLUE
+                        mass=60
+                        mask=2
+						health=RESOURCE(0, 100, 0)
+			Ghost  :    shape=Square(40) 
+                        sprite=Square(40)
+                        actionset=Move()
+                        controller=Walker(DOWN, 2)
+                        color=WHITE
+                        mass=60
+                        mask=0
+		}
+
+		Wall:
+			grid=40
+			body=Static()
+			mask=7
+			shape=Square(40)
+			sprite=Square(40)
+		{
+			Barrier:
+				color=WHITE
+			Tree:
+				color=GREEN
+		}
+
+		Truck:
+			grid=40
+			body=Dynamic()
+			mask=7
+			shape=Square(40)
+			sprite=Square(40)
+			color=RED
+			mask=0
+		{
+			SlowTruckL:
+				actionset=Move()
+				controller=Walker(LEFT, 10)
+			FastTruckL:
+				actionset=Move()
+				controller=Walker(LEFT, 5)
+			SlowTruckR:
+				actionset=Move()
+				controller=Walker(RIGHT, 10)
+			FastTruckR:
+				actionset=Move()
+				controller=Walker(RIGHT, 5)
+		}
+
+		Goal: 
+			color=YELLOW 
+			shape=Rect(40, 40) 
+			sprite=Rect(40, 40)
+			body=Static()
+			mask=0
+        
+	ActionSets
+		Move {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+		}
+
+	Rules
+		GridOverlap(Goal, Player) > WinGame()
+		GridOverlap(Truck, Player) & InstanceCount(Ghost, 0, =) > SetAttribute(Player, mask, 0), Spawn(Ghost, Player), IncrementAttribute(Player, health, 1)
+		GridOverlap(Truck, Barrier) > HorizontalTeleport(Truck, 40)
+		InstanceCount(Ghost, 1, =) > Teleport(Player, Ghost)
+		GridAdjacent(Barrier, Ghost, DOWN) > SetAttribute(Player, mask, 2), Kill(Ghost)
+
+		PropertyEval(Player, health, 3, =) > LoseGame()

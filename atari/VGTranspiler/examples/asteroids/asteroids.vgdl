@@ -1,0 +1,95 @@
+Asteroids : game_type=BasicGame gravity=(0, 0)
+	Classes
+		Player : shape=Square(40) 
+				 sprite=Image(avatar)
+				 controller=Keyboard()
+				 actionset=Propel()
+				 body=Dynamic()
+				 color=WHITE
+				 mass=10
+				 drag=10
+				 angdamping=0.95
+				 mask=2
+		Bullet : shape=Circle(5)
+				 sprite=Circle(5)
+				 actionset=Bullet()
+				 controller=Walker(UP)
+				 body=Dynamic()
+				 color=RED
+				 mass=1
+				 mask=4
+
+		Barrier:
+			body=Kinematic()
+			sensor=True
+		{
+			VerticalBarrier:
+				shape=Rect(800, 10)
+				sprite=Rect(800, 10)
+				color=PURPLE
+				mask=3
+			HorizontalBarrier:
+				shape=Rect(10, 800)
+				sprite=Rect(10, 800)
+				color=BLUE
+				mask=3
+		}
+
+		Asteroid:
+			body=Dynamic()
+			actionset=Asteroid()
+			controller=Walker(UP)
+			mass=100
+		{
+			BigAsteroid:
+				shape=Circle(50)
+				sprite=Circle(50)
+				color=GREEN
+				mask=7
+
+			SmallAsteroid:
+				shape=Circle(25)
+				sprite=Circle(25)
+				color=ORANGE
+				mask=7
+
+			TinyAsteroid:
+				shape=Circle(10)
+				sprite=Circle(10)
+				color=RED
+				mask=7
+		}
+
+
+	ActionSets
+		Propel {
+			LEFT  > ApplyTorque(0.2) 
+			RIGHT > ApplyTorque(-0.2)
+			UP    > ApplyImpulse(30, 0)
+			SPACE >+ PlaceObjectAccordingToOrientation(Bullet)
+		}
+
+		Bullet {
+			UP > Move(500, 0)
+		}
+
+		Asteroid {
+			UP > Move(100, 0)
+		}
+
+	Rules
+		# Wrap around rules.
+		Collision(Player, VerticalBarrier) > VerticalTeleport(Player, 25), HorizontalTeleport(Player, 0)
+		Collision(Player, HorizontalBarrier) > HorizontalTeleport(Player, 25)
+		Collision(Asteroid, VerticalBarrier) > VerticalTeleport(Asteroid, 25)
+
+		# Asteroid Shooting.
+		Collision(Bullet, BigAsteroid) > Kill(Bullet), NoisySpawnWithin(BigAsteroid, SmallAsteroid), NoisySpawnWithin(BigAsteroid, SmallAsteroid), Kill(BigAsteroid)
+		Collision(Bullet, SmallAsteroid) > Kill(Bullet), NoisySpawnWithin(SmallAsteroid, TinyAsteroid), Kill(SmallAsteroid)
+		Collision(Bullet, TinyAsteroid) > Kill(Bullet), Kill(TinyAsteroid)
+
+		# Player death.
+		Collision(Player, Asteroid) > LoseGame()
+
+		# Win condition.
+		InstanceCount(Asteroid, 0, =) > WinGame()

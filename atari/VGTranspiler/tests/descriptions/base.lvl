@@ -1,0 +1,3 @@
+TestLevel : size=(800, 800) gravity=(0, -1000)
+	Instances
+		Character {(0, 10, 0)}

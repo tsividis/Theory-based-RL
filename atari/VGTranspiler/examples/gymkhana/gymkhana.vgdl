@@ -1,0 +1,130 @@
+Freeway : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+            Player :    shape=Square(40) 
+                        sprite=Square(40)
+                        actionset=Move()
+                        controller=Keyboard()
+                        color=ORANGE
+                        mass=60
+                        mask=2
+			Bat  :      shape=Square(40) 
+                        sprite=Square(40)
+                        actionset=Orientation()
+                        controller=Walker(UP, 2)
+                        color=GREY
+                        mass=60
+                        mask=0
+		}
+
+		PlayerSmooth :
+		            shape=Square(40) 
+					sprite=Square(40)
+					actionset=Move()
+					controller=Keyboard()
+					color=ORANGE
+					mass=60
+					mask=2
+					grid=40
+					relative=True
+					body=Dynamic()
+
+		Wall:
+			grid=40
+			body=Static()
+			mask=7
+			shape=Square(40)
+			sprite=Square(40)
+		{
+			Barrier:
+				color=WHITE
+			Tree:
+				color=GREEN
+		}
+
+		Launch:
+			shape=Square(40) 
+			sprite=Image(avatar)
+			color=BROWN
+			mask=0
+			body=Static()
+
+		Landing:
+			shape=Square(40) 
+			sprite=Square(40)
+			color=BROWN
+			mask=0
+			body=Static()
+
+		LogSpawner:
+			shape=Square(40)
+			sprite=Square(40)
+			color=PURPLE
+			mask=0
+			body=Static()
+			controller=Random(0.4, 1)
+			actionset=SpawnLog()
+
+		Log:
+			grid=1
+			body=Dynamic()
+			mask=7
+			shape=Square(40)
+			sprite=Square(40)
+			color=GREEN
+			mask=0
+			actionset=OrientationSlow()
+			controller=Walker(UP)
+
+		Goal: 
+			color=YELLOW 
+			shape=Rect(40, 40) 
+			sprite=Rect(40, 40)
+			body=Static()
+			mask=0
+		Water: 
+			color=BLUE 
+			shape=Rect(40, 40) 
+			sprite=Rect(40, 40)
+			body=Static()
+			mask=0
+			grid=40
+		Ground: 
+			color=BROWN 
+			shape=Rect(40, 40) 
+			sprite=Rect(40, 40)
+			body=Static()
+			mask=0
+			grid=40
+        
+	ActionSets
+		Move {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+		}
+		Orientation {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+		}
+		OrientationSlow {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 4)
+		}
+		SpawnLog {
+			UP +> PlaceObjectAccordingToOrientation(Log)
+		}
+
+	Rules
+		GridOverlap(Log, Player) > Spawn(PlayerSmooth, Player), Kill(Player)
+		GridOverlap(PlayerSmooth, Ground) > Spawn(Player, PlayerSmooth), Kill(PlayerSmooth)
+		GridOverlap(PlayerSmooth, Landing) > Spawn(Player, PlayerSmooth), Kill(PlayerSmooth)
+		GridOverlap(PlayerSmooth, Launch) > Spawn(Player, PlayerSmooth), Kill(PlayerSmooth)
+		GridOverlap(Log, PlayerSmooth) > PullWith(PlayerSmooth, Log) 
+		GridOverlap(Player, Launch) > Spawn(Bat, Player), ChangeOrientationAccordingToOtherOrientation(Bat, Launch), Kill(Player), Kill(Launch)
+		GridOverlap(Bat, Landing) > Spawn(Player, Bat), Kill(Bat)
+		GridOverlap(Log, Barrier) > Kill(Log)
+		GridOverlap(Log, Ground) > Kill(Log)
+		GridOverlap(Player, Water) & ~GridOverlap(Player, Log) > LoseGame()
+		GridOverlap(Player, Goal) > WinGame()

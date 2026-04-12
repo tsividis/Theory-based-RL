@@ -1,0 +1,88 @@
+ChainReaction: game_type=BasicGame gravity=(0, 0)
+
+	Classes
+		Projectiles:
+			body=Dynamic()
+		{
+			Ball:
+				# controller=Keyboard()
+				controller=Timer(1)
+				actionset=Drop()
+				shape=Circle(6)
+				sprite=Circle(6)
+				color=ORANGE
+				mass=.1 # NOTE: Arbitrary change of mass it was making the paddle go down. @juanpablo
+				mask=15
+				elasticity=1
+				maxvelocity=565.685
+		}
+		Characters:
+			body=Dynamic()
+		{
+			Player:
+				shape=Rect(120,20)
+				sprite=Rect(120,20)
+				actionset=Move()
+				#controller=Keyboard()
+				controller=EMPAgent()
+				color=BLUE
+				score=RESOURCE(0, 100, 0)
+				mass=60
+				mask=15
+				elasticity=1
+		}
+
+
+		Inanimates:
+			body=Static()
+		{
+			Block:
+				shape=Rect(42, 15)
+				sprite=Rect(42, 15)
+				color=YELLOW
+				mask=15
+				elasticity=1
+		  	Barrier:
+		  		color=WHITE
+				shape=Rect(40, 40)
+				sprite=Rect(40, 40)
+				mask=15
+				elasticity=1
+
+			BottomBarrier:
+				color=BLACK
+				shape=Rect(800, 20)
+				sprite=Rect(800, 20)
+				mask=15
+				elasticity=0
+
+			VerticalWall:
+				color=LIGHTGRAY
+				shape=Rect(20, 800)
+				sprite=Rect(20, 800)
+				mask=15
+				elasticity=1
+
+			HorizontalWall:
+				color=WHITE
+				shape=Rect(800, 20)
+				sprite=Rect(800, 20)
+				mask=15
+				elasticity=1
+		}
+
+	ActionSets
+
+		Move {
+			LEFT > Move(-3000, 0)
+			RIGHT > Move(3000, 0)
+			LEFT >+ SetVelocity(0, 0)
+			RIGHT >+ SetVelocity(0, 0)
+		}
+		Drop {
+			SPACE +> Move(-400,-400)
+		}
+
+	Rules
+		Collision(Block, Ball) > Kill(Block)
+		Collision(BottomBarrier, Ball) > LoseGame()

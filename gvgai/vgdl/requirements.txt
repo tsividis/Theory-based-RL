@@ -1,0 +1,12 @@
+scipy
+pybrain
+pathos
+numpy
+ipdb
+termcolor
+pygame
+gdata
+joblib
+psutil
+ffmpeg
+cloudpickle

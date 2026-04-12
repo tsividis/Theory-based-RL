@@ -1,0 +1,72 @@
+Gravity : game_type=BasicGame gravity=(0, -1000)
+	Classes
+		Player : body=Dynamic()
+				 shape=Rect(20, 40)
+		 		 controller=Keyboard()
+		 		 score=Resource(0, 10, 0)
+		 		 friction=1
+		 		 mass=10
+		 		 {
+		 		 	NormalPlayer: actionset=Movement() color=BLUE
+		 		 	FlyingPlayer: actionset=Flying() color=GREEN
+		 		 }
+
+		Floor: body=Static()
+			   shape=Rect(800, 30) 
+			   color=WHITE
+			   friction=1
+
+		Platform: body=Kinematic()
+				  shape=Rect(200, 10)
+				  friction=1
+				  color=(.7, .7, .7)
+
+		Goal : body=STATIC()
+			   shape=RECT(30, 50)
+			   color=(1, .84, 0)
+			   mask=0
+
+		Baddy : body=KINEMATIC()
+				shape=SQUARE(10)
+				color=RED
+				mask=0
+
+		WrapEntrance : body=STATIC()
+					   shape=SQUARE(20)
+					   color=CYAN
+
+		WrapExit     : body=STATIC()
+					   shape=SQUARE(20)
+					   color=ORANGE
+
+		PowerUp : body=STATIC()
+				  shape=CIRCLE(5) 
+				  mask=0
+			{
+				IFrames : color=YELLOW
+				Fly     : color=GREEN
+			}
+
+	
+	ActionSets
+		Movement {
+			LEFT  > Walk(-1), AirWalk(-.5)
+			RIGHT > Walk(1), AirWalk(.5)
+			SPACE    > Jump(10)
+			NONE  > Walk(0), AirWalk(0)
+		}
+
+		Flying {
+			LEFT > Walk(-1), AirWalk(-.5)
+			RIGHT > Walk(1), AirWalk(.5)
+			SPACE    > Move(0, 1)
+			NONE > Walk(0), AirWalk(0)
+		}
+
+	Rules
+		Distance(Player, Goal, 10, <) > WinGame()
+		Distance(Baddy, WrapEntrance, 10, <) > Teleport(Baddy, WrapExit)
+		Collision(Player, Baddy) > Kill(Player)
+		Collision(Player, IFrames) > Kill(PowerUp), SetAttribute(Player, color, YELLOW)
+		Collision(Player, Fly) > Kill(PowerUp), SpawnOnInstance(FlyingPlayer, Player), Kill(Player)
+

@@ -1,0 +1,21 @@
+Level
+	Instances
+		Player {
+			(0, 0, 0)
+		}
+
+        TopPlatform {
+            (-100, 100, 0)
+        }
+
+        TopSidePlatform {
+            (275, 100, 0)
+        }
+
+        Ladder {
+            (175, 25, 0)
+        }
+
+        BottomPlatform {
+            (0, -50, 0)
+        }

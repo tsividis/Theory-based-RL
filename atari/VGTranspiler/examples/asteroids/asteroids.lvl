@@ -1,0 +1,25 @@
+Level : gravity=(0,0)
+	Instances
+		Player {
+			(0, 0, 0)
+		}
+
+		VerticalBarrier {
+			(0, 400, 0)
+			(0, -400, 0)
+		}
+
+		HorizontalBarrier {
+			(400, 0, 0)
+			(-400, 0, 0)
+		}
+
+		BigAsteroid {
+			(-200, 0, 90)
+			(200, 30, 270)
+		}
+
+		SmallAsteroid {
+			(-10, 50, 90)
+			(20, -200, 90)
+		}

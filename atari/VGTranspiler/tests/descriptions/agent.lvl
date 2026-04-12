@@ -1,0 +1,24 @@
+Level1 : size=(800, 800) gravity=(0, -1000) fps=60
+	Instances 
+
+		Player {
+			(200, -80, 0)
+		}
+
+		KillCondition {(-160, -80, 0)}
+
+		KillBlock {(-80, 0, 0)}
+		CreateBlock {(80, 0, 0)}
+		PortalExit {(0, 80, 0)}
+		PortalEnter {(0, -60, 0)}
+
+		CloneBlock {(80, 80, 0)}
+		ColorBlock {(-80, 80, 0)}
+
+
+		SpawnTrigger {(-80, -80, 0)}
+		SpawnPoint   {(80, -80, 0)}
+
+		Wall {(0, -100, 0)}
+
+		AdjacentBlock {(280, -80, 0)}

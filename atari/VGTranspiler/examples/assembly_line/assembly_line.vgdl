@@ -1,0 +1,132 @@
+ChainReaction: game_type=BasicGame gravity=(0, 0) grid=True
+	
+	Classes
+
+		Characters:  
+			body=Dynamic()
+			grid=40
+		{
+			Player:  
+				shape=Square(40) 
+				sprite=Square(40) 
+				actionset=Grid()
+				controller=Keyboard()
+				color=BLUE
+				score=RESOURCE(0, 100, 0)
+				mass=60
+				mask=8
+		}
+		Projectiles: 
+			body=Dynamic()
+			grid=40
+		{
+			Potatoes:
+				shape=Square(40)
+				sprite=Square(40)
+				actionset=Projectile()
+				controller=Walker(UP) 
+				color=YELLOW
+				mass=60
+				mask=0
+			Hand:	 
+				shape=Square(40)
+				sprite=Square(40)
+				actionset=Timer()
+				controller=Timer(0) 
+				color=YELLOW
+				mass=60
+				mask=2
+			Bullet:  
+				shape=Square(40)
+				sprite=Square(40)
+				controller=Walker(UP)
+				actionset=Projectile()
+				color=ORANGE
+				mass=60
+				mask=0
+		}
+		Inanimates:
+			body=Static()
+			grid=40
+		{
+			Laser: 
+				color=GREY
+				controller=Walker(UP)
+				actionset=Laser()
+				shape=Rect(40,40)
+				sprite=Rect(40,40)
+				mask=2
+			PotatoLauncher: 
+				color=PURPLE
+				controller=Walker(UP)
+				actionset=PotatoLauncher()
+				shape=Rect(40,40)
+				sprite=Rect(40,40)
+				mask=2
+		  	Barrier:
+		  		color=WHITE 
+				shape=Rect(40, 40) 
+				sprite=Rect(40, 40)
+				mask=15
+			Door: 	
+				color=GREEN
+				shape=Rect(40,40)
+				sprite=Rect(40,40)
+				mask=2
+			TreadMill: 
+				color=RED
+				shape=Rect(40,40)
+				sprite=Rect(40,40)
+				mask=2
+		}
+
+	ActionSets
+
+		Grid {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+			SPACE +> PlaceObjectAccordingToOrientation(Hand)
+		}
+		GridWalk {
+			LEFT > GridMove(-5,0)
+			RIGHT > GridMove(5,0)
+			UP > GridMove(0,5)
+			DOWN > GridMove(0,-5)
+			NONE > GridMove(0,0)
+		}
+		GridRun {
+			LEFT > GridMove(-7,0)
+			RIGHT > GridMove(7,0)
+			UP > GridMove(0,7)
+			DOWN > GridMove(0,-7)
+			NONE > GridMove(0,0)
+		}
+		Timer {
+			SPACE +> Kill()
+		}
+		Laser {
+			UP +> PlaceObjectAccordingToOrientation(Bullet)
+		}
+		PotatoLauncher {
+			UP +> PlaceObjectAccordingToOrientation(Potatoes)
+		}
+		Projectile {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+		}
+
+	Rules
+		GridOverlap(Potatoes, Barrier) > Kill(Potatoes)
+		GridOverlap(Bullet, Barrier) > Kill(Bullet)
+		GridOverlap(Bullet, Laser) > Kill(Bullet)
+		GridOverlap(Bullet, TreadMill) > Kill(Bullet)
+		GridOverlap(Potatoes, Laser) > Kill(Potatoes)
+		GridOverlap(Hand, Laser) > ChangeOrientation(Laser, 90)
+		GridOverlap(Potatoes, TreadMill) > ChangeOrientationAccordingToOtherOrientation(Potatoes, TreadMill)
+		GridOverlap(Potatoes, Bullet) > ChangeOrientationAccordingToOtherOrientation(Potatoes, Bullet)
+		
+		GridOverlap(Potatoes, Door) > IncrementAttribute(Player, score, 1)
+
+		#PropertyEval(Player, score, 20, =) > WinGame()

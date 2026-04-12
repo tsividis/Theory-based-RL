@@ -1,0 +1,18 @@
+Level : gravity=(0, 0)
+	Instances
+		Player {
+			(-320, -160, 0)
+		}
+		HorizontalWall {
+			(-20,-280,0)
+			(-20,240,0)
+		}
+		VerticalWall {
+			(320, -20,0)
+			(-360,-20,0)
+		}
+		AlienSlowRight{
+		 (-320, 200, 0)
+		 (-240, 160, 0)
+		}
+

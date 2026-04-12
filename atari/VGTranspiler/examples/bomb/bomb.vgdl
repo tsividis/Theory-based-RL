@@ -1,0 +1,106 @@
+Portals : game_type=BasicGame gravity=(0, 0) grid=True eos=(800, 800)
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+            Player :    shape=Square(40) 
+                        sprite=Image(avatar) 
+                        actionset=Orientation()
+                        controller=Keyboard()
+                        color=YELLOW
+                        score=RESOURCE(0, 100, 0)
+                        inv=INVENTORY(key)
+                        mass=60
+                        mask=2
+
+            Bomb:       shape=Square(40)
+                        sprite=Square(40)
+                        actionset=Nothing()
+                        controller=Walker(UP)
+                        color=RED
+                        mass=60
+                        mask=0
+
+            Bullet:  
+                        shape=Square(40)
+                        sprite=Square(40)
+                        controller=Walker(UP)
+                        actionset=Projectile()
+                        color=ORANGE
+                        mass=60
+                        mask=0
+
+		}
+	  	Barrier: color=WHITE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=7 
+        Water: color=BLUE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+        Goal: color=ORANGE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+        Explodable: color=GREY 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+        Inanimates:
+			body=Static()
+			grid=40
+		{
+			Laser: 
+				color=GREY
+				controller=Walker(UP)
+				actionset=Laser()
+				shape=Rect(40,40)
+				sprite=Rect(40,40)
+				mask=2
+        }
+        Bullet:  
+				shape=Square(40)
+				sprite=Rect(40, 10)
+				controller=Walker(UP)
+				actionset=Projectile()
+				color=ORANGE
+				mass=60
+				mask=0
+                body=Dynamic()
+                grid=40
+	ActionSets
+		Orientation {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+			SPACE +> PlaceObjectAccordingToOrientation(Bomb)
+		}
+        Nothing {
+            SPACE +> Rotate(LEFT, 90)
+        }
+        BombWalk {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+		}
+        Laser {
+			UP +> PlaceObjectAccordingToOrientation(Bullet)
+		}
+        Projectile {
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+		}
+
+	Rules
+        GridOverlap(Player, Bomb) > ChangeOrientationAccordingToOtherOrientation(Bomb, Player), SwapActionSet(Bomb, BombWalk)
+        GridOverlap(Player, Water) > LoseGame()
+        GridOverlap(Bomb, Barrier) > Kill(Bomb)
+        GridOverlap(Bomb, Explodable) => Distance(Bomb, Water, 80, <=) > Kill(Water), Kill(Bomb)
+        GridOverlap(Bomb, Explodable) > Kill(Explodable)
+        GridOverlap(Bullet, Barrier) > Kill(Bullet)
+        GridOverlap(Bullet, Explodable) > Kill(Bullet)
+        GridOverlap(Bullet, Goal) > Kill(Bullet)
+        GridOverlap(Bomb, Bullet) > ChangeOrientationAccordingToOtherOrientation(Bomb, Bullet)
+        GridOverlap(Player, Goal) > WinGame()

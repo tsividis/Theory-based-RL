@@ -1,0 +1,29 @@
+Agenttest : game_type=BasicGame gravity=(0, 0)
+    Classes
+        Player : shape=Circle(20)
+                 sprite=Circle(20)
+                 body=Dynamic()
+                 actionset=Grid()
+                 controller=Agent()
+                 color=BLUE
+                 score=RESOURCE(0, 100, 0)
+                 elasticity=1
+                 mass=1
+                 mask=2
+
+        Barrier: color=WHITE 
+            shape=Square(40)
+            sprite=Square(40)
+            body=Static()
+            elasticity=1
+            mask=3 # (0b11)
+
+    ActionSets
+        Grid {
+            SPACE +> ApplyImpulse(-40,40)
+        }
+
+    Rules
+        Adjacent(Player, Barrier, 50) > Kill(Barrier)
+
+

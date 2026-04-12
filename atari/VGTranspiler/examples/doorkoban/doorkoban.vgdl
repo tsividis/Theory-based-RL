@@ -1,0 +1,88 @@
+Doorkoban : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+            Player:     shape=Square(40) 
+                        sprite=Image(avatar) 
+                        actionset=Orientation()
+                        controller=Keyboard()
+                        color=YELLOW
+                        score=RESOURCE(0, 100, 0)
+                        inv=INVENTORY(key)
+                        mass=40
+                        mask=2
+        }
+
+        Wall {
+            Barrier: color=WHITE 
+                shape=Rect(40, 40) 
+                sprite=Rect(40, 40)
+                body=Static()
+                mask=7 
+                grid=40
+            Door: color=PURPLE 
+                shape=Rect(40, 40) 
+                sprite=Rect(40, 40)
+                body=Static()
+                mask=7 
+                grid=40
+                {
+                    Door0
+                    Door1
+                    Door2
+                    Door3
+                }
+        }
+
+        Box:
+            color=GREY
+            shape=Square(40)
+            sprite=Square(40)
+            body=Dynamic()
+            mask=2
+            mass=1
+            grid=40
+        {
+            Box0
+            Box1
+            Box2
+            Box3
+        }
+
+        Hole:
+            color=BROWN
+            shape=Square(40)
+            sprite=Square(40)
+            body=Dynamic()
+            mask=0
+            mass=1
+            grid=40
+        {
+            Hole0
+            Hole1
+            Hole2
+            Hole3
+        }
+
+        Goal: color=ORANGE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+
+	ActionSets
+		Orientation {
+            LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+		}
+
+    Rules
+        GridOverlap(Box0, Hole0) > Kill(Box0), Kill(Door0)
+        GridOverlap(Box1, Hole1) > Kill(Box1), Kill(Door1)
+        GridOverlap(Box2, Hole2) > Kill(Box2), Kill(Door2)
+        GridOverlap(Box3, Hole3) > Kill(Box3), Kill(Door3)
+
+        GridOverlap(Player, Goal) > WinGame()

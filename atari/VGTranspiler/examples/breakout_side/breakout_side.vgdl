@@ -1,0 +1,89 @@
+ChainReaction: game_type=BasicGame gravity=(0, 0)
+
+	Classes
+		Projectiles:
+			body=Dynamic()
+		{
+			Ball:
+				# controller=Keyboard()
+				controller=Timer(1)
+				actionset=Drop()
+				shape=Circle(10)
+				sprite=Circle(10)
+				color=ORANGE
+				mass=1
+				mask=15
+				elasticity=1
+				maxvelocity=565.685
+		}
+		Characters:
+			body=Dynamic()
+		{
+			Player:
+				shape=Rect(20,120)
+				sprite=Rect(20,120)
+				actionset=Move()
+				# controller=Keyboard()
+				controller=EMPAgent()
+				color=BLUE
+				score=RESOURCE(0, 100, 0)
+				mass=60
+				mask=15
+				elasticity=1
+		}
+
+
+		Inanimates:
+			body=Static()
+		{
+			Block:
+				shape=Square(40)
+				sprite=Square(40)
+				color=YELLOW
+				mask=15
+				elasticity=1
+		  	Barrier:
+		  		color=WHITE
+				shape=Rect(40, 40)
+				sprite=Rect(40, 40)
+				mask=15
+				elasticity=1
+
+			BottomBarrier:
+				color=GREY
+				shape=Rect(20, 680)
+				sprite=Rect(20, 680)
+				mask=15
+				elasticity=0
+
+			VerticalWall:
+				color=LIGHTGRAY
+				shape=Rect(20, 680)
+				sprite=Rect(20, 680)
+				mask=15
+				elasticity=1
+
+			HorizontalWall:
+				color=WHITE
+				shape=Rect(820, 40)
+				sprite=Rect(820, 40)
+				mask=15
+				elasticity=1
+		}
+
+	ActionSets
+
+		Move {
+			UP > Move(0, 3000)
+			DOWN > Move(0, -3000)
+			UP >+ SetVelocity(0, 0)
+			DOWN >+ SetVelocity(0, 0)
+		}
+		Drop {
+			SPACE +> Move(-400, -400)
+		}
+
+	Rules
+		Collision(Block, Ball) > Kill(Block)
+		Collision(BottomBarrier, Ball) > LoseGame()
+		InstanceCount(Block, 0, =) > WinGame()

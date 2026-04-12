@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="shortcut icon" href="../../img/favicon.ico">
+  <title>Game - VGEngine</title>
+  <link href='https://fonts.googleapis.com/css?family=Lato:400,700|Roboto+Slab:400,700|Inconsolata:400,700' rel='stylesheet' type='text/css'>
+
+  <link rel="stylesheet" href="../../css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../css/theme_extra.css" type="text/css" />
+  <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
+  
+  <script>
+    // Current page data
+    var mkdocs_page_name = "Game";
+    var mkdocs_page_input_path = "api\\Game.md";
+    var mkdocs_page_url = null;
+  </script>
+  
+  <script src="../../js/jquery-2.1.1.min.js" defer></script>
+  <script src="../../js/modernizr-2.8.3.min.js" defer></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/yaml.min.js"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/rust.min.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script> 
+  
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+      <div class="wy-side-nav-search">
+        <a href="../.." class="icon icon-home"> VGEngine</a>
+        <div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+	<ul class="current">
+	  
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../..">Home</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../../Abstractions/">Abstractions</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../../Concepts/">State Machines</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../../Events/">Component Based Design (CBD)</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../../Example/">Example</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../../Organization/">Organization</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <span class="caption-text">Api</span>
+    <ul class="subnav">
+                <li class=" current">
+                    
+    <a class="current" href="./">Game</a>
+    <ul class="subnav">
+            
+    <li class="toctree-l3"><a href="#vgenginegame">vgengine.game</a></li>
+    
+        <ul>
+        
+            <li><a class="toctree-l4" href="#game">Game</a></li>
+        
+            <li><a class="toctree-l4" href="#scene">Scene</a></li>
+        
+            <li><a class="toctree-l4" href="#gameobject">GameObject</a></li>
+        
+        </ul>
+    
+
+    </ul>
+                </li>
+    </ul>
+	    </li>
+          
+        </ul>
+      </div>
+      &nbsp;
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+        <a href="../..">VGEngine</a>
+      </nav>
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../..">Docs</a> &raquo;</li>
+    
+      
+        
+          <li>Api &raquo;</li>
+        
+      
+    
+    <li>Game</li>
+    <li class="wy-breadcrumbs-aside">
+      
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main">
+            <div class="section">
+              
+                <p>Loading chipmunk for Windows (64bit) [c:\python27\lib\site-packages\pymunk\chipmunk.dll]</p>
+<h1 id="vgenginegame">vgengine.game</h1>
+<h2 id="game">Game</h2>
+<pre><code class="python">Game(self, *scenes)
+</code></pre>
+
+<p>A game is a scene manager.</p>
+<p>When creating your own environment,
+you should create a new container for scenes.</p>
+<p>For instance, maybe you want an environment
+to test AI, then you should create a class
+(possibly a base class) of Game with custom
+functions when initializing, updating, and quitting a scene.</p>
+<p>If you want to change the graphics,
+use a different Graphics system.
+Then, pass in the the display created by that Graphics
+Graphics.create_display(**kwargs) function into Game.run(display)</p>
+<h3 id="on_quit">on_quit</h3>
+<pre><code class="python">Game.on_quit(self)
+</code></pre>
+
+<p>Callback functions for when a scene quits.</p>
+<h3 id="on_init">on_init</h3>
+<pre><code class="python">Game.on_init(self)
+</code></pre>
+
+<p>Callback function for when a scene initializes</p>
+<h3 id="on_update">on_update</h3>
+<pre><code class="python">Game.on_update(self)
+</code></pre>
+
+<p>Callback function for when a</p>
+<h3 id="run">run</h3>
+<pre><code class="python">Game.run(self, **kwargs)
+</code></pre>
+
+<p>Plays through the scenes of the game, or something.</p>
+<h2 id="scene">Scene</h2>
+<pre><code class="python">Scene(self, *systems)
+</code></pre>
+
+<p>A scene is a system and room manager</p>
+<p>Physics should define the space of the world and handle physics
+bodies, forces, collisons, etc..</p>
+<p>Graphics should be a way for you to look into the space
+and handle images or other things used for display.</p>
+<h3 id="add">add</h3>
+<pre><code class="python">Scene.add(self, *game_objects)
+</code></pre>
+
+<p>add game_object to the scene</p>
+<h3 id="remove">remove</h3>
+<pre><code class="python">Scene.remove(self, *game_objects)
+</code></pre>
+
+<p>remove game_objects from the scene</p>
+<h2 id="gameobject">GameObject</h2>
+<pre><code class="python">GameObject(self, *components)
+</code></pre>
+
+<p>Attach components to the game object
+to give it its functionality and bring it to life in the game.</p>
+<p>Game objects can only have one physics body.</p>
+<h3 id="components">components</h3>
+<p>Returns components sorted by order of update</p>
+<h3 id="get_components">get_components</h3>
+<pre><code class="python">GameObject.get_components(self, component_type=None)
+</code></pre>
+
+<p>returns a list of components of the given type.</p>
+              
+            </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+      
+        <a href="../../Organization/" class="btn btn-neutral" title="Organization"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+    
+  </div>
+
+  Built with <a href="http://www.mkdocs.org">MkDocs</a> using a <a href="https://github.com/snide/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+      
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" style="cursor: pointer">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      
+      
+        <span><a href="../../Organization/" style="color: #fcfcfc;">&laquo; Previous</a></span>
+      
+      
+    </span>
+</div>
+    <script>var base_url = '../..';</script>
+    <script src="../../js/theme.js" defer></script>
+      <script src="../../search/main.js" defer></script>
+
+</body>
+</html>

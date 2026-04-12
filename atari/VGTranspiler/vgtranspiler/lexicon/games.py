@@ -1,0 +1,1 @@
+from vgtranspiler.engine.game import BasicGame

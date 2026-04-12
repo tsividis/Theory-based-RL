@@ -1,0 +1,81 @@
+H20 : game_type = BasicGame gravity=(0, -1000)
+	
+	Classes
+		Square : shape=SQUARE(20) {
+			Player : body=DYNAMIC()
+			 		 color=BLUE
+			 		 friction=1
+			 		 controller=WALKER()
+			 		 actionset=RunJump()
+
+
+			KillBlock : body=STATIC()
+						color=GOLD
+						mask=0
+
+			CreateBlock : body=STATIC()
+						  color=RED
+						  mask=0
+
+			PortalEnter : body=STATIC()
+						  color=YELLOW
+						  mask=0
+
+			PortalExit : body=STATIC()
+						 color=ORANGE
+						 mask=0
+
+			ColorBlock : body=STATIC()
+						 color=GREEN
+						 mask=0
+
+			SpawnTrigger : body=STATIC()
+						   color=FUCHSIA
+						   mask=0
+
+			SpawnPoint   : body=STATIC()
+						   color=LIGHTGREY
+						   mask=0
+
+			KillCondition : body=STATIC()
+							color=GREY
+							mask=0
+
+			SpawnBlock : body=DYNAMIC()
+						 color=BROWN
+						 mass=1
+
+			CloneBlock : body=DYNAMIC()
+						 color=CYAN
+						 mass=1
+
+			AdjacentBlock : body=DYNAMIC()
+							color=REDBROWN
+							mass=1
+		}
+
+		Wall : shape=RECT(800, 20)
+			   body=STATIC()
+			   color=WHITE
+			   friction=1
+
+	ActionSets
+		Basic {
+			LEFT > Move(-1, 0)
+			RIGHT > Move(1, 0)
+			UP   > Move(0, 1)
+			DOWN > Move(0, -1)
+			# NONE > Move(0, 0)
+		}
+
+
+		RunJump {
+			LEFT  > Walk(-.5), AirWalk(-.25)
+			RIGHT > Walk(.5), AirWalk(.25)
+			A     > Jump(6)
+		}
+
+	Rules
+		# VectorEval(VGDLInstance, VGDLProperty, psotion(of vector), value, operator)
+		Collision(Player, PortalEnter) > Teleport(Player, PortalExit)
+		VectorEval(Player, Velocity, 1, 0, <) & Collision(Player, KillCondition) > Kill(KillCondition)

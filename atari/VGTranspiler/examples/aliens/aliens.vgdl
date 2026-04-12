@@ -1,0 +1,134 @@
+Dodge : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+			Player : shape=Square(40)
+					 sprite=Square(40)
+					 sprite=Image(avatar)
+					 actionset=Grid()
+					controller=EMPAgent()
+					 # controller=IWAgent()
+				 	 # controller=Keyboard()
+					 color=BLUE
+					 score=RESOURCE(0, 100, 0)
+					 mass=60
+					 mask=8 # (0b11)
+		}
+		GridMover2 : body=Dynamic() grid=1
+		{
+			AlienSlowLeft    : shape=Square(40)
+					 sprite=Square(40)
+					#  sprite=Image(avatar)
+					 actionset=GridWalk()
+					 controller=RandomShootingWalker(DOWN, .0005)
+					 color=CYAN
+					 mass=60
+					 mask=2 # (0b01)
+			AlienSlowRight    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=GridWalk()
+					 controller=RandomShootingWalker(DOWN, .0005)
+					 color=ORANGE2
+					 mass=60
+					 mask=2 # (0b01)
+		}
+			Missile : body = Dynamic()
+					shape=Rect(40, 10)
+					sprite=Rect(40, 10)
+					actionset=Orientation()
+					controller=Walker(DOWN)
+					color=GREEN
+					mass=60
+					mask=0
+
+			AlienMissile : body = Dynamic()
+					shape=Rect(40, 10)
+					sprite=Rect(40, 10)
+					actionset=AlienOrientation()
+					controller=Walker(UP)
+					color=PURPLE
+					mass=60
+					mask=0
+
+
+		Barrier: body=Static()
+		{
+			VerticalWall:
+				color=LIGHTGRAY
+				shape=Rect(40, 900)
+				sprite=Rect(40, 900)
+				mask=15
+				elasticity=1
+			HorizontalWall:
+				body=Static()
+				color=WHITE
+				shape=Rect(880, 40)
+				sprite=Rect(880, 40)
+				mask=15
+				elasticity=1
+			Bunker:
+				body=Static()
+				color=DARKGRAY
+				shape=Rect(40, 40)
+				sprite=Rect(40, 40)
+				mask=0
+				elasticity=1
+		}
+	ActionSets
+		Orientation {
+			LEFT > Rotate(LEFT, 90)
+			RIGHT > Rotate(RIGHT, 90)
+			UP > ApplyImpulseRelativeToBodyOrientation(UP, 3)
+			DOWN > ApplyImpulseRelativeToBodyOrientation(DOWN, 3)
+			SPACE > PlaceObjectAccordingToOrientation(Missile)
+		}
+		AlienOrientation {
+			LEFT > Rotate(LEFT, 90)
+			RIGHT > Rotate(RIGHT, 90)
+			UP > ApplyImpulseRelativeToBodyOrientation(UP, 3)
+			DOWN > ApplyImpulseRelativeToBodyOrientation(DOWN, 3)
+			SPACE > PlaceObjectAccordingToOrientation(AlienMissile)
+		}
+		Grid {
+			LEFT +> GridMoveNoOrientation(0, -40)
+			RIGHT +> GridMoveNoOrientation(0, 40)
+			SPACE +> PlaceObjectAccordingToOrientation(Missile)
+		}
+		GridWalk {
+			LEFT +> GridMoveNoOrientation(-5,0)
+			RIGHT +> GridMoveNoOrientation(5,0)
+			UP +> GridMoveNoOrientation(0,-5)
+			DOWN +> GridMoveNoOrientation(0,5)
+			NONE +> GridMoveNoOrientation(0,0)
+			SPACE +> PlaceObjectAccordingToOrientation(AlienMissile)
+		}
+		GridRun {
+			LEFT > GridMove(-7,0)
+			RIGHT > GridMove(7,0)
+			UP > GridMove(0,7)
+			DOWN > GridMove(0,-7)
+			NONE > GridMove(0,0)
+		}
+
+	Rules
+		EOS(Missile) > Kill(Missile)
+		Collision(Missile, AlienSlowLeft) > Kill(AlienSlowLeft), Kill(Missile)
+		Collision(Missile, AlienSlowRight) > Kill(AlienSlowRight), Kill(Missile)
+		Distance(Missile, AlienSlowLeft, 10, <) > Kill(AlienSlowLeft)
+		Distance(Missile, AlienSlowRight, 10, <) > Kill(AlienSlowRight)
+		Collision(VerticalWall, AlienSlowLeft) > ReverseDirection(AlienSlowLeft)
+		Collision(VerticalWall, AlienSlowRight) > ReverseDirection(AlienSlowRight)
+		GridOverlap(Player, AlienSlowLeft) > Kill(Player), LoseGame()
+		GridOverlap(Player, AlienSlowRight) > Kill(Player), LoseGame()
+		InstanceCount(AlienSlowRight, 0, =) > WinGame()
+
+		EOS(Missile) > Kill(Missile)
+		EOS(AlienMissile) > Kill(AlienMissile)
+		Collision(AlienMissile, Player) > Kill(Player), LoseGame()
+		Collision(AlienMissile, Player) > Kill(Player), LoseGame()
+		Distance(AlienMissile, Player, 10, <) > Kill(Player), LoseGame()
+		Distance(AlienMissile, Player, 10, <) > Kill(Player), LoseGame()
+
+		#Collision(Missile, HorizontalWall) > Kill(Missile)
+		Collision(Missile, Bunker) >  Kill(Missile), Kill(Bunker)
+		Collision(AlienMissile, Bunker) > Kill(AlienMissile), Kill(Bunker)

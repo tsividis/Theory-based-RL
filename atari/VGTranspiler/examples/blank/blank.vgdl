@@ -1,0 +1,12 @@
+Carnival : game_type=BasicGame gravity=(0, 0)
+
+	Classes
+		Blank:
+			body=Dynamic()
+
+	ActionSets
+		Blank {
+			LEFT > Move(0, 0)
+		}
+
+	Rules

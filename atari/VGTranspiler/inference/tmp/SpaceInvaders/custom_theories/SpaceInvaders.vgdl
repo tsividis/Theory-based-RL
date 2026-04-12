@@ -1,0 +1,42 @@
+SpaceInvaders : game_type=BasicGame gravity=(0, 0)
+	Classes
+		Blank:
+			body=Dynamic()
+		Bullet : body = Dynamic()
+				shape=Rect(1, 5)
+				sprite=Rect(1, 5)
+				actionset=BulletMove()
+				controller=Walker(UP)
+				color=GREEN
+				mass=1
+				mask=15
+	ActionSets
+		BulletMove {
+			UP +> SetVelocity(0, 100)
+			DOWN +> SetVelocity(0,-100)
+		}
+		Blank {
+			LEFT > Move(0, 0)
+		}
+	Rules
+		# write down the correct rules we wish we learned.
+
+		# Bullets type 10 kill aliens
+		Collision(Bullet, 0) > Kill(0)
+		Collision(Bullet, 1) > Kill(1)
+		Collision(Bullet, 2) > Kill(2)
+		Collision(Bullet, 3) > Kill(3)
+		Collision(Bullet, 4) > Kill(4)
+
+
+		# Bullet collisions result in bullet destruction
+		Collision(Bullet, 0) > Kill(Bullet)
+		Collision(Bullet, 1) > Kill(Bullet)
+		Collision(Bullet, 2) > Kill(Bullet)
+		Collision(Bullet, 3) > Kill(Bullet)
+		Collision(Bullet, 4) > Kill(Bullet)
+		Collision(Bullet, 5) > Kill(Bullet)
+		Collision(Bullet, 6) > Kill(Bullet)
+		Collision(Bullet, 7) > Kill(Bullet)
+		Collision(Bullet, -2) > Kill(Bullet)
+		Collision(Bullet, -1) > Kill(Bullet)

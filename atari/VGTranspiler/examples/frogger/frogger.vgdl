@@ -1,0 +1,86 @@
+Frogger : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover : body=Dynamic() grid=1
+		{
+			Player : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=Grid()
+					 # controller=Keyboard()
+					 # controller=IWAgent()
+					 controller=EMPAgent()
+					 color=YELLOW
+					 friction=1.0
+					 score=RESOURCE(0, 100, 0)
+					 mass=60
+					 mask=3 # (0b11)
+			Log    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=SlowCarGrid()
+					 friction=1.0
+					 controller=Walker(LEFT)
+					 color=BROWN
+					 mass=60
+					 mask=0 # (0b01)
+			SlowCar    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=SlowCarGrid()
+					 controller=Walker(RIGHT)
+					 color=ORANGE
+					 mass=60
+					 mask=0 # (0b01)
+			FastCar    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=FastCarGrid()
+					 controller=Walker(RIGHT)
+					 color=RED
+					 mass=60
+					 mask=0 # (0b01)
+		}
+	  	Barrier: color=WHITE
+			  shape=Rect(40, 40)
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=3
+		Goal: color=GREEN
+			shape=Rect(40,40)
+			sprite=Rect(40,40)
+			body=Static()
+			mask=2
+		Water: color=BLUE
+			  shape=Rect(40, 40)
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=0
+
+	ActionSets
+		Grid {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+		}
+		FastCarGrid {
+			LEFT > GridMove(-8,0)
+			RIGHT > GridMove(8,0)
+			UP > GridMove(0,8)
+			DOWN > GridMove(0,-8)
+			NONE > GridMove(0,0)
+		}
+		SlowCarGrid {
+			LEFT > GridMove(-4,0)
+			RIGHT > GridMove(4,0)
+			UP > GridMove(0,4)
+			DOWN > GridMove(0,-4)
+			NONE > GridMove(0,0)
+		}
+
+	Rules
+		GridOverlap(Player, Goal) > IncrementAttribute(Player, score, 1), WinGame()
+		GridOverlap(Player, SlowCar) > Kill(Player), LoseGame()
+		GridOverlap(Player, FastCar) > Kill(Player), LoseGame()
+		GridOverlap(FastCar, Barrier) > HorizontalTeleport(FastCar, 0)
+		GridOverlap(SlowCar, Barrier) > HorizontalTeleport(SlowCar, 0)
+		GridOverlap(Log, Barrier) > HorizontalTeleport(Log, 0)
+		GridOverlap(Log, Player) > PullWith(Player, Log)
+		~GridOverlap(Log, Player) & GridOverlap(Water, Player) > Kill(Player), LoseGame()

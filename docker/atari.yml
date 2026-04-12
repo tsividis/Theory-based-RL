@@ -1,0 +1,42 @@
+name: atari
+channels:
+  - esri
+  - scitools
+  - obspy
+  - conda-forge
+  - defaults
+dependencies:
+  - python=2.7
+  - pip
+  - wheel
+  - cmake
+  - pip:
+    - setuptools
+    - absl-py==0.9.0
+    - decorator==4.4.1
+    - enum34==1.1.6
+    - ipython==5.8.0
+    - ipython-genutils==0.2.0
+    - lark-parser==0.7.8
+    - numpy==1.16.5
+    - pygame==1.9.6
+    - pymunk==5.6.0
+    - scipy==1.2.1
+    - tqdm==4.41.1
+    - opencv-python==4.2.0.32
+    - ipdb==0.13.2
+    - gevent==1.4.0
+    - typing==3.7.4.1
+    - imageio==2.6.1
+    - webcolors==1.10
+    - matplotlib==2.2.5
+    - sklearn==0.0
+    - guppy==0.1.11
+    -  atari-py==0.2.6
+    - gym==0.16.0
+    - GitPython==2.1.15
+    - grpcio==1.37.1
+    - grpcio-tools==1.37.1
+    - psutil==5.8.0
+    - greenlet==0.4.14
+

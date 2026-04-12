@@ -1,0 +1,76 @@
+MissileCommand : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover1 : body=Dynamic()
+		{
+			Player : shape=Rect(40,40) 
+					 sprite=Square(40) 
+					 actionset=Grid()
+					 controller=Keyboard()
+					 color=BLUE
+					 score=RESOURCE(0, 100, 0)
+					 mass=60
+					 mask=2
+					 grid=40
+		}
+		GridMover2 : body=Dynamic() grid=1
+		{
+			Parachuter    : shape=Square(40)
+						 sprite=Square(40)
+						 actionset=ParachuterGrid()
+						 controller=ChaserController(Base, False, 0) 
+						 color=ORANGE
+						 body=Kinematic()
+						 mass=60
+						 mask=1
+			Parachuter2    : shape=Square(40)
+						 sprite=Square(40)
+						 actionset=ParachuterGrid()
+						 controller=ChaserController(Base, False, 0) 
+						 color=ORANGE
+						 body=Kinematic()
+						 mass=60
+						 mask=1
+		 	Projectile: color=RED
+					shape=Square(40)
+					sprite=Square(40)
+					actionset=Timer()
+					controller=Timer(20)
+					timer=FASDAS(2)
+					mask=0 # (0b00)
+		}
+	  	Barrier: color=WHITE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=3 # (0b11)
+		Base: color=GREEN
+			shape=Square(40)
+			sprite=Rect(40,40)
+			body=Static()
+			mask=0 # (0b00)
+
+	ActionSets
+		Grid {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+			SPACE +> PlaceObject(Projectile)
+		}
+		ParachuterGrid {
+			LEFT > GridMove(-1,0)
+			RIGHT > GridMove(1,0)
+			UP > GridMove(0,1)
+			DOWN > GridMove(0,-1)
+			NONE > GridMove(0,0)
+		}
+		Timer {
+			SPACE +> Kill()
+		}
+
+	Rules
+		InstanceCount(Base, 0, =) > LoseGame()
+		InstanceCount(Parachuter, 0, =) > IncrementAttribute(Player, score,1), WinGame()
+		Adjacent(Projectile, Parachuter,38) > Kill(Parachuter), Kill(Projectile)
+		Adjacent(Base, Parachuter,38) > Kill(Parachuter), Kill(Base)

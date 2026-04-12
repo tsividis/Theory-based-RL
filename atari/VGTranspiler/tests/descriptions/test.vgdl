@@ -1,0 +1,5 @@
+TestGame : game_type=BasicGame
+	Classes
+		Character : shape=CIRCLE(20) 
+		 			body=DYNAMIC 
+		 			mass=10 

@@ -1,0 +1,50 @@
+TestGame : game_type=BasicGame
+	
+	Classes
+		Paddle : shape=Rect(100, 10) 
+				 sprite=Rect(100, 10)
+	 			 body=Dynamic()
+		 		 actionset=LeftRight()
+		 		 color=BLUE
+		 		 controller=Keyboard()
+		 		 elasticity=1
+		 		 mass=10
+
+		Ball : shape=Circle(10)
+			   sprite=Circle(10)
+			   body=Dynamic()
+			   color=(1, 0, 0)
+			   elasticity=1
+			   mass=1
+
+		Wall: shape=Rect(750, 50) 
+		      sprite=Rect(750, 50)
+			  body=Static()
+			  elasticity=1
+			  {
+			  	Bottom: color=BLACK
+			  	Sides: color=WHITE
+			  }
+
+
+		Brick : shape=Square(50)
+				sprite=Square(50)
+				body=Static()
+				elasticity=1
+				{
+					Yellow: color=YELLOW
+					Red: color=RED
+					Green: color=GREEN
+
+				}
+	
+	ActionSets
+		LeftRight {
+			LEFT > Move(-1, 0)
+			RIGHT > Move(1, 0)
+			NONE > Move(0, 0)
+		}
+
+	Rules
+		Collision(Ball, Brick) > Kill(Brick)
+		Collision(Ball, Paddle) > SetAttribute(Paddle, velocity, (0, 0))

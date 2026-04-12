@@ -1,0 +1,32 @@
+FlappyBird : game_type=BasicGame gravity=(0, -5000)
+	Classes
+		Player : shape=Circle(20) 
+				 sprite=Circle(20)
+				 controller=Keyboard()
+				 actionset=Flap()
+				 body=Dynamic()
+				 color=WHITE
+				 mass=10
+				 mask=2
+
+		Tower  : shape=Rect(40, 1000)
+				 sprite=Rect(40, 1000)
+				 controller=Walker(LEFT)
+				 actionset=TowerWalk()
+				 body=Kinematic()
+				 color=BLUE
+				 mask=2
+
+
+
+	ActionSets
+		Flap {
+			SPACE +> SetVelocity(0, 0), ApplyImpulse(0, 10000)
+		}
+
+		TowerWalk {
+			LEFT > SetVelocity(-200, 0)
+		}
+
+	Rules
+		Collision(Player, Tower) > LoseGame()

@@ -1,0 +1,895 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head><title>Python: module vgengine.systems.control</title>
+<meta charset="utf-8">
+</head><body bgcolor="#f0f0f8">
+
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="heading">
+<tr bgcolor="#7799ee">
+<td valign=bottom>&nbsp;<br>
+<font color="#ffffff" face="helvetica, arial">&nbsp;<br><big><big><strong><a href="vgengine.html"><font color="#ffffff">vgengine</font></a>.<a href="vgengine.systems.html"><font color="#ffffff">systems</font></a>.control</strong></big></big></font></td
+><td align=right valign=bottom
+><font color="#ffffff" face="helvetica, arial"><a href=".">index</a><br><a href="file:///C:/users/jake.burga/git/vgengine/vgengine/systems/control.py">c:\users\jake.burga\git\vgengine\vgengine\systems\control.py</a></font></td></tr></table>
+    <p></p>
+<p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ee77aa">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#ffffff" face="helvetica, arial"><big><strong>Classes</strong></big></font></td></tr>
+    
+<tr><td bgcolor="#ee77aa"><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl>
+<dt><font face="helvetica, arial"><a href="__builtin__.html#tuple">__builtin__.tuple</a>(<a href="__builtin__.html#object">__builtin__.object</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#Mapping">Mapping</a>
+</font></dt></dl>
+</dd>
+<dt><font face="helvetica, arial"><a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>(<a href="__builtin__.html#object">__builtin__.object</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#Control">Control</a>
+</font></dt></dl>
+</dd>
+<dt><font face="helvetica, arial"><a href="enum.html#Enum">enum.Enum</a>(<a href="__builtin__.html#object">__builtin__.object</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#Inputs">Inputs</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#PressType">PressType</a>
+</font></dt></dl>
+</dd>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#_ControlComponent">_ControlComponent</a>(<a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#ActionSet">ActionSet</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#Controller">Controller</a>
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.control.html#Keyboard">Keyboard</a>
+</font></dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+ <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="ActionSet">class <strong>ActionSet</strong></a>(<a href="vgengine.systems.control.html#_ControlComponent">_ControlComponent</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.control.html#ActionSet">ActionSet</a></dd>
+<dd><a href="vgengine.systems.control.html#_ControlComponent">_ControlComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ActionSet-__init__"><strong>__init__</strong></a>(self, mappings<font color="#909090">=[]</font>)</dt><dd><tt>A&nbsp;set&nbsp;of&nbsp;mappings&nbsp;from&nbsp;inputs&nbsp;to&nbsp;actions</tt></dd></dl>
+
+<dl><dt><a name="ActionSet-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="ActionSet-add_mapping"><strong>add_mapping</strong></a>(self, mapping)</dt></dl>
+
+<dl><dt><a name="ActionSet-apply_actions"><strong>apply_actions</strong></a>(self, pressed, last_pressed<font color="#909090">=set([])</font>)</dt></dl>
+
+<dl><dt><a name="ActionSet-remove_mapping"><strong>remove_mapping</strong></a>(self, inputs)</dt><dd><tt>removes&nbsp;all&nbsp;mappings&nbsp;with&nbsp;the&nbsp;given&nbsp;set&nbsp;of&nbsp;inputs</tt></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>mappings</strong> = []</dl>
+
+<dl><dt><strong>name</strong> = 'actionset'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="ActionSet-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="ActionSet-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="ActionSet-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="ActionSet-update"><strong>update</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Control">class <strong>Control</strong></a>(<a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.control.html#Control">Control</a></dd>
+<dd><a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Control-key_press"><strong>key_press</strong></a>(self, pressed<font color="#909090">=frozenset([])</font>, **kwargs)</dt></dl>
+
+<dl><dt><a name="Control-update"><strong>update</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>controllers</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>component_type</strong> = &lt;class 'vgengine.systems.control._ControlComponent'&gt;</dl>
+
+<dl><dt><strong>name</strong> = 'control'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><a name="Control-__contains__"><strong>__contains__</strong></a>(self, component)</dt></dl>
+
+<dl><dt><a name="Control-__init__"><strong>__init__</strong></a>(self)</dt><dd><tt>Overriding&nbsp;init&nbsp;allows&nbsp;you&nbsp;to&nbsp;override&nbsp;the&nbsp;<br>
+default&nbsp;way&nbsp;to&nbsp;store&nbsp;components.<br>
+As&nbsp;long&nbsp;as&nbsp;you&nbsp;override&nbsp;the&nbsp;other&nbsp;helper<br>
+functions,&nbsp;it&nbsp;will&nbsp;work&nbsp;fine.</tt></dd></dl>
+
+<dl><dt><a name="Control-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Control-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Control-add"><strong>add</strong></a>(self, *components)</dt><dd><tt>Adds&nbsp;the&nbsp;passed&nbsp;components&nbsp;to&nbsp;the&nbsp;system</tt></dd></dl>
+
+<dl><dt><a name="Control-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Control-initialize_new_components"><strong>initialize_new_components</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Control-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Control-remove"><strong>remove</strong></a>(self, *components)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>components</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Controller">class <strong>Controller</strong></a>(<a href="vgengine.systems.control.html#_ControlComponent">_ControlComponent</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.control.html#Controller">Controller</a></dd>
+<dd><a href="vgengine.systems.control.html#_ControlComponent">_ControlComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Controller-__init__"><strong>__init__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Controller-apply_actions"><strong>apply_actions</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Controller-press"><strong>press</strong></a>(self, *inputs)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>actionsets</strong></dt>
+</dl>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>name</strong> = 'controller'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="Controller-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Controller-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Controller-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Controller-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Controller-update"><strong>update</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <strong>Inputs</strong> = &lt;enum 'Inputs'&gt; <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Keyboard">class <strong>Keyboard</strong></a>(<a href="vgengine.systems.control.html#Controller">Controller</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.control.html#Keyboard">Keyboard</a></dd>
+<dd><a href="vgengine.systems.control.html#Controller">Controller</a></dd>
+<dd><a href="vgengine.systems.control.html#_ControlComponent">_ControlComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>ACTIVEEVENT</strong> = 1</dl>
+
+<dl><dt><strong>ANYFORMAT</strong> = 268435456</dl>
+
+<dl><dt><strong>ASYNCBLIT</strong> = 4</dl>
+
+<dl><dt><strong>AUDIO_S16</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S16LSB</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S16MSB</strong> = 36880</dl>
+
+<dl><dt><strong>AUDIO_S16SYS</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S8</strong> = 32776</dl>
+
+<dl><dt><strong>AUDIO_U16</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U16LSB</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U16MSB</strong> = 4112</dl>
+
+<dl><dt><strong>AUDIO_U16SYS</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U8</strong> = 8</dl>
+
+<dl><dt><strong>BIG_ENDIAN</strong> = 4321</dl>
+
+<dl><dt><strong>BLEND_ADD</strong> = 1</dl>
+
+<dl><dt><strong>BLEND_MAX</strong> = 5</dl>
+
+<dl><dt><strong>BLEND_MIN</strong> = 4</dl>
+
+<dl><dt><strong>BLEND_MULT</strong> = 3</dl>
+
+<dl><dt><strong>BLEND_PREMULTIPLIED</strong> = 17</dl>
+
+<dl><dt><strong>BLEND_RGBA_ADD</strong> = 6</dl>
+
+<dl><dt><strong>BLEND_RGBA_MAX</strong> = 16</dl>
+
+<dl><dt><strong>BLEND_RGBA_MIN</strong> = 9</dl>
+
+<dl><dt><strong>BLEND_RGBA_MULT</strong> = 8</dl>
+
+<dl><dt><strong>BLEND_RGBA_SUB</strong> = 7</dl>
+
+<dl><dt><strong>BLEND_RGB_ADD</strong> = 1</dl>
+
+<dl><dt><strong>BLEND_RGB_MAX</strong> = 5</dl>
+
+<dl><dt><strong>BLEND_RGB_MIN</strong> = 4</dl>
+
+<dl><dt><strong>BLEND_RGB_MULT</strong> = 3</dl>
+
+<dl><dt><strong>BLEND_RGB_SUB</strong> = 2</dl>
+
+<dl><dt><strong>BLEND_SUB</strong> = 2</dl>
+
+<dl><dt><strong>BUTTON_X1</strong> = 6</dl>
+
+<dl><dt><strong>BUTTON_X2</strong> = 7</dl>
+
+<dl><dt><strong>Color</strong> = &lt;type 'pygame.Color'&gt;<dd><tt><a href="#Keyboard-Color">Color</a>(name)&nbsp;-&gt;&nbsp;Color<br>
+<a href="#Keyboard-Color">Color</a>(r,&nbsp;g,&nbsp;b,&nbsp;a)&nbsp;-&gt;&nbsp;Color<br>
+<a href="#Keyboard-Color">Color</a>(rgbvalue)&nbsp;-&gt;&nbsp;Color<br>
+pygame&nbsp;object&nbsp;for&nbsp;color&nbsp;representations</tt></dl>
+
+<dl><dt><strong>DOUBLEBUF</strong> = 1073741824</dl>
+
+<dl><dt><strong>FULLSCREEN</strong> = -2147483648</dl>
+
+<dl><dt><strong>GL_ACCELERATED_VISUAL</strong> = 15</dl>
+
+<dl><dt><strong>GL_ACCUM_ALPHA_SIZE</strong> = 11</dl>
+
+<dl><dt><strong>GL_ACCUM_BLUE_SIZE</strong> = 10</dl>
+
+<dl><dt><strong>GL_ACCUM_GREEN_SIZE</strong> = 9</dl>
+
+<dl><dt><strong>GL_ACCUM_RED_SIZE</strong> = 8</dl>
+
+<dl><dt><strong>GL_ALPHA_SIZE</strong> = 3</dl>
+
+<dl><dt><strong>GL_BLUE_SIZE</strong> = 2</dl>
+
+<dl><dt><strong>GL_BUFFER_SIZE</strong> = 4</dl>
+
+<dl><dt><strong>GL_DEPTH_SIZE</strong> = 6</dl>
+
+<dl><dt><strong>GL_DOUBLEBUFFER</strong> = 5</dl>
+
+<dl><dt><strong>GL_GREEN_SIZE</strong> = 1</dl>
+
+<dl><dt><strong>GL_MULTISAMPLEBUFFERS</strong> = 13</dl>
+
+<dl><dt><strong>GL_MULTISAMPLESAMPLES</strong> = 14</dl>
+
+<dl><dt><strong>GL_RED_SIZE</strong> = 0</dl>
+
+<dl><dt><strong>GL_STENCIL_SIZE</strong> = 7</dl>
+
+<dl><dt><strong>GL_STEREO</strong> = 12</dl>
+
+<dl><dt><strong>GL_SWAP_CONTROL</strong> = 16</dl>
+
+<dl><dt><strong>HAT_CENTERED</strong> = 0</dl>
+
+<dl><dt><strong>HAT_DOWN</strong> = 4</dl>
+
+<dl><dt><strong>HAT_LEFT</strong> = 8</dl>
+
+<dl><dt><strong>HAT_LEFTDOWN</strong> = 12</dl>
+
+<dl><dt><strong>HAT_LEFTUP</strong> = 9</dl>
+
+<dl><dt><strong>HAT_RIGHT</strong> = 2</dl>
+
+<dl><dt><strong>HAT_RIGHTDOWN</strong> = 6</dl>
+
+<dl><dt><strong>HAT_RIGHTUP</strong> = 3</dl>
+
+<dl><dt><strong>HAT_UP</strong> = 1</dl>
+
+<dl><dt><strong>HWACCEL</strong> = 256</dl>
+
+<dl><dt><strong>HWPALETTE</strong> = 536870912</dl>
+
+<dl><dt><strong>HWSURFACE</strong> = 1</dl>
+
+<dl><dt><strong>IYUV_OVERLAY</strong> = 1448433993</dl>
+
+<dl><dt><strong>JOYAXISMOTION</strong> = 7</dl>
+
+<dl><dt><strong>JOYBALLMOTION</strong> = 8</dl>
+
+<dl><dt><strong>JOYBUTTONDOWN</strong> = 10</dl>
+
+<dl><dt><strong>JOYBUTTONUP</strong> = 11</dl>
+
+<dl><dt><strong>JOYHATMOTION</strong> = 9</dl>
+
+<dl><dt><strong>KEYDOWN</strong> = 2</dl>
+
+<dl><dt><strong>KEYUP</strong> = 3</dl>
+
+<dl><dt><strong>KMOD_ALT</strong> = 768</dl>
+
+<dl><dt><strong>KMOD_CAPS</strong> = 8192</dl>
+
+<dl><dt><strong>KMOD_CTRL</strong> = 192</dl>
+
+<dl><dt><strong>KMOD_LALT</strong> = 256</dl>
+
+<dl><dt><strong>KMOD_LCTRL</strong> = 64</dl>
+
+<dl><dt><strong>KMOD_LMETA</strong> = 1024</dl>
+
+<dl><dt><strong>KMOD_LSHIFT</strong> = 1</dl>
+
+<dl><dt><strong>KMOD_META</strong> = 3072</dl>
+
+<dl><dt><strong>KMOD_MODE</strong> = 16384</dl>
+
+<dl><dt><strong>KMOD_NONE</strong> = 0</dl>
+
+<dl><dt><strong>KMOD_NUM</strong> = 4096</dl>
+
+<dl><dt><strong>KMOD_RALT</strong> = 512</dl>
+
+<dl><dt><strong>KMOD_RCTRL</strong> = 128</dl>
+
+<dl><dt><strong>KMOD_RMETA</strong> = 2048</dl>
+
+<dl><dt><strong>KMOD_RSHIFT</strong> = 2</dl>
+
+<dl><dt><strong>KMOD_SHIFT</strong> = 3</dl>
+
+<dl><dt><strong>K_0</strong> = 48</dl>
+
+<dl><dt><strong>K_1</strong> = 49</dl>
+
+<dl><dt><strong>K_2</strong> = 50</dl>
+
+<dl><dt><strong>K_3</strong> = 51</dl>
+
+<dl><dt><strong>K_4</strong> = 52</dl>
+
+<dl><dt><strong>K_5</strong> = 53</dl>
+
+<dl><dt><strong>K_6</strong> = 54</dl>
+
+<dl><dt><strong>K_7</strong> = 55</dl>
+
+<dl><dt><strong>K_8</strong> = 56</dl>
+
+<dl><dt><strong>K_9</strong> = 57</dl>
+
+<dl><dt><strong>K_AMPERSAND</strong> = 38</dl>
+
+<dl><dt><strong>K_ASTERISK</strong> = 42</dl>
+
+<dl><dt><strong>K_AT</strong> = 64</dl>
+
+<dl><dt><strong>K_BACKQUOTE</strong> = 96</dl>
+
+<dl><dt><strong>K_BACKSLASH</strong> = 92</dl>
+
+<dl><dt><strong>K_BACKSPACE</strong> = 8</dl>
+
+<dl><dt><strong>K_BREAK</strong> = 318</dl>
+
+<dl><dt><strong>K_CAPSLOCK</strong> = 301</dl>
+
+<dl><dt><strong>K_CARET</strong> = 94</dl>
+
+<dl><dt><strong>K_CLEAR</strong> = 12</dl>
+
+<dl><dt><strong>K_COLON</strong> = 58</dl>
+
+<dl><dt><strong>K_COMMA</strong> = 44</dl>
+
+<dl><dt><strong>K_DELETE</strong> = 127</dl>
+
+<dl><dt><strong>K_DOLLAR</strong> = 36</dl>
+
+<dl><dt><strong>K_DOWN</strong> = 274</dl>
+
+<dl><dt><strong>K_END</strong> = 279</dl>
+
+<dl><dt><strong>K_EQUALS</strong> = 61</dl>
+
+<dl><dt><strong>K_ESCAPE</strong> = 27</dl>
+
+<dl><dt><strong>K_EURO</strong> = 321</dl>
+
+<dl><dt><strong>K_EXCLAIM</strong> = 33</dl>
+
+<dl><dt><strong>K_F1</strong> = 282</dl>
+
+<dl><dt><strong>K_F10</strong> = 291</dl>
+
+<dl><dt><strong>K_F11</strong> = 292</dl>
+
+<dl><dt><strong>K_F12</strong> = 293</dl>
+
+<dl><dt><strong>K_F13</strong> = 294</dl>
+
+<dl><dt><strong>K_F14</strong> = 295</dl>
+
+<dl><dt><strong>K_F15</strong> = 296</dl>
+
+<dl><dt><strong>K_F2</strong> = 283</dl>
+
+<dl><dt><strong>K_F3</strong> = 284</dl>
+
+<dl><dt><strong>K_F4</strong> = 285</dl>
+
+<dl><dt><strong>K_F5</strong> = 286</dl>
+
+<dl><dt><strong>K_F6</strong> = 287</dl>
+
+<dl><dt><strong>K_F7</strong> = 288</dl>
+
+<dl><dt><strong>K_F8</strong> = 289</dl>
+
+<dl><dt><strong>K_F9</strong> = 290</dl>
+
+<dl><dt><strong>K_FIRST</strong> = 0</dl>
+
+<dl><dt><strong>K_GREATER</strong> = 62</dl>
+
+<dl><dt><strong>K_HASH</strong> = 35</dl>
+
+<dl><dt><strong>K_HELP</strong> = 315</dl>
+
+<dl><dt><strong>K_HOME</strong> = 278</dl>
+
+<dl><dt><strong>K_INSERT</strong> = 277</dl>
+
+<dl><dt><strong>K_KP0</strong> = 256</dl>
+
+<dl><dt><strong>K_KP1</strong> = 257</dl>
+
+<dl><dt><strong>K_KP2</strong> = 258</dl>
+
+<dl><dt><strong>K_KP3</strong> = 259</dl>
+
+<dl><dt><strong>K_KP4</strong> = 260</dl>
+
+<dl><dt><strong>K_KP5</strong> = 261</dl>
+
+<dl><dt><strong>K_KP6</strong> = 262</dl>
+
+<dl><dt><strong>K_KP7</strong> = 263</dl>
+
+<dl><dt><strong>K_KP8</strong> = 264</dl>
+
+<dl><dt><strong>K_KP9</strong> = 265</dl>
+
+<dl><dt><strong>K_KP_DIVIDE</strong> = 267</dl>
+
+<dl><dt><strong>K_KP_ENTER</strong> = 271</dl>
+
+<dl><dt><strong>K_KP_EQUALS</strong> = 272</dl>
+
+<dl><dt><strong>K_KP_MINUS</strong> = 269</dl>
+
+<dl><dt><strong>K_KP_MULTIPLY</strong> = 268</dl>
+
+<dl><dt><strong>K_KP_PERIOD</strong> = 266</dl>
+
+<dl><dt><strong>K_KP_PLUS</strong> = 270</dl>
+
+<dl><dt><strong>K_LALT</strong> = 308</dl>
+
+<dl><dt><strong>K_LAST</strong> = 323</dl>
+
+<dl><dt><strong>K_LCTRL</strong> = 306</dl>
+
+<dl><dt><strong>K_LEFT</strong> = 276</dl>
+
+<dl><dt><strong>K_LEFTBRACKET</strong> = 91</dl>
+
+<dl><dt><strong>K_LEFTPAREN</strong> = 40</dl>
+
+<dl><dt><strong>K_LESS</strong> = 60</dl>
+
+<dl><dt><strong>K_LMETA</strong> = 310</dl>
+
+<dl><dt><strong>K_LSHIFT</strong> = 304</dl>
+
+<dl><dt><strong>K_LSUPER</strong> = 311</dl>
+
+<dl><dt><strong>K_MENU</strong> = 319</dl>
+
+<dl><dt><strong>K_MINUS</strong> = 45</dl>
+
+<dl><dt><strong>K_MODE</strong> = 313</dl>
+
+<dl><dt><strong>K_NUMLOCK</strong> = 300</dl>
+
+<dl><dt><strong>K_PAGEDOWN</strong> = 281</dl>
+
+<dl><dt><strong>K_PAGEUP</strong> = 280</dl>
+
+<dl><dt><strong>K_PAUSE</strong> = 19</dl>
+
+<dl><dt><strong>K_PERIOD</strong> = 46</dl>
+
+<dl><dt><strong>K_PLUS</strong> = 43</dl>
+
+<dl><dt><strong>K_POWER</strong> = 320</dl>
+
+<dl><dt><strong>K_PRINT</strong> = 316</dl>
+
+<dl><dt><strong>K_QUESTION</strong> = 63</dl>
+
+<dl><dt><strong>K_QUOTE</strong> = 39</dl>
+
+<dl><dt><strong>K_QUOTEDBL</strong> = 34</dl>
+
+<dl><dt><strong>K_RALT</strong> = 307</dl>
+
+<dl><dt><strong>K_RCTRL</strong> = 305</dl>
+
+<dl><dt><strong>K_RETURN</strong> = 13</dl>
+
+<dl><dt><strong>K_RIGHT</strong> = 275</dl>
+
+<dl><dt><strong>K_RIGHTBRACKET</strong> = 93</dl>
+
+<dl><dt><strong>K_RIGHTPAREN</strong> = 41</dl>
+
+<dl><dt><strong>K_RMETA</strong> = 309</dl>
+
+<dl><dt><strong>K_RSHIFT</strong> = 303</dl>
+
+<dl><dt><strong>K_RSUPER</strong> = 312</dl>
+
+<dl><dt><strong>K_SCROLLOCK</strong> = 302</dl>
+
+<dl><dt><strong>K_SEMICOLON</strong> = 59</dl>
+
+<dl><dt><strong>K_SLASH</strong> = 47</dl>
+
+<dl><dt><strong>K_SPACE</strong> = 32</dl>
+
+<dl><dt><strong>K_SYSREQ</strong> = 317</dl>
+
+<dl><dt><strong>K_TAB</strong> = 9</dl>
+
+<dl><dt><strong>K_UNDERSCORE</strong> = 95</dl>
+
+<dl><dt><strong>K_UNKNOWN</strong> = 0</dl>
+
+<dl><dt><strong>K_UP</strong> = 273</dl>
+
+<dl><dt><strong>K_a</strong> = 97</dl>
+
+<dl><dt><strong>K_b</strong> = 98</dl>
+
+<dl><dt><strong>K_c</strong> = 99</dl>
+
+<dl><dt><strong>K_d</strong> = 100</dl>
+
+<dl><dt><strong>K_e</strong> = 101</dl>
+
+<dl><dt><strong>K_f</strong> = 102</dl>
+
+<dl><dt><strong>K_g</strong> = 103</dl>
+
+<dl><dt><strong>K_h</strong> = 104</dl>
+
+<dl><dt><strong>K_i</strong> = 105</dl>
+
+<dl><dt><strong>K_j</strong> = 106</dl>
+
+<dl><dt><strong>K_k</strong> = 107</dl>
+
+<dl><dt><strong>K_l</strong> = 108</dl>
+
+<dl><dt><strong>K_m</strong> = 109</dl>
+
+<dl><dt><strong>K_n</strong> = 110</dl>
+
+<dl><dt><strong>K_o</strong> = 111</dl>
+
+<dl><dt><strong>K_p</strong> = 112</dl>
+
+<dl><dt><strong>K_q</strong> = 113</dl>
+
+<dl><dt><strong>K_r</strong> = 114</dl>
+
+<dl><dt><strong>K_s</strong> = 115</dl>
+
+<dl><dt><strong>K_t</strong> = 116</dl>
+
+<dl><dt><strong>K_u</strong> = 117</dl>
+
+<dl><dt><strong>K_v</strong> = 118</dl>
+
+<dl><dt><strong>K_w</strong> = 119</dl>
+
+<dl><dt><strong>K_x</strong> = 120</dl>
+
+<dl><dt><strong>K_y</strong> = 121</dl>
+
+<dl><dt><strong>K_z</strong> = 122</dl>
+
+<dl><dt><strong>LIL_ENDIAN</strong> = 1234</dl>
+
+<dl><dt><strong>MOUSEBUTTONDOWN</strong> = 5</dl>
+
+<dl><dt><strong>MOUSEBUTTONUP</strong> = 6</dl>
+
+<dl><dt><strong>MOUSEMOTION</strong> = 4</dl>
+
+<dl><dt><strong>NOEVENT</strong> = 0</dl>
+
+<dl><dt><strong>NOFRAME</strong> = 32</dl>
+
+<dl><dt><strong>NUMEVENTS</strong> = 32</dl>
+
+<dl><dt><strong>OPENGL</strong> = 2</dl>
+
+<dl><dt><strong>OPENGLBLIT</strong> = 10</dl>
+
+<dl><dt><strong>PREALLOC</strong> = 16777216</dl>
+
+<dl><dt><strong>QUIT</strong> = 12</dl>
+
+<dl><dt><strong>RESIZABLE</strong> = 16</dl>
+
+<dl><dt><strong>RLEACCEL</strong> = 16384</dl>
+
+<dl><dt><strong>RLEACCELOK</strong> = 8192</dl>
+
+<dl><dt><strong>Rect</strong> = &lt;type 'pygame.Rect'&gt;<dd><tt><a href="#Keyboard-Rect">Rect</a>(left,&nbsp;top,&nbsp;width,&nbsp;height)&nbsp;-&gt;&nbsp;Rect<br>
+<a href="#Keyboard-Rect">Rect</a>((left,&nbsp;top),&nbsp;(width,&nbsp;height))&nbsp;-&gt;&nbsp;Rect<br>
+<a href="#Keyboard-Rect">Rect</a>(object)&nbsp;-&gt;&nbsp;Rect<br>
+pygame&nbsp;object&nbsp;for&nbsp;storing&nbsp;rectangular&nbsp;coordinates</tt></dl>
+
+<dl><dt><strong>SCRAP_BMP</strong> = 'image/bmp'</dl>
+
+<dl><dt><strong>SCRAP_CLIPBOARD</strong> = 0</dl>
+
+<dl><dt><strong>SCRAP_PBM</strong> = 'image/pbm'</dl>
+
+<dl><dt><strong>SCRAP_PPM</strong> = 'image/ppm'</dl>
+
+<dl><dt><strong>SCRAP_SELECTION</strong> = 1</dl>
+
+<dl><dt><strong>SCRAP_TEXT</strong> = 'text/plain'</dl>
+
+<dl><dt><strong>SRCALPHA</strong> = 65536</dl>
+
+<dl><dt><strong>SRCCOLORKEY</strong> = 4096</dl>
+
+<dl><dt><strong>SWSURFACE</strong> = 0</dl>
+
+<dl><dt><strong>SYSWMEVENT</strong> = 13</dl>
+
+<dl><dt><strong>TIMER_RESOLUTION</strong> = 10</dl>
+
+<dl><dt><strong>USEREVENT</strong> = 24</dl>
+
+<dl><dt><strong>USEREVENT_DROPFILE</strong> = 4096</dl>
+
+<dl><dt><strong>UYVY_OVERLAY</strong> = 1498831189</dl>
+
+<dl><dt><strong>VIDEOEXPOSE</strong> = 17</dl>
+
+<dl><dt><strong>VIDEORESIZE</strong> = 16</dl>
+
+<dl><dt><strong>YUY2_OVERLAY</strong> = 844715353</dl>
+
+<dl><dt><strong>YV12_OVERLAY</strong> = 842094169</dl>
+
+<dl><dt><strong>YVYU_OVERLAY</strong> = 1431918169</dl>
+
+<dl><dt><strong>color</strong> = &lt;module 'pygame.color' from 'c:\python27\lib\site-packages\pygame\color.pyd'&gt;</dl>
+
+<hr>
+Methods inherited from <a href="vgengine.systems.control.html#Controller">Controller</a>:<br>
+<dl><dt><a name="Keyboard-__init__"><strong>__init__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Keyboard-apply_actions"><strong>apply_actions</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Keyboard-press"><strong>press</strong></a>(self, *inputs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.control.html#Controller">Controller</a>:<br>
+<dl><dt><strong>actionsets</strong></dt>
+</dl>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.control.html#Controller">Controller</a>:<br>
+<dl><dt><strong>name</strong> = 'controller'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="Keyboard-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Keyboard-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Keyboard-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Keyboard-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Keyboard-update"><strong>update</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Mapping">class <strong>Mapping</strong></a>(<a href="__builtin__.html#tuple">__builtin__.tuple</a>)</font></td></tr>
+    
+<tr bgcolor="#ffc8d8"><td rowspan=2><tt>&nbsp;&nbsp;&nbsp;</tt></td>
+<td colspan=2><tt><a href="#Mapping">Mapping</a>(inputs,&nbsp;action,&nbsp;press_type)<br>&nbsp;</tt></td></tr>
+<tr><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.control.html#Mapping">Mapping</a></dd>
+<dd><a href="__builtin__.html#tuple">__builtin__.tuple</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Mapping-__getnewargs__"><strong>__getnewargs__</strong></a>(self)</dt><dd><tt>Return&nbsp;self&nbsp;as&nbsp;a&nbsp;plain&nbsp;<a href="__builtin__.html#tuple">tuple</a>.&nbsp;&nbsp;Used&nbsp;by&nbsp;copy&nbsp;and&nbsp;pickle.</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__getstate__"><strong>__getstate__</strong></a>(self)</dt><dd><tt>Exclude&nbsp;the&nbsp;OrderedDict&nbsp;from&nbsp;pickling</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><tt>Return&nbsp;a&nbsp;nicely&nbsp;formatted&nbsp;representation&nbsp;string</tt></dd></dl>
+
+<dl><dt><a name="Mapping-_asdict"><strong>_asdict</strong></a>(self)</dt><dd><tt>Return&nbsp;a&nbsp;new&nbsp;OrderedDict&nbsp;which&nbsp;maps&nbsp;field&nbsp;names&nbsp;to&nbsp;their&nbsp;values</tt></dd></dl>
+
+<dl><dt><a name="Mapping-_replace"><strong>_replace</strong></a>(_self, **kwds)</dt><dd><tt>Return&nbsp;a&nbsp;new&nbsp;<a href="#Mapping">Mapping</a>&nbsp;object&nbsp;replacing&nbsp;specified&nbsp;fields&nbsp;with&nbsp;new&nbsp;values</tt></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="Mapping-_make"><strong>_make</strong></a>(cls, iterable, new<font color="#909090">=&lt;built-in method __new__ of type object&gt;</font>, len<font color="#909090">=&lt;built-in function len&gt;</font>)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt><dd><tt>Make&nbsp;a&nbsp;new&nbsp;<a href="#Mapping">Mapping</a>&nbsp;object&nbsp;from&nbsp;a&nbsp;sequence&nbsp;or&nbsp;iterable</tt></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="Mapping-__new__"><strong>__new__</strong></a>(_cls, inputs, action, press_type)</dt><dd><tt>Create&nbsp;new&nbsp;instance&nbsp;of&nbsp;<a href="#Mapping">Mapping</a>(inputs,&nbsp;action,&nbsp;press_type)</tt></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>Return&nbsp;a&nbsp;new&nbsp;OrderedDict&nbsp;which&nbsp;maps&nbsp;field&nbsp;names&nbsp;to&nbsp;their&nbsp;values</tt></dd>
+</dl>
+<dl><dt><strong>action</strong></dt>
+<dd><tt>Alias&nbsp;for&nbsp;field&nbsp;number&nbsp;1</tt></dd>
+</dl>
+<dl><dt><strong>inputs</strong></dt>
+<dd><tt>Alias&nbsp;for&nbsp;field&nbsp;number&nbsp;0</tt></dd>
+</dl>
+<dl><dt><strong>press_type</strong></dt>
+<dd><tt>Alias&nbsp;for&nbsp;field&nbsp;number&nbsp;2</tt></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>_fields</strong> = ('inputs', 'action', 'press_type')</dl>
+
+<hr>
+Methods inherited from <a href="__builtin__.html#tuple">__builtin__.tuple</a>:<br>
+<dl><dt><a name="Mapping-__add__"><strong>__add__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__add__">__add__</a>(y)&nbsp;&lt;==&gt;&nbsp;x+y</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__contains__"><strong>__contains__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__contains__">__contains__</a>(y)&nbsp;&lt;==&gt;&nbsp;y&nbsp;in&nbsp;x</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__eq__"><strong>__eq__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__eq__">__eq__</a>(y)&nbsp;&lt;==&gt;&nbsp;x==y</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__ge__"><strong>__ge__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__ge__">__ge__</a>(y)&nbsp;&lt;==&gt;&nbsp;x&gt;=y</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__getattribute__"><strong>__getattribute__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__getattribute__">__getattribute__</a>('name')&nbsp;&lt;==&gt;&nbsp;x.name</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__getitem__"><strong>__getitem__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__getitem__">__getitem__</a>(y)&nbsp;&lt;==&gt;&nbsp;x[y]</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__getslice__"><strong>__getslice__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__getslice__">__getslice__</a>(i,&nbsp;j)&nbsp;&lt;==&gt;&nbsp;x[i:j]<br>
+&nbsp;<br>
+Use&nbsp;of&nbsp;negative&nbsp;indices&nbsp;is&nbsp;not&nbsp;supported.</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__gt__"><strong>__gt__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__gt__">__gt__</a>(y)&nbsp;&lt;==&gt;&nbsp;x&gt;y</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__hash__"><strong>__hash__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__hash__">__hash__</a>()&nbsp;&lt;==&gt;&nbsp;hash(x)</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__iter__"><strong>__iter__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__iter__">__iter__</a>()&nbsp;&lt;==&gt;&nbsp;iter(x)</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__le__"><strong>__le__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__le__">__le__</a>(y)&nbsp;&lt;==&gt;&nbsp;x&lt;=y</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__len__"><strong>__len__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__len__">__len__</a>()&nbsp;&lt;==&gt;&nbsp;len(x)</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__lt__"><strong>__lt__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__lt__">__lt__</a>(y)&nbsp;&lt;==&gt;&nbsp;x&lt;y</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__mul__"><strong>__mul__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__mul__">__mul__</a>(n)&nbsp;&lt;==&gt;&nbsp;x*n</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__ne__"><strong>__ne__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__ne__">__ne__</a>(y)&nbsp;&lt;==&gt;&nbsp;x!=y</tt></dd></dl>
+
+<dl><dt><a name="Mapping-__rmul__"><strong>__rmul__</strong></a>(...)</dt><dd><tt>x.<a href="#Mapping-__rmul__">__rmul__</a>(n)&nbsp;&lt;==&gt;&nbsp;n*x</tt></dd></dl>
+
+<dl><dt><a name="Mapping-count"><strong>count</strong></a>(...)</dt><dd><tt>T.<a href="#Mapping-count">count</a>(value)&nbsp;-&gt;&nbsp;integer&nbsp;--&nbsp;return&nbsp;number&nbsp;of&nbsp;occurrences&nbsp;of&nbsp;value</tt></dd></dl>
+
+<dl><dt><a name="Mapping-index"><strong>index</strong></a>(...)</dt><dd><tt>T.<a href="#Mapping-index">index</a>(value,&nbsp;[start,&nbsp;[stop]])&nbsp;-&gt;&nbsp;integer&nbsp;--&nbsp;return&nbsp;first&nbsp;index&nbsp;of&nbsp;value.<br>
+Raises&nbsp;ValueError&nbsp;if&nbsp;the&nbsp;value&nbsp;is&nbsp;not&nbsp;present.</tt></dd></dl>
+
+</td></tr></table> <strong>PressType</strong> = &lt;enum 'PressType'&gt;</td></tr></table>
+</body></html>

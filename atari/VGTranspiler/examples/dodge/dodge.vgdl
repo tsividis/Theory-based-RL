@@ -1,0 +1,101 @@
+Dodge : game_type=BasicGame gravity=(0, 0) grid=True
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+			Player : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=Grid()
+					 controller=EMPAgent()#IWAgent()
+					 #controller=Keyboard()
+					 color=BLUE
+					 score=RESOURCE(0, 100, 0)
+					 mass=60
+					 mask=8 # (0b11)
+		}
+		GridMover2 : body=Dynamic() grid=1
+		{
+			BulletSlowLeft    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=GridWalk()
+					 controller=Walker(LEFT)
+					 color=CYAN
+					 mass=60
+					 mask=2 # (0b01)
+			BulletSlowRight    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=GridWalk()
+					 #controller=Walker(RIGHT)
+					 color=YELLOW
+					 mass=60
+					 mask=2 # (0b01)
+			BulletSlowDown    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=GridWalk()
+					 controller=Walker(DOWN)
+					 color=PINK
+					 mass=60
+					 mask=1 # (0b01)
+			BulletSlowUp    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=GridWalk()
+					 controller=Walker(UP)
+					 color=ORANGE
+					 mass=60
+					 mask=4 # (0b01)
+			BulletFastDown    : shape=Square(40)
+					 sprite=Square(40)
+					 actionset=GridRun()
+					 controller=Walker(DOWN)
+					 color=RED
+					 mass=60
+					 mask=4 # (0b01)
+		}
+	  	Barrier: color=WHITE
+			  shape=Rect(40, 40)
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=15
+			  grid=40
+		Goal: color=GREEN
+			shape=Rect(40,40)
+			sprite=Rect(40,40)
+			body=Static()
+			mask=2
+			grid=40
+	ActionSets
+		Grid {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+		}
+		GridWalk {
+			LEFT > GridMove(-5,0)
+			RIGHT > GridMove(5,0)
+			UP > GridMove(0,5)
+			DOWN > GridMove(0,-5)
+			NONE > GridMove(0,0)
+		}
+		GridRun {
+			LEFT > GridMove(-7,0)
+			RIGHT > GridMove(7,0)
+			UP > GridMove(0,7)
+			DOWN > GridMove(0,-7)
+			NONE > GridMove(0,0)
+		}
+
+	Rules
+		GridOverlap(Player, Goal) > IncrementAttribute(Player, score, 1), WinGame()
+
+		GridAdjacent(Barrier, BulletSlowUp, VERTICAL) > ReverseDirection(BulletSlowUp)
+		GridAdjacent(Barrier, BulletSlowDown, VERTICAL) > ReverseDirection(BulletSlowDown)
+		GridAdjacent(Barrier, BulletFastDown, VERTICAL) > ReverseDirection(BulletFastDown)
+		GridAdjacent(Barrier, BulletSlowLeft, HORIZONTAL) > ReverseDirection(BulletSlowLeft)
+		GridAdjacent(Barrier, BulletSlowRight, HORIZONTAL) > ReverseDirection(BulletSlowRight)
+
+		GridOverlap(Player, BulletSlowUp) > Kill(Player), LoseGame()
+		GridOverlap(Player, BulletSlowDown) > Kill(Player), LoseGame()
+		GridOverlap(Player, BulletFastDown) > Kill(Player), LoseGame()
+		GridOverlap(Player, BulletSlowLeft) > Kill(Player), LoseGame()
+		GridOverlap(Player, BulletSlowRight) > Kill(Player), LoseGame()

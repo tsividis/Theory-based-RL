@@ -1,0 +1,13 @@
+Level: gravity = (0, 0)
+    Instances
+        Ball {
+            (0, 80, 0)
+        }
+        HorizontalBarrier {
+            (0, -240, 30)
+            (0, 240, 0)
+        }
+        VerticalBarrier {
+            (-400, 0, 0)
+            (400, 0, 0)
+        }

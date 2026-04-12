@@ -1,0 +1,94 @@
+TestGame : game_type = BasicGame gravity=(0, -1000)
+	
+	Classes
+		Player : shape=Rect(20, 20) 
+				 sprite=Rect(20, 20)
+	 			 body=Dynamic()
+		 		 actionset=RunJump()
+		 		 color=BLUE
+		 		 controller=Keyboard()
+		 		 friction=1
+		 		 mass=10
+
+		Block : shape=Rect(20, 20)
+				sprite=Rect(20, 20)
+				
+				{
+					StaticBlock : body=Static() mask=0
+					{
+					 	KillBlock    : color=GOLD
+					 	CreateBlock  : color=RED
+					 	PortalEnter  : color=YELLOW
+					 	PortalExit   : color=ORANGE
+					 	
+					 	ColorBlock   : color=GREEN
+
+					 	SpawnTrigger : color=FUCHSIA
+					 	SpawnPoint   : color=LIGHTGRAY
+
+					 	KillCondition: color=GREY
+
+					 	
+					 	
+				 	}
+				 	DynamicBlock : body=Dynamic() friction=1 mass=1
+				 	{
+				 		SpawnBlock   : color=BROWN
+				 		CloneBlock   : color=CYAN
+				 		AdjacentBlock: color=REDBROWN
+				 	}
+				}
+
+		Wall : shape=Rect(800, 20)
+			   sprite=Rect(800, 20)
+			   body=Static()
+			   color=WHITE
+			   friction=1
+	
+	ActionSets
+		Basic {
+			LEFT > Move(-1, 0)
+			RIGHT > Move(1, 0)
+			UP   > Move(0, 1)
+			DOWN > Move(0, -1)
+			# NONE > Move(0, 0)
+		}
+
+
+		RunJump {
+			LEFT  > Walk(-.5), AirWalk(-.25)
+			RIGHT > Walk(.5), AirWalk(.25)
+			SPACE     > Jump(6)
+		}
+
+	Rules
+
+		Collision(Player, CreateBlock) > SpawnAtLocation(KillBlock, ((0, 0), (0, 0)), 0), Kill(CreateBlock)
+		Collision(Player, PortalEnter) > Teleport(Player, PortalExit)
+
+		# VectorEval(VGDLInstance, VGDLProperty, psotion(of vector), value, operator)
+		VectorEval(Player, Velocity, 1, 0, <) & Collision(Player, KillCondition) > Kill(KillCondition)
+		VectorEval(Player, Velocity, 1, 0, >=) & Collision(Player, KillCondition) > Kill(Player)
+
+		# This rule has some problems - if there's no way for the collision to stop immediately.
+		# A way to apply rules on entering the collision might be the way to do this.
+		# Collision(Player, CloneBlock) > Clone(CloneBlock)
+		# But it's always caused problems.
+		Collision(SpawnBlock, CloneBlock) > Clone(CloneBlock), Kill(SpawnBlock)
+
+		# Some problems with spawning (Sprites appear below eachother)
+		Collision(Player, SpawnTrigger) > SpawnOnInstance(SpawnBlock, SpawnPoint), Kill(SpawnTrigger)
+
+		Collision(Player, ColorBlock) > SetAttribute(ColorBlock, color, FUCHSIA)
+
+		Adjacent(Player, AdjacentBlock, 50) > Teleport(AdjacentBlock, PortalExit)
+
+
+
+	#TerminationRules
+		# InstanceCount(Player, 0, =) > QuitGame()
+
+
+
+
+

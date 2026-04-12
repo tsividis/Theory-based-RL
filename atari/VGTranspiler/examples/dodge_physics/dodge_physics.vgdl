@@ -1,0 +1,91 @@
+DodgePhysics : game_type=BasicGame gravity=(0, 0)
+	Classes
+		Player : shape=Square(40) 
+				 sprite=Square(40) 
+				 actionset=Grid()
+				 body=Dynamic()
+				 controller=Keyboard()
+				 color=BLUE
+				 score=RESOURCE(0, 100, 0)
+				 mass=60
+				 mask=1
+		Bullet : body=Dynamic()
+		{
+			BulletSlowLeft    : shape=Square(39)
+					 sprite=Square(40)
+					 color=ORANGE
+					 mass=60
+					 velocity=(-50, 0)
+			   		 elasticity=1
+					 mask=2
+			BulletSlowRight    : shape=Square(39)
+					 sprite=Square(40)
+					 color=ORANGE
+					 mass=60
+					 velocity=(50, 0)
+			   		 elasticity=1
+					 mask=3
+			BulletSlowDown    : shape=Square(39)
+					 sprite=Square(40)
+					 color=ORANGE
+					 mass=60
+					 velocity=(0,-50)
+			   		 elasticity=1
+					 mask=3
+			BulletSlowUp    : shape=Square(39)
+					 sprite=Square(40)
+					 color=ORANGE
+					 mass=60 
+					 velocity=(0,50)
+			   		 elasticity=1
+					 mask=3
+			BulletFastDown    : shape=Square(39)
+					 sprite=Square(40)
+					 color=RED
+					 mass=60
+					 velocity=(0,-70)
+			   		 elasticity=1
+					 mask=3
+		}
+	  	Barrier: color=WHITE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  elasticity=1
+			  mask=3
+		Goal: color=GREEN
+			shape=Rect(40,40)
+			sprite=Rect(40,40)
+			body=Static()
+			mask=2
+
+	Groups
+		WhiteThings : color=WHITE
+		Bullets: color=ORANGE
+
+	ActionSets
+		Grid {
+			LEFT +> GridMove(-40,0)
+			RIGHT +> GridMove(40,0)
+			UP +> GridMove(0,40)
+			DOWN +> GridMove(0,-40)
+			NONE +> GridMove(0,0)
+		}
+
+	Rules
+
+		AlwaysTrue() > Freeze(GridMover, 40)
+		AlwaysTrue() > Freeze(GridMover2, 1)
+		Adjacent(Player, Goal,38) > IncrementAttribute(Player, score, 1), WinGame(), QuitGame()
+		# Adjacent(Barrier, BulletSlowUp, 40) > ReverseDirection(BulletSlowUp)
+		# Adjacent(Barrier, BulletSlowDown, 40) > ReverseDirection(BulletSlowDown)
+		# Adjacent(Barrier, BulletFastDown, 40) > ReverseDirection(BulletFastDown)
+		# Adjacent(Barrier, BulletSlowLeft, 40) > ReverseDirection(BulletSlowLeft)
+		# Adjacent(Barrier, BulletSlowRight, 40) > ReverseDirection(BulletSlowRight)
+		Adjacent(Player, BulletSlowUp, 30) > Kill(Player), QuitGame()
+		Adjacent(Player, BulletSlowDown, 30) > Kill(Player), QuitGame()
+		Adjacent(Player, BulletFastDown, 30) > Kill(Player), QuitGame()
+		Adjacent(Player, BulletSlowLeft, 30) > Kill(Player), QuitGame()
+		Adjacent(Player, BulletSlowRight, 30) > Kill(Player), QuitGame()
+		# For IW agent testing
+		Adjacent(Player, Barrier, 30) > Kill(Player), QuitGame()

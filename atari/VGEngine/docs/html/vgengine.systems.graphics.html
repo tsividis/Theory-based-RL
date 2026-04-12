@@ -1,0 +1,2475 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head><title>Python: module vgengine.systems.graphics</title>
+<meta charset="utf-8">
+</head><body bgcolor="#f0f0f8">
+
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="heading">
+<tr bgcolor="#7799ee">
+<td valign=bottom>&nbsp;<br>
+<font color="#ffffff" face="helvetica, arial">&nbsp;<br><big><big><strong><a href="vgengine.html"><font color="#ffffff">vgengine</font></a>.<a href="vgengine.systems.html"><font color="#ffffff">systems</font></a>.graphics</strong></big></big></font></td
+><td align=right valign=bottom
+><font color="#ffffff" face="helvetica, arial"><a href=".">index</a><br><a href="file:///C:/users/jake.burga/git/vgengine/vgengine/systems/graphics.py">c:\users\jake.burga\git\vgengine\vgengine\systems\graphics.py</a></font></td></tr></table>
+    <p></p>
+<p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#aa55cc">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#ffffff" face="helvetica, arial"><big><strong>Modules</strong></big></font></td></tr>
+    
+<tr><td bgcolor="#aa55cc"><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><table width="100%" summary="list"><tr><td width="25%" valign=top><a href="math.html">math</a><br>
+</td><td width="25%" valign=top><a href="pygame.html">pygame</a><br>
+</td><td width="25%" valign=top></td><td width="25%" valign=top></td></tr></table></td></tr></table><p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ee77aa">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#ffffff" face="helvetica, arial"><big><strong>Classes</strong></big></font></td></tr>
+    
+<tr><td bgcolor="#ee77aa"><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl>
+<dt><font face="helvetica, arial"><a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>(<a href="__builtin__.html#object">__builtin__.object</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Graphics">Graphics</a>
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a>
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Graphics2DGrid">Graphics2DGrid</a>
+</font></dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt><font face="helvetica, arial"><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>(<a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>(<a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>, <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#CircleSprite2D">CircleSprite2D</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#LineSegment">LineSegment</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#PolySprite2D">PolySprite2D</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#RectSprite2D">RectSprite2D</a>
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#RectSprite2DGrid">RectSprite2DGrid</a>
+</font></dt></dl>
+</dd>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Sprite2DGrid">Sprite2DGrid</a>
+</font></dt></dl>
+</dd>
+</dl>
+</dd>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a>(<a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Camera2D">Camera2D</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Sprite">Sprite</a>
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>(<a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>, <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>)
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#CircleSprite2D">CircleSprite2D</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#LineSegment">LineSegment</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#PolySprite2D">PolySprite2D</a>
+</font></dt><dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#RectSprite2D">RectSprite2D</a>
+</font></dt><dd>
+<dl>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#RectSprite2DGrid">RectSprite2DGrid</a>
+</font></dt></dl>
+</dd>
+<dt><font face="helvetica, arial"><a href="vgengine.systems.graphics.html#Sprite2DGrid">Sprite2DGrid</a>
+</font></dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+ <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Camera2D">class <strong>Camera2D</strong></a>(<a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a>)</font></td></tr>
+    
+<tr bgcolor="#ffc8d8"><td rowspan=2><tt>&nbsp;&nbsp;&nbsp;</tt></td>
+<td colspan=2><tt>Used&nbsp;as&nbsp;the&nbsp;view&nbsp;port.&nbsp;<br>
+Keeps&nbsp;tracks&nbsp;of&nbsp;the&nbsp;spites&nbsp;within&nbsp;view&nbsp;<br>
+of&nbsp;the&nbsp;camera&nbsp;and&nbsp;uses&nbsp;that&nbsp;to&nbsp;render&nbsp;<br>
+to&nbsp;its&nbsp;display.<br>
+&nbsp;<br>
+'Within&nbsp;sight&nbsp;of&nbsp;the&nbsp;camera'&nbsp;is&nbsp;partly&nbsp;<br>
+determined&nbsp;by&nbsp;the&nbsp;physics.&nbsp;Imagine&nbsp;a&nbsp;rectangle&nbsp;<br>
+that&nbsp;floats&nbsp;around&nbsp;in&nbsp;the&nbsp;physics&nbsp;space.&nbsp;<br>
+Things&nbsp;are&nbsp;then&nbsp;blitted&nbsp;onto&nbsp;than&nbsp;surface.&nbsp;<br>
+The&nbsp;surface&nbsp;is&nbsp;then&nbsp;scaled&nbsp;to&nbsp;fit&nbsp;the&nbsp;display.<br>
+&nbsp;<br>
+The&nbsp;job&nbsp;of&nbsp;the&nbsp;Camera&nbsp;is&nbsp;to&nbsp;draw&nbsp;sprites<br>
+onto&nbsp;a&nbsp;surface&nbsp;which&nbsp;should&nbsp;then&nbsp;be<br>
+drawn&nbsp;to&nbsp;the&nbsp;display&nbsp;itself.<br>
+&nbsp;<br>
+Can&nbsp;be&nbsp;moved&nbsp;around&nbsp;by&nbsp;changing&nbsp;its&nbsp;position.<br>
+&nbsp;<br>
+Should&nbsp;be&nbsp;able&nbsp;to&nbsp;attach&nbsp;to&nbsp;a&nbsp;game&nbsp;object&nbsp;(or&nbsp;body)<br>
+to&nbsp;follow.<br>
+&nbsp;<br>
+TODO<br>
+Should&nbsp;be&nbsp;able&nbsp;to&nbsp;adjust&nbsp;the&nbsp;way&nbsp;it&nbsp;follows:&nbsp;<br>
+-&nbsp;only&nbsp;moves&nbsp;when&nbsp;object&nbsp;moves&nbsp;a&nbsp;certain&nbsp;amount<br>
+-&nbsp;get&nbsp;pulled&nbsp;around&nbsp;by&nbsp;object&nbsp;like&nbsp;a&nbsp;gliding&nbsp;effect<br>
+-&nbsp;stops&nbsp;when&nbsp;hits&nbsp;edge&nbsp;of&nbsp;map&nbsp;(need&nbsp;to&nbsp;defineedge&nbsp;of&nbsp;map).)<br>&nbsp;</tt></td></tr>
+<tr><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#Camera2D">Camera2D</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Camera2D-__init__"><strong>__init__</strong></a>(self, size, background_color<font color="#909090">='black'</font>)</dt><dd><tt>The&nbsp;size&nbsp;of&nbsp;the&nbsp;camera&nbsp;display&nbsp;defaults&nbsp;to&nbsp;a&nbsp;known&nbsp;maximum.<br>
+Setting&nbsp;the&nbsp;camera&nbsp;size&nbsp;will&nbsp;set&nbsp;the&nbsp;aspect&nbsp;ratio.</tt></dd></dl>
+
+<dl><dt><a name="Camera2D-draw"><strong>draw</strong></a>(self, display)</dt></dl>
+
+<dl><dt><a name="Camera2D-fit"><strong>fit</strong></a>(self, sprites)</dt><dd><tt>Adjusts&nbsp;the&nbsp;view's&nbsp;size&nbsp;to&nbsp;<br>
+make&nbsp;all&nbsp;the&nbsp;sprites&nbsp;visible.<br>
+&nbsp;<br>
+Sprites&nbsp;can&nbsp;be&nbsp;any&nbsp;collection&nbsp;of&nbsp;sprites,<br>
+lists&nbsp;of&nbsp;sprites,&nbsp;or&nbsp;sprite&nbsp;groups.&nbsp;<br>
+&nbsp;<br>
+This&nbsp;seems&nbsp;like&nbsp;a&nbsp;stretch&nbsp;of&nbsp;a&nbsp;function...</tt></dd></dl>
+
+<dl><dt><a name="Camera2D-update"><strong>update</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>this&nbsp;should&nbsp;also&nbsp;update&nbsp;to&nbsp;see&nbsp;what&nbsp;sprites<br>
+are&nbsp;within&nbsp;view&nbsp;of&nbsp;the&nbsp;camera</tt></dd></dl>
+
+<dl><dt><a name="Camera2D-zoom"><strong>zoom</strong></a>(self, zoom_factor)</dt><dd><tt>changes&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;view&nbsp;<br>
+maintaining&nbsp;aspect&nbsp;ratio.&nbsp;<br>
+&nbsp;<br>
+a&nbsp;zoom_factor&nbsp;of&nbsp;2&nbsp;will&nbsp;halve&nbsp;<br>
+the&nbsp;'size'&nbsp;of&nbsp;the&nbsp;view.<br>
+&nbsp;<br>
+in&nbsp;this&nbsp;case,</tt></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>background_color</strong></dt>
+</dl>
+<dl><dt><strong>size</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>name</strong> = 'camera'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="Camera2D-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Camera2D-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Camera2D-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Camera2D-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="CircleSprite2D">class <strong>CircleSprite2D</strong></a>(<a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>)</font></td></tr>
+    
+<tr bgcolor="#ffc8d8"><td rowspan=2><tt>&nbsp;&nbsp;&nbsp;</tt></td>
+<td colspan=2><tt>A&nbsp;primitive&nbsp;sprite&nbsp;class&nbsp;for&nbsp;drawing&nbsp;a&nbsp;Circles.<br>&nbsp;</tt></td></tr>
+<tr><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#CircleSprite2D">CircleSprite2D</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a></dd>
+<dd><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a></dd>
+<dd><a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="CircleSprite2D-__init__"><strong>__init__</strong></a>(self, radius, line_width<font color="#909090">=0</font>, offset<font color="#909090">=(0, 0)</font>, color<font color="#909090">='white'</font>)</dt></dl>
+
+<hr>
+Methods inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><a name="CircleSprite2D-color_image"><strong>color_image</strong></a>(self, red, green, blue)</dt><dd><tt>RGB&nbsp;between&nbsp;0-1,&nbsp;or&nbsp;0-255:&nbsp;Sets&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue&nbsp;<br>
+colors&nbsp;of&nbsp;the&nbsp;image&nbsp;by&nbsp;the&nbsp;factors&nbsp;provided</tt></dd></dl>
+
+<dl><dt><a name="CircleSprite2D-init"><strong>init</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Should&nbsp;be&nbsp;used&nbsp;to&nbsp;initialize&nbsp;the&nbsp;graphics&nbsp;<br>
+of&nbsp;the&nbsp;sprite,&nbsp;in&nbsp;the&nbsp;same&nbsp;way&nbsp;that&nbsp;the<br>
+<a href="#Graphics">Graphics</a>&nbsp;system&nbsp;initializes&nbsp;displays.<br>
+&nbsp;<br>
+For&nbsp;instance,&nbsp;its&nbsp;image&nbsp;is&nbsp;'converted'&nbsp;to<br>
+turn&nbsp;disable&nbsp;alpha&nbsp;to&nbsp;speed&nbsp;up&nbsp;blitting.<br>
+&nbsp;<br>
+The&nbsp;reason&nbsp;to&nbsp;do&nbsp;this&nbsp;is&nbsp;because&nbsp;the&nbsp;display<br>
+needs&nbsp;to&nbsp;be&nbsp;initialized&nbsp;in&nbsp;order&nbsp;to&nbsp;convert<br>
+images.</tt></dd></dl>
+
+<dl><dt><a name="CircleSprite2D-reset_scale_and_rotation"><strong>reset_scale_and_rotation</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="CircleSprite2D-update"><strong>update</strong></a>(self, camera<font color="#909090">=None</font>)</dt><dd><tt>Matches&nbsp;the&nbsp;position&nbsp;of&nbsp;the&nbsp;sprite&nbsp;to&nbsp;the&nbsp;associated&nbsp;body.<br>
+&nbsp;<br>
+If&nbsp;no&nbsp;body&nbsp;is&nbsp;attached,&nbsp;just&nbsp;moves&nbsp;it&nbsp;to&nbsp;the&nbsp;appropriate&nbsp;offset.<br>
+&nbsp;<br>
+The&nbsp;object&nbsp;is&nbsp;then&nbsp;rotated&nbsp;by&nbsp;self.<strong>angle</strong>&nbsp;around&nbsp;the&nbsp;(0,&nbsp;0)&nbsp;relative&nbsp;to&nbsp;the&nbsp;offset.</tt></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><strong>angle</strong></dt>
+</dl>
+<dl><dt><strong>color</strong></dt>
+</dl>
+<dl><dt><strong>image</strong></dt>
+</dl>
+<dl><dt><strong>position</strong></dt>
+</dl>
+<dl><dt><strong>scale</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><a name="CircleSprite2D-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><strong>visible</strong></dt>
+<dd><tt>you&nbsp;can&nbsp;make&nbsp;this&nbsp;sprite&nbsp;disappear&nbsp;without&nbsp;removing&nbsp;it&nbsp;from&nbsp;the&nbsp;group,<br>
+assign&nbsp;0&nbsp;for&nbsp;invisible&nbsp;and&nbsp;1&nbsp;for&nbsp;visible</tt></dd>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><a name="CircleSprite2D-add"><strong>add</strong></a>(self, *groups)</dt><dd><tt>add&nbsp;the&nbsp;sprite&nbsp;to&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#CircleSprite2D-add">add</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The<br>
+<a href="#Sprite">Sprite</a>&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;not&nbsp;already&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="CircleSprite2D-add_internal"><strong>add_internal</strong></a>(self, group)</dt></dl>
+
+<dl><dt><a name="CircleSprite2D-alive"><strong>alive</strong></a>(self)</dt><dd><tt>does&nbsp;the&nbsp;sprite&nbsp;belong&nbsp;to&nbsp;any&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#CircleSprite2D-alive">alive</a>():&nbsp;return&nbsp;bool<br>
+&nbsp;<br>
+Returns&nbsp;True&nbsp;when&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;belongs&nbsp;to&nbsp;one&nbsp;or&nbsp;more&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="CircleSprite2D-groups"><strong>groups</strong></a>(self)</dt><dd><tt>list&nbsp;of&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a><br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#CircleSprite2D-groups">groups</a>():&nbsp;return&nbsp;group_list<br>
+&nbsp;<br>
+Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a>.</tt></dd></dl>
+
+<dl><dt><a name="CircleSprite2D-kill"><strong>kill</strong></a>(self)</dt><dd><tt>remove&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;from&nbsp;all&nbsp;Groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#CircleSprite2D-kill">kill</a>():&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+The&nbsp;<a href="#Sprite">Sprite</a>&nbsp;is&nbsp;removed&nbsp;from&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;it.&nbsp;This&nbsp;won't<br>
+change&nbsp;anything&nbsp;about&nbsp;the&nbsp;state&nbsp;of&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>.&nbsp;It&nbsp;is&nbsp;possible&nbsp;to<br>
+continue&nbsp;to&nbsp;use&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;after&nbsp;this&nbsp;method&nbsp;has&nbsp;been&nbsp;called,&nbsp;including<br>
+adding&nbsp;it&nbsp;to&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="CircleSprite2D-remove"><strong>remove</strong></a>(self, *groups)</dt><dd><tt>remove&nbsp;the&nbsp;sprite&nbsp;from&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#CircleSprite2D-remove">remove</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The&nbsp;<a href="#Sprite">Sprite</a><br>
+will&nbsp;be&nbsp;removed&nbsp;from&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;currently&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="CircleSprite2D-remove_internal"><strong>remove_internal</strong></a>(self, group)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="CircleSprite2D-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="CircleSprite2D-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Graphics">class <strong>Graphics</strong></a>(<a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>)</font></td></tr>
+    
+<tr bgcolor="#ffc8d8"><td rowspan=2><tt>&nbsp;&nbsp;&nbsp;</tt></td>
+<td colspan=2><tt>An&nbsp;abstract&nbsp;base&nbsp;class&nbsp;for&nbsp;the&nbsp;<a href="#Graphics">Graphics</a>&nbsp;system<br>&nbsp;</tt></td></tr>
+<tr><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#Graphics">Graphics</a></dd>
+<dd><a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Graphics-display"><strong>display</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>component_type</strong> = &lt;class 'vgengine.systems.graphics._GraphicsComponent'&gt;</dl>
+
+<dl><dt><strong>name</strong> = 'graphics'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><a name="Graphics-__contains__"><strong>__contains__</strong></a>(self, component)</dt></dl>
+
+<dl><dt><a name="Graphics-__init__"><strong>__init__</strong></a>(self)</dt><dd><tt>Overriding&nbsp;init&nbsp;allows&nbsp;you&nbsp;to&nbsp;override&nbsp;the&nbsp;<br>
+default&nbsp;way&nbsp;to&nbsp;store&nbsp;components.<br>
+As&nbsp;long&nbsp;as&nbsp;you&nbsp;override&nbsp;the&nbsp;other&nbsp;helper<br>
+functions,&nbsp;it&nbsp;will&nbsp;work&nbsp;fine.</tt></dd></dl>
+
+<dl><dt><a name="Graphics-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Graphics-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Graphics-add"><strong>add</strong></a>(self, *components)</dt><dd><tt>Adds&nbsp;the&nbsp;passed&nbsp;components&nbsp;to&nbsp;the&nbsp;system</tt></dd></dl>
+
+<dl><dt><a name="Graphics-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics-initialize_new_components"><strong>initialize_new_components</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics-remove"><strong>remove</strong></a>(self, *components)</dt></dl>
+
+<dl><dt><a name="Graphics-update"><strong>update</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>components</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Graphics2D">class <strong>Graphics2D</strong></a>(<a href="vgengine.systems.graphics.html#Graphics">Graphics</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Graphics">Graphics</a></dd>
+<dd><a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Graphics2D-__init__"><strong>__init__</strong></a>(self, size)</dt></dl>
+
+<dl><dt><a name="Graphics2D-display"><strong>display</strong></a>(self, display<font color="#909090">=None</font>, fps<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Draws&nbsp;the&nbsp;camera&nbsp;and&nbsp;sprites&nbsp;to&nbsp;the&nbsp;screen<br>
+and&nbsp;updates&nbsp;the&nbsp;passed&nbsp;in&nbsp;display.<br>
+&nbsp;<br>
+And&nbsp;for&nbsp;some&nbsp;reason,&nbsp;we&nbsp;also&nbsp;tick&nbsp;the&nbsp;clock&nbsp;here.<br>
+This&nbsp;seems&nbsp;really&nbsp;bad&nbsp;all&nbsp;of&nbsp;a&nbsp;sudden.</tt></dd></dl>
+
+<dl><dt><a name="Graphics2D-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics2D-quit"><strong>quit</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics2D-set_caption"><strong>set_caption</strong></a>(self, title, icontitle<font color="#909090">=None</font>)</dt><dd><tt>Set&nbsp;the&nbsp;current&nbsp;window&nbsp;caption</tt></dd></dl>
+
+<dl><dt><a name="Graphics2D-update"><strong>update</strong></a>(self, display<font color="#909090">=None</font>, fps<font color="#909090">=None</font>, resolution<font color="#909090">=(0, 0)</font>, flags<font color="#909090">=0</font>, depth<font color="#909090">=0</font>, **kwargs)</dt><dd><tt>updates&nbsp;everything&nbsp;within&nbsp;the&nbsp;<a href="#Graphics">Graphics</a>&nbsp;system<br>
+&nbsp;<br>
+recalculates&nbsp;view&nbsp;<br>
+&nbsp;<br>
+calculates&nbsp;fps&nbsp;and&nbsp;displays&nbsp;it</tt></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="Graphics2D-convert"><strong>convert</strong></a>(self, position, display, camera)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<dl><dt><a name="Graphics2D-create_display"><strong>create_display</strong></a>(self, resolution<font color="#909090">=(0, 0)</font>, flags<font color="#909090">=0</font>, depth<font color="#909090">=0</font>)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<dl><dt><a name="Graphics2D-destroy_display"><strong>destroy_display</strong></a>(self, display)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<dl><dt><a name="Graphics2D-get_fit_rect"><strong>get_fit_rect</strong></a>(self, camera, display_rect)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt><dd><tt>calculates&nbsp;the&nbsp;view&nbsp;offset&nbsp;and&nbsp;view&nbsp;scale<br>
+based&nbsp;on&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;current&nbsp;display_rect<br>
+and&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;current&nbsp;camera.<br>
+@rtype&nbsp;(tuple,&nbsp;tuple)<br>
+@return&nbsp;((x_offset,&nbsp;y_offset),&nbsp;(width,&nbsp;height))</tt></dd></dl>
+
+<dl><dt><a name="Graphics2D-get_inputs"><strong>get_inputs</strong></a>(self, display, **kwargs)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>camera</strong></dt>
+</dl>
+<dl><dt><strong>cameras</strong></dt>
+</dl>
+<dl><dt><strong>components</strong></dt>
+<dd><tt>@rtype&nbsp;set<br>
+@return&nbsp;components&nbsp;in&nbsp;the&nbsp;graphics</tt></dd>
+</dl>
+<dl><dt><strong>sprites</strong></dt>
+<dd><tt>@rtype&nbsp;set<br>
+@return&nbsp;sprites&nbsp;in&nbsp;the&nbsp;graphics</tt></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>ACTIVEEVENT</strong> = 1</dl>
+
+<dl><dt><strong>ANYFORMAT</strong> = 268435456</dl>
+
+<dl><dt><strong>ASYNCBLIT</strong> = 4</dl>
+
+<dl><dt><strong>AUDIO_S16</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S16LSB</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S16MSB</strong> = 36880</dl>
+
+<dl><dt><strong>AUDIO_S16SYS</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S8</strong> = 32776</dl>
+
+<dl><dt><strong>AUDIO_U16</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U16LSB</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U16MSB</strong> = 4112</dl>
+
+<dl><dt><strong>AUDIO_U16SYS</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U8</strong> = 8</dl>
+
+<dl><dt><strong>BIG_ENDIAN</strong> = 4321</dl>
+
+<dl><dt><strong>BLEND_ADD</strong> = 1</dl>
+
+<dl><dt><strong>BLEND_MAX</strong> = 5</dl>
+
+<dl><dt><strong>BLEND_MIN</strong> = 4</dl>
+
+<dl><dt><strong>BLEND_MULT</strong> = 3</dl>
+
+<dl><dt><strong>BLEND_PREMULTIPLIED</strong> = 17</dl>
+
+<dl><dt><strong>BLEND_RGBA_ADD</strong> = 6</dl>
+
+<dl><dt><strong>BLEND_RGBA_MAX</strong> = 16</dl>
+
+<dl><dt><strong>BLEND_RGBA_MIN</strong> = 9</dl>
+
+<dl><dt><strong>BLEND_RGBA_MULT</strong> = 8</dl>
+
+<dl><dt><strong>BLEND_RGBA_SUB</strong> = 7</dl>
+
+<dl><dt><strong>BLEND_RGB_ADD</strong> = 1</dl>
+
+<dl><dt><strong>BLEND_RGB_MAX</strong> = 5</dl>
+
+<dl><dt><strong>BLEND_RGB_MIN</strong> = 4</dl>
+
+<dl><dt><strong>BLEND_RGB_MULT</strong> = 3</dl>
+
+<dl><dt><strong>BLEND_RGB_SUB</strong> = 2</dl>
+
+<dl><dt><strong>BLEND_SUB</strong> = 2</dl>
+
+<dl><dt><strong>BUTTON_X1</strong> = 6</dl>
+
+<dl><dt><strong>BUTTON_X2</strong> = 7</dl>
+
+<dl><dt><strong>Color</strong> = &lt;type 'pygame.Color'&gt;<dd><tt><a href="#Graphics2D-Color">Color</a>(name)&nbsp;-&gt;&nbsp;Color<br>
+<a href="#Graphics2D-Color">Color</a>(r,&nbsp;g,&nbsp;b,&nbsp;a)&nbsp;-&gt;&nbsp;Color<br>
+<a href="#Graphics2D-Color">Color</a>(rgbvalue)&nbsp;-&gt;&nbsp;Color<br>
+pygame&nbsp;object&nbsp;for&nbsp;color&nbsp;representations</tt></dl>
+
+<dl><dt><strong>DOUBLEBUF</strong> = 1073741824</dl>
+
+<dl><dt><strong>FULLSCREEN</strong> = -2147483648</dl>
+
+<dl><dt><strong>GL_ACCELERATED_VISUAL</strong> = 15</dl>
+
+<dl><dt><strong>GL_ACCUM_ALPHA_SIZE</strong> = 11</dl>
+
+<dl><dt><strong>GL_ACCUM_BLUE_SIZE</strong> = 10</dl>
+
+<dl><dt><strong>GL_ACCUM_GREEN_SIZE</strong> = 9</dl>
+
+<dl><dt><strong>GL_ACCUM_RED_SIZE</strong> = 8</dl>
+
+<dl><dt><strong>GL_ALPHA_SIZE</strong> = 3</dl>
+
+<dl><dt><strong>GL_BLUE_SIZE</strong> = 2</dl>
+
+<dl><dt><strong>GL_BUFFER_SIZE</strong> = 4</dl>
+
+<dl><dt><strong>GL_DEPTH_SIZE</strong> = 6</dl>
+
+<dl><dt><strong>GL_DOUBLEBUFFER</strong> = 5</dl>
+
+<dl><dt><strong>GL_GREEN_SIZE</strong> = 1</dl>
+
+<dl><dt><strong>GL_MULTISAMPLEBUFFERS</strong> = 13</dl>
+
+<dl><dt><strong>GL_MULTISAMPLESAMPLES</strong> = 14</dl>
+
+<dl><dt><strong>GL_RED_SIZE</strong> = 0</dl>
+
+<dl><dt><strong>GL_STENCIL_SIZE</strong> = 7</dl>
+
+<dl><dt><strong>GL_STEREO</strong> = 12</dl>
+
+<dl><dt><strong>GL_SWAP_CONTROL</strong> = 16</dl>
+
+<dl><dt><strong>HAT_CENTERED</strong> = 0</dl>
+
+<dl><dt><strong>HAT_DOWN</strong> = 4</dl>
+
+<dl><dt><strong>HAT_LEFT</strong> = 8</dl>
+
+<dl><dt><strong>HAT_LEFTDOWN</strong> = 12</dl>
+
+<dl><dt><strong>HAT_LEFTUP</strong> = 9</dl>
+
+<dl><dt><strong>HAT_RIGHT</strong> = 2</dl>
+
+<dl><dt><strong>HAT_RIGHTDOWN</strong> = 6</dl>
+
+<dl><dt><strong>HAT_RIGHTUP</strong> = 3</dl>
+
+<dl><dt><strong>HAT_UP</strong> = 1</dl>
+
+<dl><dt><strong>HWACCEL</strong> = 256</dl>
+
+<dl><dt><strong>HWPALETTE</strong> = 536870912</dl>
+
+<dl><dt><strong>HWSURFACE</strong> = 1</dl>
+
+<dl><dt><strong>IYUV_OVERLAY</strong> = 1448433993</dl>
+
+<dl><dt><strong>JOYAXISMOTION</strong> = 7</dl>
+
+<dl><dt><strong>JOYBALLMOTION</strong> = 8</dl>
+
+<dl><dt><strong>JOYBUTTONDOWN</strong> = 10</dl>
+
+<dl><dt><strong>JOYBUTTONUP</strong> = 11</dl>
+
+<dl><dt><strong>JOYHATMOTION</strong> = 9</dl>
+
+<dl><dt><strong>KEYDOWN</strong> = 2</dl>
+
+<dl><dt><strong>KEYUP</strong> = 3</dl>
+
+<dl><dt><strong>KMOD_ALT</strong> = 768</dl>
+
+<dl><dt><strong>KMOD_CAPS</strong> = 8192</dl>
+
+<dl><dt><strong>KMOD_CTRL</strong> = 192</dl>
+
+<dl><dt><strong>KMOD_LALT</strong> = 256</dl>
+
+<dl><dt><strong>KMOD_LCTRL</strong> = 64</dl>
+
+<dl><dt><strong>KMOD_LMETA</strong> = 1024</dl>
+
+<dl><dt><strong>KMOD_LSHIFT</strong> = 1</dl>
+
+<dl><dt><strong>KMOD_META</strong> = 3072</dl>
+
+<dl><dt><strong>KMOD_MODE</strong> = 16384</dl>
+
+<dl><dt><strong>KMOD_NONE</strong> = 0</dl>
+
+<dl><dt><strong>KMOD_NUM</strong> = 4096</dl>
+
+<dl><dt><strong>KMOD_RALT</strong> = 512</dl>
+
+<dl><dt><strong>KMOD_RCTRL</strong> = 128</dl>
+
+<dl><dt><strong>KMOD_RMETA</strong> = 2048</dl>
+
+<dl><dt><strong>KMOD_RSHIFT</strong> = 2</dl>
+
+<dl><dt><strong>KMOD_SHIFT</strong> = 3</dl>
+
+<dl><dt><strong>K_0</strong> = 48</dl>
+
+<dl><dt><strong>K_1</strong> = 49</dl>
+
+<dl><dt><strong>K_2</strong> = 50</dl>
+
+<dl><dt><strong>K_3</strong> = 51</dl>
+
+<dl><dt><strong>K_4</strong> = 52</dl>
+
+<dl><dt><strong>K_5</strong> = 53</dl>
+
+<dl><dt><strong>K_6</strong> = 54</dl>
+
+<dl><dt><strong>K_7</strong> = 55</dl>
+
+<dl><dt><strong>K_8</strong> = 56</dl>
+
+<dl><dt><strong>K_9</strong> = 57</dl>
+
+<dl><dt><strong>K_AMPERSAND</strong> = 38</dl>
+
+<dl><dt><strong>K_ASTERISK</strong> = 42</dl>
+
+<dl><dt><strong>K_AT</strong> = 64</dl>
+
+<dl><dt><strong>K_BACKQUOTE</strong> = 96</dl>
+
+<dl><dt><strong>K_BACKSLASH</strong> = 92</dl>
+
+<dl><dt><strong>K_BACKSPACE</strong> = 8</dl>
+
+<dl><dt><strong>K_BREAK</strong> = 318</dl>
+
+<dl><dt><strong>K_CAPSLOCK</strong> = 301</dl>
+
+<dl><dt><strong>K_CARET</strong> = 94</dl>
+
+<dl><dt><strong>K_CLEAR</strong> = 12</dl>
+
+<dl><dt><strong>K_COLON</strong> = 58</dl>
+
+<dl><dt><strong>K_COMMA</strong> = 44</dl>
+
+<dl><dt><strong>K_DELETE</strong> = 127</dl>
+
+<dl><dt><strong>K_DOLLAR</strong> = 36</dl>
+
+<dl><dt><strong>K_DOWN</strong> = 274</dl>
+
+<dl><dt><strong>K_END</strong> = 279</dl>
+
+<dl><dt><strong>K_EQUALS</strong> = 61</dl>
+
+<dl><dt><strong>K_ESCAPE</strong> = 27</dl>
+
+<dl><dt><strong>K_EURO</strong> = 321</dl>
+
+<dl><dt><strong>K_EXCLAIM</strong> = 33</dl>
+
+<dl><dt><strong>K_F1</strong> = 282</dl>
+
+<dl><dt><strong>K_F10</strong> = 291</dl>
+
+<dl><dt><strong>K_F11</strong> = 292</dl>
+
+<dl><dt><strong>K_F12</strong> = 293</dl>
+
+<dl><dt><strong>K_F13</strong> = 294</dl>
+
+<dl><dt><strong>K_F14</strong> = 295</dl>
+
+<dl><dt><strong>K_F15</strong> = 296</dl>
+
+<dl><dt><strong>K_F2</strong> = 283</dl>
+
+<dl><dt><strong>K_F3</strong> = 284</dl>
+
+<dl><dt><strong>K_F4</strong> = 285</dl>
+
+<dl><dt><strong>K_F5</strong> = 286</dl>
+
+<dl><dt><strong>K_F6</strong> = 287</dl>
+
+<dl><dt><strong>K_F7</strong> = 288</dl>
+
+<dl><dt><strong>K_F8</strong> = 289</dl>
+
+<dl><dt><strong>K_F9</strong> = 290</dl>
+
+<dl><dt><strong>K_FIRST</strong> = 0</dl>
+
+<dl><dt><strong>K_GREATER</strong> = 62</dl>
+
+<dl><dt><strong>K_HASH</strong> = 35</dl>
+
+<dl><dt><strong>K_HELP</strong> = 315</dl>
+
+<dl><dt><strong>K_HOME</strong> = 278</dl>
+
+<dl><dt><strong>K_INSERT</strong> = 277</dl>
+
+<dl><dt><strong>K_KP0</strong> = 256</dl>
+
+<dl><dt><strong>K_KP1</strong> = 257</dl>
+
+<dl><dt><strong>K_KP2</strong> = 258</dl>
+
+<dl><dt><strong>K_KP3</strong> = 259</dl>
+
+<dl><dt><strong>K_KP4</strong> = 260</dl>
+
+<dl><dt><strong>K_KP5</strong> = 261</dl>
+
+<dl><dt><strong>K_KP6</strong> = 262</dl>
+
+<dl><dt><strong>K_KP7</strong> = 263</dl>
+
+<dl><dt><strong>K_KP8</strong> = 264</dl>
+
+<dl><dt><strong>K_KP9</strong> = 265</dl>
+
+<dl><dt><strong>K_KP_DIVIDE</strong> = 267</dl>
+
+<dl><dt><strong>K_KP_ENTER</strong> = 271</dl>
+
+<dl><dt><strong>K_KP_EQUALS</strong> = 272</dl>
+
+<dl><dt><strong>K_KP_MINUS</strong> = 269</dl>
+
+<dl><dt><strong>K_KP_MULTIPLY</strong> = 268</dl>
+
+<dl><dt><strong>K_KP_PERIOD</strong> = 266</dl>
+
+<dl><dt><strong>K_KP_PLUS</strong> = 270</dl>
+
+<dl><dt><strong>K_LALT</strong> = 308</dl>
+
+<dl><dt><strong>K_LAST</strong> = 323</dl>
+
+<dl><dt><strong>K_LCTRL</strong> = 306</dl>
+
+<dl><dt><strong>K_LEFT</strong> = 276</dl>
+
+<dl><dt><strong>K_LEFTBRACKET</strong> = 91</dl>
+
+<dl><dt><strong>K_LEFTPAREN</strong> = 40</dl>
+
+<dl><dt><strong>K_LESS</strong> = 60</dl>
+
+<dl><dt><strong>K_LMETA</strong> = 310</dl>
+
+<dl><dt><strong>K_LSHIFT</strong> = 304</dl>
+
+<dl><dt><strong>K_LSUPER</strong> = 311</dl>
+
+<dl><dt><strong>K_MENU</strong> = 319</dl>
+
+<dl><dt><strong>K_MINUS</strong> = 45</dl>
+
+<dl><dt><strong>K_MODE</strong> = 313</dl>
+
+<dl><dt><strong>K_NUMLOCK</strong> = 300</dl>
+
+<dl><dt><strong>K_PAGEDOWN</strong> = 281</dl>
+
+<dl><dt><strong>K_PAGEUP</strong> = 280</dl>
+
+<dl><dt><strong>K_PAUSE</strong> = 19</dl>
+
+<dl><dt><strong>K_PERIOD</strong> = 46</dl>
+
+<dl><dt><strong>K_PLUS</strong> = 43</dl>
+
+<dl><dt><strong>K_POWER</strong> = 320</dl>
+
+<dl><dt><strong>K_PRINT</strong> = 316</dl>
+
+<dl><dt><strong>K_QUESTION</strong> = 63</dl>
+
+<dl><dt><strong>K_QUOTE</strong> = 39</dl>
+
+<dl><dt><strong>K_QUOTEDBL</strong> = 34</dl>
+
+<dl><dt><strong>K_RALT</strong> = 307</dl>
+
+<dl><dt><strong>K_RCTRL</strong> = 305</dl>
+
+<dl><dt><strong>K_RETURN</strong> = 13</dl>
+
+<dl><dt><strong>K_RIGHT</strong> = 275</dl>
+
+<dl><dt><strong>K_RIGHTBRACKET</strong> = 93</dl>
+
+<dl><dt><strong>K_RIGHTPAREN</strong> = 41</dl>
+
+<dl><dt><strong>K_RMETA</strong> = 309</dl>
+
+<dl><dt><strong>K_RSHIFT</strong> = 303</dl>
+
+<dl><dt><strong>K_RSUPER</strong> = 312</dl>
+
+<dl><dt><strong>K_SCROLLOCK</strong> = 302</dl>
+
+<dl><dt><strong>K_SEMICOLON</strong> = 59</dl>
+
+<dl><dt><strong>K_SLASH</strong> = 47</dl>
+
+<dl><dt><strong>K_SPACE</strong> = 32</dl>
+
+<dl><dt><strong>K_SYSREQ</strong> = 317</dl>
+
+<dl><dt><strong>K_TAB</strong> = 9</dl>
+
+<dl><dt><strong>K_UNDERSCORE</strong> = 95</dl>
+
+<dl><dt><strong>K_UNKNOWN</strong> = 0</dl>
+
+<dl><dt><strong>K_UP</strong> = 273</dl>
+
+<dl><dt><strong>K_a</strong> = 97</dl>
+
+<dl><dt><strong>K_b</strong> = 98</dl>
+
+<dl><dt><strong>K_c</strong> = 99</dl>
+
+<dl><dt><strong>K_d</strong> = 100</dl>
+
+<dl><dt><strong>K_e</strong> = 101</dl>
+
+<dl><dt><strong>K_f</strong> = 102</dl>
+
+<dl><dt><strong>K_g</strong> = 103</dl>
+
+<dl><dt><strong>K_h</strong> = 104</dl>
+
+<dl><dt><strong>K_i</strong> = 105</dl>
+
+<dl><dt><strong>K_j</strong> = 106</dl>
+
+<dl><dt><strong>K_k</strong> = 107</dl>
+
+<dl><dt><strong>K_l</strong> = 108</dl>
+
+<dl><dt><strong>K_m</strong> = 109</dl>
+
+<dl><dt><strong>K_n</strong> = 110</dl>
+
+<dl><dt><strong>K_o</strong> = 111</dl>
+
+<dl><dt><strong>K_p</strong> = 112</dl>
+
+<dl><dt><strong>K_q</strong> = 113</dl>
+
+<dl><dt><strong>K_r</strong> = 114</dl>
+
+<dl><dt><strong>K_s</strong> = 115</dl>
+
+<dl><dt><strong>K_t</strong> = 116</dl>
+
+<dl><dt><strong>K_u</strong> = 117</dl>
+
+<dl><dt><strong>K_v</strong> = 118</dl>
+
+<dl><dt><strong>K_w</strong> = 119</dl>
+
+<dl><dt><strong>K_x</strong> = 120</dl>
+
+<dl><dt><strong>K_y</strong> = 121</dl>
+
+<dl><dt><strong>K_z</strong> = 122</dl>
+
+<dl><dt><strong>LIL_ENDIAN</strong> = 1234</dl>
+
+<dl><dt><strong>MOUSEBUTTONDOWN</strong> = 5</dl>
+
+<dl><dt><strong>MOUSEBUTTONUP</strong> = 6</dl>
+
+<dl><dt><strong>MOUSEMOTION</strong> = 4</dl>
+
+<dl><dt><strong>NOEVENT</strong> = 0</dl>
+
+<dl><dt><strong>NOFRAME</strong> = 32</dl>
+
+<dl><dt><strong>NUMEVENTS</strong> = 32</dl>
+
+<dl><dt><strong>OPENGL</strong> = 2</dl>
+
+<dl><dt><strong>OPENGLBLIT</strong> = 10</dl>
+
+<dl><dt><strong>PREALLOC</strong> = 16777216</dl>
+
+<dl><dt><strong>QUIT</strong> = 12</dl>
+
+<dl><dt><strong>RESIZABLE</strong> = 16</dl>
+
+<dl><dt><strong>RLEACCEL</strong> = 16384</dl>
+
+<dl><dt><strong>RLEACCELOK</strong> = 8192</dl>
+
+<dl><dt><strong>Rect</strong> = &lt;type 'pygame.Rect'&gt;<dd><tt><a href="#Graphics2D-Rect">Rect</a>(left,&nbsp;top,&nbsp;width,&nbsp;height)&nbsp;-&gt;&nbsp;Rect<br>
+<a href="#Graphics2D-Rect">Rect</a>((left,&nbsp;top),&nbsp;(width,&nbsp;height))&nbsp;-&gt;&nbsp;Rect<br>
+<a href="#Graphics2D-Rect">Rect</a>(object)&nbsp;-&gt;&nbsp;Rect<br>
+pygame&nbsp;object&nbsp;for&nbsp;storing&nbsp;rectangular&nbsp;coordinates</tt></dl>
+
+<dl><dt><strong>SCRAP_BMP</strong> = 'image/bmp'</dl>
+
+<dl><dt><strong>SCRAP_CLIPBOARD</strong> = 0</dl>
+
+<dl><dt><strong>SCRAP_PBM</strong> = 'image/pbm'</dl>
+
+<dl><dt><strong>SCRAP_PPM</strong> = 'image/ppm'</dl>
+
+<dl><dt><strong>SCRAP_SELECTION</strong> = 1</dl>
+
+<dl><dt><strong>SCRAP_TEXT</strong> = 'text/plain'</dl>
+
+<dl><dt><strong>SRCALPHA</strong> = 65536</dl>
+
+<dl><dt><strong>SRCCOLORKEY</strong> = 4096</dl>
+
+<dl><dt><strong>SWSURFACE</strong> = 0</dl>
+
+<dl><dt><strong>SYSWMEVENT</strong> = 13</dl>
+
+<dl><dt><strong>TIMER_RESOLUTION</strong> = 10</dl>
+
+<dl><dt><strong>USEREVENT</strong> = 24</dl>
+
+<dl><dt><strong>USEREVENT_DROPFILE</strong> = 4096</dl>
+
+<dl><dt><strong>UYVY_OVERLAY</strong> = 1498831189</dl>
+
+<dl><dt><strong>VIDEOEXPOSE</strong> = 17</dl>
+
+<dl><dt><strong>VIDEORESIZE</strong> = 16</dl>
+
+<dl><dt><strong>YUY2_OVERLAY</strong> = 844715353</dl>
+
+<dl><dt><strong>YV12_OVERLAY</strong> = 842094169</dl>
+
+<dl><dt><strong>YVYU_OVERLAY</strong> = 1431918169</dl>
+
+<dl><dt><strong>color</strong> = &lt;module 'pygame.color' from 'c:\python27\lib\site-packages\pygame\color.pyd'&gt;</dl>
+
+<dl><dt><strong>event_map</strong> = {2: ('keydown', ('unicode', 'key', 'mod')), 3: ('keyup', ('key', 'mod')), 5: ('click', ('pos', 'button')), 6: ('unclick', ('pos', 'button')), 12: ('quit', ()), 16: ('resize', ('size', 'w', 'h'))}</dl>
+
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Graphics">Graphics</a>:<br>
+<dl><dt><strong>component_type</strong> = &lt;class 'vgengine.systems.graphics._GraphicsComponent'&gt;</dl>
+
+<dl><dt><strong>name</strong> = 'graphics'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><a name="Graphics2D-__contains__"><strong>__contains__</strong></a>(self, component)</dt></dl>
+
+<dl><dt><a name="Graphics2D-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Graphics2D-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Graphics2D-add"><strong>add</strong></a>(self, *components)</dt><dd><tt>Adds&nbsp;the&nbsp;passed&nbsp;components&nbsp;to&nbsp;the&nbsp;system</tt></dd></dl>
+
+<dl><dt><a name="Graphics2D-initialize_new_components"><strong>initialize_new_components</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics2D-remove"><strong>remove</strong></a>(self, *components)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Graphics2DGrid">class <strong>Graphics2DGrid</strong></a>(<a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#Graphics2DGrid">Graphics2DGrid</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Graphics">Graphics</a></dd>
+<dd><a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods inherited from <a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a>:<br>
+<dl><dt><a name="Graphics2DGrid-__init__"><strong>__init__</strong></a>(self, size)</dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-display"><strong>display</strong></a>(self, display<font color="#909090">=None</font>, fps<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Draws&nbsp;the&nbsp;camera&nbsp;and&nbsp;sprites&nbsp;to&nbsp;the&nbsp;screen<br>
+and&nbsp;updates&nbsp;the&nbsp;passed&nbsp;in&nbsp;display.<br>
+&nbsp;<br>
+And&nbsp;for&nbsp;some&nbsp;reason,&nbsp;we&nbsp;also&nbsp;tick&nbsp;the&nbsp;clock&nbsp;here.<br>
+This&nbsp;seems&nbsp;really&nbsp;bad&nbsp;all&nbsp;of&nbsp;a&nbsp;sudden.</tt></dd></dl>
+
+<dl><dt><a name="Graphics2DGrid-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-quit"><strong>quit</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-set_caption"><strong>set_caption</strong></a>(self, title, icontitle<font color="#909090">=None</font>)</dt><dd><tt>Set&nbsp;the&nbsp;current&nbsp;window&nbsp;caption</tt></dd></dl>
+
+<dl><dt><a name="Graphics2DGrid-update"><strong>update</strong></a>(self, display<font color="#909090">=None</font>, fps<font color="#909090">=None</font>, resolution<font color="#909090">=(0, 0)</font>, flags<font color="#909090">=0</font>, depth<font color="#909090">=0</font>, **kwargs)</dt><dd><tt>updates&nbsp;everything&nbsp;within&nbsp;the&nbsp;<a href="#Graphics">Graphics</a>&nbsp;system<br>
+&nbsp;<br>
+recalculates&nbsp;view&nbsp;<br>
+&nbsp;<br>
+calculates&nbsp;fps&nbsp;and&nbsp;displays&nbsp;it</tt></dd></dl>
+
+<hr>
+Class methods inherited from <a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a>:<br>
+<dl><dt><a name="Graphics2DGrid-convert"><strong>convert</strong></a>(self, position, display, camera)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-create_display"><strong>create_display</strong></a>(self, resolution<font color="#909090">=(0, 0)</font>, flags<font color="#909090">=0</font>, depth<font color="#909090">=0</font>)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-destroy_display"><strong>destroy_display</strong></a>(self, display)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-get_fit_rect"><strong>get_fit_rect</strong></a>(self, camera, display_rect)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt><dd><tt>calculates&nbsp;the&nbsp;view&nbsp;offset&nbsp;and&nbsp;view&nbsp;scale<br>
+based&nbsp;on&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;current&nbsp;display_rect<br>
+and&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;current&nbsp;camera.<br>
+@rtype&nbsp;(tuple,&nbsp;tuple)<br>
+@return&nbsp;((x_offset,&nbsp;y_offset),&nbsp;(width,&nbsp;height))</tt></dd></dl>
+
+<dl><dt><a name="Graphics2DGrid-get_inputs"><strong>get_inputs</strong></a>(self, display, **kwargs)<font color="#909090"><font face="helvetica, arial"> from <a href="__builtin__.html#type">__builtin__.type</a></font></font></dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a>:<br>
+<dl><dt><strong>camera</strong></dt>
+</dl>
+<dl><dt><strong>cameras</strong></dt>
+</dl>
+<dl><dt><strong>components</strong></dt>
+<dd><tt>@rtype&nbsp;set<br>
+@return&nbsp;components&nbsp;in&nbsp;the&nbsp;graphics</tt></dd>
+</dl>
+<dl><dt><strong>sprites</strong></dt>
+<dd><tt>@rtype&nbsp;set<br>
+@return&nbsp;sprites&nbsp;in&nbsp;the&nbsp;graphics</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Graphics2D">Graphics2D</a>:<br>
+<dl><dt><strong>ACTIVEEVENT</strong> = 1</dl>
+
+<dl><dt><strong>ANYFORMAT</strong> = 268435456</dl>
+
+<dl><dt><strong>ASYNCBLIT</strong> = 4</dl>
+
+<dl><dt><strong>AUDIO_S16</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S16LSB</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S16MSB</strong> = 36880</dl>
+
+<dl><dt><strong>AUDIO_S16SYS</strong> = 32784</dl>
+
+<dl><dt><strong>AUDIO_S8</strong> = 32776</dl>
+
+<dl><dt><strong>AUDIO_U16</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U16LSB</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U16MSB</strong> = 4112</dl>
+
+<dl><dt><strong>AUDIO_U16SYS</strong> = 16</dl>
+
+<dl><dt><strong>AUDIO_U8</strong> = 8</dl>
+
+<dl><dt><strong>BIG_ENDIAN</strong> = 4321</dl>
+
+<dl><dt><strong>BLEND_ADD</strong> = 1</dl>
+
+<dl><dt><strong>BLEND_MAX</strong> = 5</dl>
+
+<dl><dt><strong>BLEND_MIN</strong> = 4</dl>
+
+<dl><dt><strong>BLEND_MULT</strong> = 3</dl>
+
+<dl><dt><strong>BLEND_PREMULTIPLIED</strong> = 17</dl>
+
+<dl><dt><strong>BLEND_RGBA_ADD</strong> = 6</dl>
+
+<dl><dt><strong>BLEND_RGBA_MAX</strong> = 16</dl>
+
+<dl><dt><strong>BLEND_RGBA_MIN</strong> = 9</dl>
+
+<dl><dt><strong>BLEND_RGBA_MULT</strong> = 8</dl>
+
+<dl><dt><strong>BLEND_RGBA_SUB</strong> = 7</dl>
+
+<dl><dt><strong>BLEND_RGB_ADD</strong> = 1</dl>
+
+<dl><dt><strong>BLEND_RGB_MAX</strong> = 5</dl>
+
+<dl><dt><strong>BLEND_RGB_MIN</strong> = 4</dl>
+
+<dl><dt><strong>BLEND_RGB_MULT</strong> = 3</dl>
+
+<dl><dt><strong>BLEND_RGB_SUB</strong> = 2</dl>
+
+<dl><dt><strong>BLEND_SUB</strong> = 2</dl>
+
+<dl><dt><strong>BUTTON_X1</strong> = 6</dl>
+
+<dl><dt><strong>BUTTON_X2</strong> = 7</dl>
+
+<dl><dt><strong>Color</strong> = &lt;type 'pygame.Color'&gt;<dd><tt><a href="#Graphics2DGrid-Color">Color</a>(name)&nbsp;-&gt;&nbsp;Color<br>
+<a href="#Graphics2DGrid-Color">Color</a>(r,&nbsp;g,&nbsp;b,&nbsp;a)&nbsp;-&gt;&nbsp;Color<br>
+<a href="#Graphics2DGrid-Color">Color</a>(rgbvalue)&nbsp;-&gt;&nbsp;Color<br>
+pygame&nbsp;object&nbsp;for&nbsp;color&nbsp;representations</tt></dl>
+
+<dl><dt><strong>DOUBLEBUF</strong> = 1073741824</dl>
+
+<dl><dt><strong>FULLSCREEN</strong> = -2147483648</dl>
+
+<dl><dt><strong>GL_ACCELERATED_VISUAL</strong> = 15</dl>
+
+<dl><dt><strong>GL_ACCUM_ALPHA_SIZE</strong> = 11</dl>
+
+<dl><dt><strong>GL_ACCUM_BLUE_SIZE</strong> = 10</dl>
+
+<dl><dt><strong>GL_ACCUM_GREEN_SIZE</strong> = 9</dl>
+
+<dl><dt><strong>GL_ACCUM_RED_SIZE</strong> = 8</dl>
+
+<dl><dt><strong>GL_ALPHA_SIZE</strong> = 3</dl>
+
+<dl><dt><strong>GL_BLUE_SIZE</strong> = 2</dl>
+
+<dl><dt><strong>GL_BUFFER_SIZE</strong> = 4</dl>
+
+<dl><dt><strong>GL_DEPTH_SIZE</strong> = 6</dl>
+
+<dl><dt><strong>GL_DOUBLEBUFFER</strong> = 5</dl>
+
+<dl><dt><strong>GL_GREEN_SIZE</strong> = 1</dl>
+
+<dl><dt><strong>GL_MULTISAMPLEBUFFERS</strong> = 13</dl>
+
+<dl><dt><strong>GL_MULTISAMPLESAMPLES</strong> = 14</dl>
+
+<dl><dt><strong>GL_RED_SIZE</strong> = 0</dl>
+
+<dl><dt><strong>GL_STENCIL_SIZE</strong> = 7</dl>
+
+<dl><dt><strong>GL_STEREO</strong> = 12</dl>
+
+<dl><dt><strong>GL_SWAP_CONTROL</strong> = 16</dl>
+
+<dl><dt><strong>HAT_CENTERED</strong> = 0</dl>
+
+<dl><dt><strong>HAT_DOWN</strong> = 4</dl>
+
+<dl><dt><strong>HAT_LEFT</strong> = 8</dl>
+
+<dl><dt><strong>HAT_LEFTDOWN</strong> = 12</dl>
+
+<dl><dt><strong>HAT_LEFTUP</strong> = 9</dl>
+
+<dl><dt><strong>HAT_RIGHT</strong> = 2</dl>
+
+<dl><dt><strong>HAT_RIGHTDOWN</strong> = 6</dl>
+
+<dl><dt><strong>HAT_RIGHTUP</strong> = 3</dl>
+
+<dl><dt><strong>HAT_UP</strong> = 1</dl>
+
+<dl><dt><strong>HWACCEL</strong> = 256</dl>
+
+<dl><dt><strong>HWPALETTE</strong> = 536870912</dl>
+
+<dl><dt><strong>HWSURFACE</strong> = 1</dl>
+
+<dl><dt><strong>IYUV_OVERLAY</strong> = 1448433993</dl>
+
+<dl><dt><strong>JOYAXISMOTION</strong> = 7</dl>
+
+<dl><dt><strong>JOYBALLMOTION</strong> = 8</dl>
+
+<dl><dt><strong>JOYBUTTONDOWN</strong> = 10</dl>
+
+<dl><dt><strong>JOYBUTTONUP</strong> = 11</dl>
+
+<dl><dt><strong>JOYHATMOTION</strong> = 9</dl>
+
+<dl><dt><strong>KEYDOWN</strong> = 2</dl>
+
+<dl><dt><strong>KEYUP</strong> = 3</dl>
+
+<dl><dt><strong>KMOD_ALT</strong> = 768</dl>
+
+<dl><dt><strong>KMOD_CAPS</strong> = 8192</dl>
+
+<dl><dt><strong>KMOD_CTRL</strong> = 192</dl>
+
+<dl><dt><strong>KMOD_LALT</strong> = 256</dl>
+
+<dl><dt><strong>KMOD_LCTRL</strong> = 64</dl>
+
+<dl><dt><strong>KMOD_LMETA</strong> = 1024</dl>
+
+<dl><dt><strong>KMOD_LSHIFT</strong> = 1</dl>
+
+<dl><dt><strong>KMOD_META</strong> = 3072</dl>
+
+<dl><dt><strong>KMOD_MODE</strong> = 16384</dl>
+
+<dl><dt><strong>KMOD_NONE</strong> = 0</dl>
+
+<dl><dt><strong>KMOD_NUM</strong> = 4096</dl>
+
+<dl><dt><strong>KMOD_RALT</strong> = 512</dl>
+
+<dl><dt><strong>KMOD_RCTRL</strong> = 128</dl>
+
+<dl><dt><strong>KMOD_RMETA</strong> = 2048</dl>
+
+<dl><dt><strong>KMOD_RSHIFT</strong> = 2</dl>
+
+<dl><dt><strong>KMOD_SHIFT</strong> = 3</dl>
+
+<dl><dt><strong>K_0</strong> = 48</dl>
+
+<dl><dt><strong>K_1</strong> = 49</dl>
+
+<dl><dt><strong>K_2</strong> = 50</dl>
+
+<dl><dt><strong>K_3</strong> = 51</dl>
+
+<dl><dt><strong>K_4</strong> = 52</dl>
+
+<dl><dt><strong>K_5</strong> = 53</dl>
+
+<dl><dt><strong>K_6</strong> = 54</dl>
+
+<dl><dt><strong>K_7</strong> = 55</dl>
+
+<dl><dt><strong>K_8</strong> = 56</dl>
+
+<dl><dt><strong>K_9</strong> = 57</dl>
+
+<dl><dt><strong>K_AMPERSAND</strong> = 38</dl>
+
+<dl><dt><strong>K_ASTERISK</strong> = 42</dl>
+
+<dl><dt><strong>K_AT</strong> = 64</dl>
+
+<dl><dt><strong>K_BACKQUOTE</strong> = 96</dl>
+
+<dl><dt><strong>K_BACKSLASH</strong> = 92</dl>
+
+<dl><dt><strong>K_BACKSPACE</strong> = 8</dl>
+
+<dl><dt><strong>K_BREAK</strong> = 318</dl>
+
+<dl><dt><strong>K_CAPSLOCK</strong> = 301</dl>
+
+<dl><dt><strong>K_CARET</strong> = 94</dl>
+
+<dl><dt><strong>K_CLEAR</strong> = 12</dl>
+
+<dl><dt><strong>K_COLON</strong> = 58</dl>
+
+<dl><dt><strong>K_COMMA</strong> = 44</dl>
+
+<dl><dt><strong>K_DELETE</strong> = 127</dl>
+
+<dl><dt><strong>K_DOLLAR</strong> = 36</dl>
+
+<dl><dt><strong>K_DOWN</strong> = 274</dl>
+
+<dl><dt><strong>K_END</strong> = 279</dl>
+
+<dl><dt><strong>K_EQUALS</strong> = 61</dl>
+
+<dl><dt><strong>K_ESCAPE</strong> = 27</dl>
+
+<dl><dt><strong>K_EURO</strong> = 321</dl>
+
+<dl><dt><strong>K_EXCLAIM</strong> = 33</dl>
+
+<dl><dt><strong>K_F1</strong> = 282</dl>
+
+<dl><dt><strong>K_F10</strong> = 291</dl>
+
+<dl><dt><strong>K_F11</strong> = 292</dl>
+
+<dl><dt><strong>K_F12</strong> = 293</dl>
+
+<dl><dt><strong>K_F13</strong> = 294</dl>
+
+<dl><dt><strong>K_F14</strong> = 295</dl>
+
+<dl><dt><strong>K_F15</strong> = 296</dl>
+
+<dl><dt><strong>K_F2</strong> = 283</dl>
+
+<dl><dt><strong>K_F3</strong> = 284</dl>
+
+<dl><dt><strong>K_F4</strong> = 285</dl>
+
+<dl><dt><strong>K_F5</strong> = 286</dl>
+
+<dl><dt><strong>K_F6</strong> = 287</dl>
+
+<dl><dt><strong>K_F7</strong> = 288</dl>
+
+<dl><dt><strong>K_F8</strong> = 289</dl>
+
+<dl><dt><strong>K_F9</strong> = 290</dl>
+
+<dl><dt><strong>K_FIRST</strong> = 0</dl>
+
+<dl><dt><strong>K_GREATER</strong> = 62</dl>
+
+<dl><dt><strong>K_HASH</strong> = 35</dl>
+
+<dl><dt><strong>K_HELP</strong> = 315</dl>
+
+<dl><dt><strong>K_HOME</strong> = 278</dl>
+
+<dl><dt><strong>K_INSERT</strong> = 277</dl>
+
+<dl><dt><strong>K_KP0</strong> = 256</dl>
+
+<dl><dt><strong>K_KP1</strong> = 257</dl>
+
+<dl><dt><strong>K_KP2</strong> = 258</dl>
+
+<dl><dt><strong>K_KP3</strong> = 259</dl>
+
+<dl><dt><strong>K_KP4</strong> = 260</dl>
+
+<dl><dt><strong>K_KP5</strong> = 261</dl>
+
+<dl><dt><strong>K_KP6</strong> = 262</dl>
+
+<dl><dt><strong>K_KP7</strong> = 263</dl>
+
+<dl><dt><strong>K_KP8</strong> = 264</dl>
+
+<dl><dt><strong>K_KP9</strong> = 265</dl>
+
+<dl><dt><strong>K_KP_DIVIDE</strong> = 267</dl>
+
+<dl><dt><strong>K_KP_ENTER</strong> = 271</dl>
+
+<dl><dt><strong>K_KP_EQUALS</strong> = 272</dl>
+
+<dl><dt><strong>K_KP_MINUS</strong> = 269</dl>
+
+<dl><dt><strong>K_KP_MULTIPLY</strong> = 268</dl>
+
+<dl><dt><strong>K_KP_PERIOD</strong> = 266</dl>
+
+<dl><dt><strong>K_KP_PLUS</strong> = 270</dl>
+
+<dl><dt><strong>K_LALT</strong> = 308</dl>
+
+<dl><dt><strong>K_LAST</strong> = 323</dl>
+
+<dl><dt><strong>K_LCTRL</strong> = 306</dl>
+
+<dl><dt><strong>K_LEFT</strong> = 276</dl>
+
+<dl><dt><strong>K_LEFTBRACKET</strong> = 91</dl>
+
+<dl><dt><strong>K_LEFTPAREN</strong> = 40</dl>
+
+<dl><dt><strong>K_LESS</strong> = 60</dl>
+
+<dl><dt><strong>K_LMETA</strong> = 310</dl>
+
+<dl><dt><strong>K_LSHIFT</strong> = 304</dl>
+
+<dl><dt><strong>K_LSUPER</strong> = 311</dl>
+
+<dl><dt><strong>K_MENU</strong> = 319</dl>
+
+<dl><dt><strong>K_MINUS</strong> = 45</dl>
+
+<dl><dt><strong>K_MODE</strong> = 313</dl>
+
+<dl><dt><strong>K_NUMLOCK</strong> = 300</dl>
+
+<dl><dt><strong>K_PAGEDOWN</strong> = 281</dl>
+
+<dl><dt><strong>K_PAGEUP</strong> = 280</dl>
+
+<dl><dt><strong>K_PAUSE</strong> = 19</dl>
+
+<dl><dt><strong>K_PERIOD</strong> = 46</dl>
+
+<dl><dt><strong>K_PLUS</strong> = 43</dl>
+
+<dl><dt><strong>K_POWER</strong> = 320</dl>
+
+<dl><dt><strong>K_PRINT</strong> = 316</dl>
+
+<dl><dt><strong>K_QUESTION</strong> = 63</dl>
+
+<dl><dt><strong>K_QUOTE</strong> = 39</dl>
+
+<dl><dt><strong>K_QUOTEDBL</strong> = 34</dl>
+
+<dl><dt><strong>K_RALT</strong> = 307</dl>
+
+<dl><dt><strong>K_RCTRL</strong> = 305</dl>
+
+<dl><dt><strong>K_RETURN</strong> = 13</dl>
+
+<dl><dt><strong>K_RIGHT</strong> = 275</dl>
+
+<dl><dt><strong>K_RIGHTBRACKET</strong> = 93</dl>
+
+<dl><dt><strong>K_RIGHTPAREN</strong> = 41</dl>
+
+<dl><dt><strong>K_RMETA</strong> = 309</dl>
+
+<dl><dt><strong>K_RSHIFT</strong> = 303</dl>
+
+<dl><dt><strong>K_RSUPER</strong> = 312</dl>
+
+<dl><dt><strong>K_SCROLLOCK</strong> = 302</dl>
+
+<dl><dt><strong>K_SEMICOLON</strong> = 59</dl>
+
+<dl><dt><strong>K_SLASH</strong> = 47</dl>
+
+<dl><dt><strong>K_SPACE</strong> = 32</dl>
+
+<dl><dt><strong>K_SYSREQ</strong> = 317</dl>
+
+<dl><dt><strong>K_TAB</strong> = 9</dl>
+
+<dl><dt><strong>K_UNDERSCORE</strong> = 95</dl>
+
+<dl><dt><strong>K_UNKNOWN</strong> = 0</dl>
+
+<dl><dt><strong>K_UP</strong> = 273</dl>
+
+<dl><dt><strong>K_a</strong> = 97</dl>
+
+<dl><dt><strong>K_b</strong> = 98</dl>
+
+<dl><dt><strong>K_c</strong> = 99</dl>
+
+<dl><dt><strong>K_d</strong> = 100</dl>
+
+<dl><dt><strong>K_e</strong> = 101</dl>
+
+<dl><dt><strong>K_f</strong> = 102</dl>
+
+<dl><dt><strong>K_g</strong> = 103</dl>
+
+<dl><dt><strong>K_h</strong> = 104</dl>
+
+<dl><dt><strong>K_i</strong> = 105</dl>
+
+<dl><dt><strong>K_j</strong> = 106</dl>
+
+<dl><dt><strong>K_k</strong> = 107</dl>
+
+<dl><dt><strong>K_l</strong> = 108</dl>
+
+<dl><dt><strong>K_m</strong> = 109</dl>
+
+<dl><dt><strong>K_n</strong> = 110</dl>
+
+<dl><dt><strong>K_o</strong> = 111</dl>
+
+<dl><dt><strong>K_p</strong> = 112</dl>
+
+<dl><dt><strong>K_q</strong> = 113</dl>
+
+<dl><dt><strong>K_r</strong> = 114</dl>
+
+<dl><dt><strong>K_s</strong> = 115</dl>
+
+<dl><dt><strong>K_t</strong> = 116</dl>
+
+<dl><dt><strong>K_u</strong> = 117</dl>
+
+<dl><dt><strong>K_v</strong> = 118</dl>
+
+<dl><dt><strong>K_w</strong> = 119</dl>
+
+<dl><dt><strong>K_x</strong> = 120</dl>
+
+<dl><dt><strong>K_y</strong> = 121</dl>
+
+<dl><dt><strong>K_z</strong> = 122</dl>
+
+<dl><dt><strong>LIL_ENDIAN</strong> = 1234</dl>
+
+<dl><dt><strong>MOUSEBUTTONDOWN</strong> = 5</dl>
+
+<dl><dt><strong>MOUSEBUTTONUP</strong> = 6</dl>
+
+<dl><dt><strong>MOUSEMOTION</strong> = 4</dl>
+
+<dl><dt><strong>NOEVENT</strong> = 0</dl>
+
+<dl><dt><strong>NOFRAME</strong> = 32</dl>
+
+<dl><dt><strong>NUMEVENTS</strong> = 32</dl>
+
+<dl><dt><strong>OPENGL</strong> = 2</dl>
+
+<dl><dt><strong>OPENGLBLIT</strong> = 10</dl>
+
+<dl><dt><strong>PREALLOC</strong> = 16777216</dl>
+
+<dl><dt><strong>QUIT</strong> = 12</dl>
+
+<dl><dt><strong>RESIZABLE</strong> = 16</dl>
+
+<dl><dt><strong>RLEACCEL</strong> = 16384</dl>
+
+<dl><dt><strong>RLEACCELOK</strong> = 8192</dl>
+
+<dl><dt><strong>Rect</strong> = &lt;type 'pygame.Rect'&gt;<dd><tt><a href="#Graphics2DGrid-Rect">Rect</a>(left,&nbsp;top,&nbsp;width,&nbsp;height)&nbsp;-&gt;&nbsp;Rect<br>
+<a href="#Graphics2DGrid-Rect">Rect</a>((left,&nbsp;top),&nbsp;(width,&nbsp;height))&nbsp;-&gt;&nbsp;Rect<br>
+<a href="#Graphics2DGrid-Rect">Rect</a>(object)&nbsp;-&gt;&nbsp;Rect<br>
+pygame&nbsp;object&nbsp;for&nbsp;storing&nbsp;rectangular&nbsp;coordinates</tt></dl>
+
+<dl><dt><strong>SCRAP_BMP</strong> = 'image/bmp'</dl>
+
+<dl><dt><strong>SCRAP_CLIPBOARD</strong> = 0</dl>
+
+<dl><dt><strong>SCRAP_PBM</strong> = 'image/pbm'</dl>
+
+<dl><dt><strong>SCRAP_PPM</strong> = 'image/ppm'</dl>
+
+<dl><dt><strong>SCRAP_SELECTION</strong> = 1</dl>
+
+<dl><dt><strong>SCRAP_TEXT</strong> = 'text/plain'</dl>
+
+<dl><dt><strong>SRCALPHA</strong> = 65536</dl>
+
+<dl><dt><strong>SRCCOLORKEY</strong> = 4096</dl>
+
+<dl><dt><strong>SWSURFACE</strong> = 0</dl>
+
+<dl><dt><strong>SYSWMEVENT</strong> = 13</dl>
+
+<dl><dt><strong>TIMER_RESOLUTION</strong> = 10</dl>
+
+<dl><dt><strong>USEREVENT</strong> = 24</dl>
+
+<dl><dt><strong>USEREVENT_DROPFILE</strong> = 4096</dl>
+
+<dl><dt><strong>UYVY_OVERLAY</strong> = 1498831189</dl>
+
+<dl><dt><strong>VIDEOEXPOSE</strong> = 17</dl>
+
+<dl><dt><strong>VIDEORESIZE</strong> = 16</dl>
+
+<dl><dt><strong>YUY2_OVERLAY</strong> = 844715353</dl>
+
+<dl><dt><strong>YV12_OVERLAY</strong> = 842094169</dl>
+
+<dl><dt><strong>YVYU_OVERLAY</strong> = 1431918169</dl>
+
+<dl><dt><strong>color</strong> = &lt;module 'pygame.color' from 'c:\python27\lib\site-packages\pygame\color.pyd'&gt;</dl>
+
+<dl><dt><strong>event_map</strong> = {2: ('keydown', ('unicode', 'key', 'mod')), 3: ('keyup', ('key', 'mod')), 5: ('click', ('pos', 'button')), 6: ('unclick', ('pos', 'button')), 12: ('quit', ()), 16: ('resize', ('size', 'w', 'h'))}</dl>
+
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Graphics">Graphics</a>:<br>
+<dl><dt><strong>component_type</strong> = &lt;class 'vgengine.systems.graphics._GraphicsComponent'&gt;</dl>
+
+<dl><dt><strong>name</strong> = 'graphics'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><a name="Graphics2DGrid-__contains__"><strong>__contains__</strong></a>(self, component)</dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-add"><strong>add</strong></a>(self, *components)</dt><dd><tt>Adds&nbsp;the&nbsp;passed&nbsp;components&nbsp;to&nbsp;the&nbsp;system</tt></dd></dl>
+
+<dl><dt><a name="Graphics2DGrid-initialize_new_components"><strong>initialize_new_components</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Graphics2DGrid-remove"><strong>remove</strong></a>(self, *components)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.system.html#SystemABC">cbd.system.SystemABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="LineSegment">class <strong>LineSegment</strong></a>(<a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#LineSegment">LineSegment</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a></dd>
+<dd><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a></dd>
+<dd><a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="LineSegment-__init__"><strong>__init__</strong></a>(self, a, b, radius, offset<font color="#909090">=(0, 0)</font>, color<font color="#909090">='white'</font>)</dt></dl>
+
+<hr>
+Methods inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><a name="LineSegment-color_image"><strong>color_image</strong></a>(self, red, green, blue)</dt><dd><tt>RGB&nbsp;between&nbsp;0-1,&nbsp;or&nbsp;0-255:&nbsp;Sets&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue&nbsp;<br>
+colors&nbsp;of&nbsp;the&nbsp;image&nbsp;by&nbsp;the&nbsp;factors&nbsp;provided</tt></dd></dl>
+
+<dl><dt><a name="LineSegment-init"><strong>init</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Should&nbsp;be&nbsp;used&nbsp;to&nbsp;initialize&nbsp;the&nbsp;graphics&nbsp;<br>
+of&nbsp;the&nbsp;sprite,&nbsp;in&nbsp;the&nbsp;same&nbsp;way&nbsp;that&nbsp;the<br>
+<a href="#Graphics">Graphics</a>&nbsp;system&nbsp;initializes&nbsp;displays.<br>
+&nbsp;<br>
+For&nbsp;instance,&nbsp;its&nbsp;image&nbsp;is&nbsp;'converted'&nbsp;to<br>
+turn&nbsp;disable&nbsp;alpha&nbsp;to&nbsp;speed&nbsp;up&nbsp;blitting.<br>
+&nbsp;<br>
+The&nbsp;reason&nbsp;to&nbsp;do&nbsp;this&nbsp;is&nbsp;because&nbsp;the&nbsp;display<br>
+needs&nbsp;to&nbsp;be&nbsp;initialized&nbsp;in&nbsp;order&nbsp;to&nbsp;convert<br>
+images.</tt></dd></dl>
+
+<dl><dt><a name="LineSegment-reset_scale_and_rotation"><strong>reset_scale_and_rotation</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="LineSegment-update"><strong>update</strong></a>(self, camera<font color="#909090">=None</font>)</dt><dd><tt>Matches&nbsp;the&nbsp;position&nbsp;of&nbsp;the&nbsp;sprite&nbsp;to&nbsp;the&nbsp;associated&nbsp;body.<br>
+&nbsp;<br>
+If&nbsp;no&nbsp;body&nbsp;is&nbsp;attached,&nbsp;just&nbsp;moves&nbsp;it&nbsp;to&nbsp;the&nbsp;appropriate&nbsp;offset.<br>
+&nbsp;<br>
+The&nbsp;object&nbsp;is&nbsp;then&nbsp;rotated&nbsp;by&nbsp;self.<strong>angle</strong>&nbsp;around&nbsp;the&nbsp;(0,&nbsp;0)&nbsp;relative&nbsp;to&nbsp;the&nbsp;offset.</tt></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><strong>angle</strong></dt>
+</dl>
+<dl><dt><strong>color</strong></dt>
+</dl>
+<dl><dt><strong>image</strong></dt>
+</dl>
+<dl><dt><strong>position</strong></dt>
+</dl>
+<dl><dt><strong>scale</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><a name="LineSegment-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><strong>visible</strong></dt>
+<dd><tt>you&nbsp;can&nbsp;make&nbsp;this&nbsp;sprite&nbsp;disappear&nbsp;without&nbsp;removing&nbsp;it&nbsp;from&nbsp;the&nbsp;group,<br>
+assign&nbsp;0&nbsp;for&nbsp;invisible&nbsp;and&nbsp;1&nbsp;for&nbsp;visible</tt></dd>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><a name="LineSegment-add"><strong>add</strong></a>(self, *groups)</dt><dd><tt>add&nbsp;the&nbsp;sprite&nbsp;to&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#LineSegment-add">add</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The<br>
+<a href="#Sprite">Sprite</a>&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;not&nbsp;already&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="LineSegment-add_internal"><strong>add_internal</strong></a>(self, group)</dt></dl>
+
+<dl><dt><a name="LineSegment-alive"><strong>alive</strong></a>(self)</dt><dd><tt>does&nbsp;the&nbsp;sprite&nbsp;belong&nbsp;to&nbsp;any&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#LineSegment-alive">alive</a>():&nbsp;return&nbsp;bool<br>
+&nbsp;<br>
+Returns&nbsp;True&nbsp;when&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;belongs&nbsp;to&nbsp;one&nbsp;or&nbsp;more&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="LineSegment-groups"><strong>groups</strong></a>(self)</dt><dd><tt>list&nbsp;of&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a><br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#LineSegment-groups">groups</a>():&nbsp;return&nbsp;group_list<br>
+&nbsp;<br>
+Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a>.</tt></dd></dl>
+
+<dl><dt><a name="LineSegment-kill"><strong>kill</strong></a>(self)</dt><dd><tt>remove&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;from&nbsp;all&nbsp;Groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#LineSegment-kill">kill</a>():&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+The&nbsp;<a href="#Sprite">Sprite</a>&nbsp;is&nbsp;removed&nbsp;from&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;it.&nbsp;This&nbsp;won't<br>
+change&nbsp;anything&nbsp;about&nbsp;the&nbsp;state&nbsp;of&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>.&nbsp;It&nbsp;is&nbsp;possible&nbsp;to<br>
+continue&nbsp;to&nbsp;use&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;after&nbsp;this&nbsp;method&nbsp;has&nbsp;been&nbsp;called,&nbsp;including<br>
+adding&nbsp;it&nbsp;to&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="LineSegment-remove"><strong>remove</strong></a>(self, *groups)</dt><dd><tt>remove&nbsp;the&nbsp;sprite&nbsp;from&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#LineSegment-remove">remove</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The&nbsp;<a href="#Sprite">Sprite</a><br>
+will&nbsp;be&nbsp;removed&nbsp;from&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;currently&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="LineSegment-remove_internal"><strong>remove_internal</strong></a>(self, group)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="LineSegment-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="LineSegment-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="PolySprite2D">class <strong>PolySprite2D</strong></a>(<a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#PolySprite2D">PolySprite2D</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a></dd>
+<dd><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a></dd>
+<dd><a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="PolySprite2D-__init__"><strong>__init__</strong></a>(self, vertices, line_width<font color="#909090">=0</font>, offset<font color="#909090">=(0, 0)</font>, color<font color="#909090">='white'</font>)</dt></dl>
+
+<hr>
+Methods inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><a name="PolySprite2D-color_image"><strong>color_image</strong></a>(self, red, green, blue)</dt><dd><tt>RGB&nbsp;between&nbsp;0-1,&nbsp;or&nbsp;0-255:&nbsp;Sets&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue&nbsp;<br>
+colors&nbsp;of&nbsp;the&nbsp;image&nbsp;by&nbsp;the&nbsp;factors&nbsp;provided</tt></dd></dl>
+
+<dl><dt><a name="PolySprite2D-init"><strong>init</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Should&nbsp;be&nbsp;used&nbsp;to&nbsp;initialize&nbsp;the&nbsp;graphics&nbsp;<br>
+of&nbsp;the&nbsp;sprite,&nbsp;in&nbsp;the&nbsp;same&nbsp;way&nbsp;that&nbsp;the<br>
+<a href="#Graphics">Graphics</a>&nbsp;system&nbsp;initializes&nbsp;displays.<br>
+&nbsp;<br>
+For&nbsp;instance,&nbsp;its&nbsp;image&nbsp;is&nbsp;'converted'&nbsp;to<br>
+turn&nbsp;disable&nbsp;alpha&nbsp;to&nbsp;speed&nbsp;up&nbsp;blitting.<br>
+&nbsp;<br>
+The&nbsp;reason&nbsp;to&nbsp;do&nbsp;this&nbsp;is&nbsp;because&nbsp;the&nbsp;display<br>
+needs&nbsp;to&nbsp;be&nbsp;initialized&nbsp;in&nbsp;order&nbsp;to&nbsp;convert<br>
+images.</tt></dd></dl>
+
+<dl><dt><a name="PolySprite2D-reset_scale_and_rotation"><strong>reset_scale_and_rotation</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="PolySprite2D-update"><strong>update</strong></a>(self, camera<font color="#909090">=None</font>)</dt><dd><tt>Matches&nbsp;the&nbsp;position&nbsp;of&nbsp;the&nbsp;sprite&nbsp;to&nbsp;the&nbsp;associated&nbsp;body.<br>
+&nbsp;<br>
+If&nbsp;no&nbsp;body&nbsp;is&nbsp;attached,&nbsp;just&nbsp;moves&nbsp;it&nbsp;to&nbsp;the&nbsp;appropriate&nbsp;offset.<br>
+&nbsp;<br>
+The&nbsp;object&nbsp;is&nbsp;then&nbsp;rotated&nbsp;by&nbsp;self.<strong>angle</strong>&nbsp;around&nbsp;the&nbsp;(0,&nbsp;0)&nbsp;relative&nbsp;to&nbsp;the&nbsp;offset.</tt></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><strong>angle</strong></dt>
+</dl>
+<dl><dt><strong>color</strong></dt>
+</dl>
+<dl><dt><strong>image</strong></dt>
+</dl>
+<dl><dt><strong>position</strong></dt>
+</dl>
+<dl><dt><strong>scale</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><a name="PolySprite2D-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><strong>visible</strong></dt>
+<dd><tt>you&nbsp;can&nbsp;make&nbsp;this&nbsp;sprite&nbsp;disappear&nbsp;without&nbsp;removing&nbsp;it&nbsp;from&nbsp;the&nbsp;group,<br>
+assign&nbsp;0&nbsp;for&nbsp;invisible&nbsp;and&nbsp;1&nbsp;for&nbsp;visible</tt></dd>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><a name="PolySprite2D-add"><strong>add</strong></a>(self, *groups)</dt><dd><tt>add&nbsp;the&nbsp;sprite&nbsp;to&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#PolySprite2D-add">add</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The<br>
+<a href="#Sprite">Sprite</a>&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;not&nbsp;already&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="PolySprite2D-add_internal"><strong>add_internal</strong></a>(self, group)</dt></dl>
+
+<dl><dt><a name="PolySprite2D-alive"><strong>alive</strong></a>(self)</dt><dd><tt>does&nbsp;the&nbsp;sprite&nbsp;belong&nbsp;to&nbsp;any&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#PolySprite2D-alive">alive</a>():&nbsp;return&nbsp;bool<br>
+&nbsp;<br>
+Returns&nbsp;True&nbsp;when&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;belongs&nbsp;to&nbsp;one&nbsp;or&nbsp;more&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="PolySprite2D-groups"><strong>groups</strong></a>(self)</dt><dd><tt>list&nbsp;of&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a><br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#PolySprite2D-groups">groups</a>():&nbsp;return&nbsp;group_list<br>
+&nbsp;<br>
+Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a>.</tt></dd></dl>
+
+<dl><dt><a name="PolySprite2D-kill"><strong>kill</strong></a>(self)</dt><dd><tt>remove&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;from&nbsp;all&nbsp;Groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#PolySprite2D-kill">kill</a>():&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+The&nbsp;<a href="#Sprite">Sprite</a>&nbsp;is&nbsp;removed&nbsp;from&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;it.&nbsp;This&nbsp;won't<br>
+change&nbsp;anything&nbsp;about&nbsp;the&nbsp;state&nbsp;of&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>.&nbsp;It&nbsp;is&nbsp;possible&nbsp;to<br>
+continue&nbsp;to&nbsp;use&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;after&nbsp;this&nbsp;method&nbsp;has&nbsp;been&nbsp;called,&nbsp;including<br>
+adding&nbsp;it&nbsp;to&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="PolySprite2D-remove"><strong>remove</strong></a>(self, *groups)</dt><dd><tt>remove&nbsp;the&nbsp;sprite&nbsp;from&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#PolySprite2D-remove">remove</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The&nbsp;<a href="#Sprite">Sprite</a><br>
+will&nbsp;be&nbsp;removed&nbsp;from&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;currently&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="PolySprite2D-remove_internal"><strong>remove_internal</strong></a>(self, group)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="PolySprite2D-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="PolySprite2D-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="RectSprite2D">class <strong>RectSprite2D</strong></a>(<a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>)</font></td></tr>
+    
+<tr bgcolor="#ffc8d8"><td rowspan=2><tt>&nbsp;&nbsp;&nbsp;</tt></td>
+<td colspan=2><tt>A&nbsp;primitive&nbsp;sprite&nbsp;class&nbsp;for&nbsp;drawing&nbsp;a&nbsp;rectangle.<br>&nbsp;</tt></td></tr>
+<tr><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#RectSprite2D">RectSprite2D</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a></dd>
+<dd><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a></dd>
+<dd><a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="RectSprite2D-__init__"><strong>__init__</strong></a>(self, size, offset<font color="#909090">=(0, 0)</font>, color<font color="#909090">='white'</font>)</dt></dl>
+
+<hr>
+Methods inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><a name="RectSprite2D-color_image"><strong>color_image</strong></a>(self, red, green, blue)</dt><dd><tt>RGB&nbsp;between&nbsp;0-1,&nbsp;or&nbsp;0-255:&nbsp;Sets&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue&nbsp;<br>
+colors&nbsp;of&nbsp;the&nbsp;image&nbsp;by&nbsp;the&nbsp;factors&nbsp;provided</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2D-init"><strong>init</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Should&nbsp;be&nbsp;used&nbsp;to&nbsp;initialize&nbsp;the&nbsp;graphics&nbsp;<br>
+of&nbsp;the&nbsp;sprite,&nbsp;in&nbsp;the&nbsp;same&nbsp;way&nbsp;that&nbsp;the<br>
+<a href="#Graphics">Graphics</a>&nbsp;system&nbsp;initializes&nbsp;displays.<br>
+&nbsp;<br>
+For&nbsp;instance,&nbsp;its&nbsp;image&nbsp;is&nbsp;'converted'&nbsp;to<br>
+turn&nbsp;disable&nbsp;alpha&nbsp;to&nbsp;speed&nbsp;up&nbsp;blitting.<br>
+&nbsp;<br>
+The&nbsp;reason&nbsp;to&nbsp;do&nbsp;this&nbsp;is&nbsp;because&nbsp;the&nbsp;display<br>
+needs&nbsp;to&nbsp;be&nbsp;initialized&nbsp;in&nbsp;order&nbsp;to&nbsp;convert<br>
+images.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2D-reset_scale_and_rotation"><strong>reset_scale_and_rotation</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="RectSprite2D-update"><strong>update</strong></a>(self, camera<font color="#909090">=None</font>)</dt><dd><tt>Matches&nbsp;the&nbsp;position&nbsp;of&nbsp;the&nbsp;sprite&nbsp;to&nbsp;the&nbsp;associated&nbsp;body.<br>
+&nbsp;<br>
+If&nbsp;no&nbsp;body&nbsp;is&nbsp;attached,&nbsp;just&nbsp;moves&nbsp;it&nbsp;to&nbsp;the&nbsp;appropriate&nbsp;offset.<br>
+&nbsp;<br>
+The&nbsp;object&nbsp;is&nbsp;then&nbsp;rotated&nbsp;by&nbsp;self.<strong>angle</strong>&nbsp;around&nbsp;the&nbsp;(0,&nbsp;0)&nbsp;relative&nbsp;to&nbsp;the&nbsp;offset.</tt></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><strong>angle</strong></dt>
+</dl>
+<dl><dt><strong>color</strong></dt>
+</dl>
+<dl><dt><strong>image</strong></dt>
+</dl>
+<dl><dt><strong>position</strong></dt>
+</dl>
+<dl><dt><strong>scale</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><a name="RectSprite2D-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><strong>visible</strong></dt>
+<dd><tt>you&nbsp;can&nbsp;make&nbsp;this&nbsp;sprite&nbsp;disappear&nbsp;without&nbsp;removing&nbsp;it&nbsp;from&nbsp;the&nbsp;group,<br>
+assign&nbsp;0&nbsp;for&nbsp;invisible&nbsp;and&nbsp;1&nbsp;for&nbsp;visible</tt></dd>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><a name="RectSprite2D-add"><strong>add</strong></a>(self, *groups)</dt><dd><tt>add&nbsp;the&nbsp;sprite&nbsp;to&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2D-add">add</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The<br>
+<a href="#Sprite">Sprite</a>&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;not&nbsp;already&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2D-add_internal"><strong>add_internal</strong></a>(self, group)</dt></dl>
+
+<dl><dt><a name="RectSprite2D-alive"><strong>alive</strong></a>(self)</dt><dd><tt>does&nbsp;the&nbsp;sprite&nbsp;belong&nbsp;to&nbsp;any&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2D-alive">alive</a>():&nbsp;return&nbsp;bool<br>
+&nbsp;<br>
+Returns&nbsp;True&nbsp;when&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;belongs&nbsp;to&nbsp;one&nbsp;or&nbsp;more&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2D-groups"><strong>groups</strong></a>(self)</dt><dd><tt>list&nbsp;of&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a><br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2D-groups">groups</a>():&nbsp;return&nbsp;group_list<br>
+&nbsp;<br>
+Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a>.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2D-kill"><strong>kill</strong></a>(self)</dt><dd><tt>remove&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;from&nbsp;all&nbsp;Groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2D-kill">kill</a>():&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+The&nbsp;<a href="#Sprite">Sprite</a>&nbsp;is&nbsp;removed&nbsp;from&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;it.&nbsp;This&nbsp;won't<br>
+change&nbsp;anything&nbsp;about&nbsp;the&nbsp;state&nbsp;of&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>.&nbsp;It&nbsp;is&nbsp;possible&nbsp;to<br>
+continue&nbsp;to&nbsp;use&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;after&nbsp;this&nbsp;method&nbsp;has&nbsp;been&nbsp;called,&nbsp;including<br>
+adding&nbsp;it&nbsp;to&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2D-remove"><strong>remove</strong></a>(self, *groups)</dt><dd><tt>remove&nbsp;the&nbsp;sprite&nbsp;from&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2D-remove">remove</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The&nbsp;<a href="#Sprite">Sprite</a><br>
+will&nbsp;be&nbsp;removed&nbsp;from&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;currently&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2D-remove_internal"><strong>remove_internal</strong></a>(self, group)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="RectSprite2D-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="RectSprite2D-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="RectSprite2DGrid">class <strong>RectSprite2DGrid</strong></a>(<a href="vgengine.systems.graphics.html#RectSprite2D">RectSprite2D</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#RectSprite2DGrid">RectSprite2DGrid</a></dd>
+<dd><a href="vgengine.systems.graphics.html#RectSprite2D">RectSprite2D</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a></dd>
+<dd><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a></dd>
+<dd><a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="RectSprite2DGrid-__init__"><strong>__init__</strong></a>(self)</dt></dl>
+
+<hr>
+Methods inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><a name="RectSprite2DGrid-color_image"><strong>color_image</strong></a>(self, red, green, blue)</dt><dd><tt>RGB&nbsp;between&nbsp;0-1,&nbsp;or&nbsp;0-255:&nbsp;Sets&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue&nbsp;<br>
+colors&nbsp;of&nbsp;the&nbsp;image&nbsp;by&nbsp;the&nbsp;factors&nbsp;provided</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2DGrid-init"><strong>init</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Should&nbsp;be&nbsp;used&nbsp;to&nbsp;initialize&nbsp;the&nbsp;graphics&nbsp;<br>
+of&nbsp;the&nbsp;sprite,&nbsp;in&nbsp;the&nbsp;same&nbsp;way&nbsp;that&nbsp;the<br>
+<a href="#Graphics">Graphics</a>&nbsp;system&nbsp;initializes&nbsp;displays.<br>
+&nbsp;<br>
+For&nbsp;instance,&nbsp;its&nbsp;image&nbsp;is&nbsp;'converted'&nbsp;to<br>
+turn&nbsp;disable&nbsp;alpha&nbsp;to&nbsp;speed&nbsp;up&nbsp;blitting.<br>
+&nbsp;<br>
+The&nbsp;reason&nbsp;to&nbsp;do&nbsp;this&nbsp;is&nbsp;because&nbsp;the&nbsp;display<br>
+needs&nbsp;to&nbsp;be&nbsp;initialized&nbsp;in&nbsp;order&nbsp;to&nbsp;convert<br>
+images.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2DGrid-reset_scale_and_rotation"><strong>reset_scale_and_rotation</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="RectSprite2DGrid-update"><strong>update</strong></a>(self, camera<font color="#909090">=None</font>)</dt><dd><tt>Matches&nbsp;the&nbsp;position&nbsp;of&nbsp;the&nbsp;sprite&nbsp;to&nbsp;the&nbsp;associated&nbsp;body.<br>
+&nbsp;<br>
+If&nbsp;no&nbsp;body&nbsp;is&nbsp;attached,&nbsp;just&nbsp;moves&nbsp;it&nbsp;to&nbsp;the&nbsp;appropriate&nbsp;offset.<br>
+&nbsp;<br>
+The&nbsp;object&nbsp;is&nbsp;then&nbsp;rotated&nbsp;by&nbsp;self.<strong>angle</strong>&nbsp;around&nbsp;the&nbsp;(0,&nbsp;0)&nbsp;relative&nbsp;to&nbsp;the&nbsp;offset.</tt></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><strong>angle</strong></dt>
+</dl>
+<dl><dt><strong>color</strong></dt>
+</dl>
+<dl><dt><strong>image</strong></dt>
+</dl>
+<dl><dt><strong>position</strong></dt>
+</dl>
+<dl><dt><strong>scale</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><a name="RectSprite2DGrid-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><strong>visible</strong></dt>
+<dd><tt>you&nbsp;can&nbsp;make&nbsp;this&nbsp;sprite&nbsp;disappear&nbsp;without&nbsp;removing&nbsp;it&nbsp;from&nbsp;the&nbsp;group,<br>
+assign&nbsp;0&nbsp;for&nbsp;invisible&nbsp;and&nbsp;1&nbsp;for&nbsp;visible</tt></dd>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><a name="RectSprite2DGrid-add"><strong>add</strong></a>(self, *groups)</dt><dd><tt>add&nbsp;the&nbsp;sprite&nbsp;to&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2DGrid-add">add</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The<br>
+<a href="#Sprite">Sprite</a>&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;not&nbsp;already&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2DGrid-add_internal"><strong>add_internal</strong></a>(self, group)</dt></dl>
+
+<dl><dt><a name="RectSprite2DGrid-alive"><strong>alive</strong></a>(self)</dt><dd><tt>does&nbsp;the&nbsp;sprite&nbsp;belong&nbsp;to&nbsp;any&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2DGrid-alive">alive</a>():&nbsp;return&nbsp;bool<br>
+&nbsp;<br>
+Returns&nbsp;True&nbsp;when&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;belongs&nbsp;to&nbsp;one&nbsp;or&nbsp;more&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2DGrid-groups"><strong>groups</strong></a>(self)</dt><dd><tt>list&nbsp;of&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a><br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2DGrid-groups">groups</a>():&nbsp;return&nbsp;group_list<br>
+&nbsp;<br>
+Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a>.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2DGrid-kill"><strong>kill</strong></a>(self)</dt><dd><tt>remove&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;from&nbsp;all&nbsp;Groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2DGrid-kill">kill</a>():&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+The&nbsp;<a href="#Sprite">Sprite</a>&nbsp;is&nbsp;removed&nbsp;from&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;it.&nbsp;This&nbsp;won't<br>
+change&nbsp;anything&nbsp;about&nbsp;the&nbsp;state&nbsp;of&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>.&nbsp;It&nbsp;is&nbsp;possible&nbsp;to<br>
+continue&nbsp;to&nbsp;use&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;after&nbsp;this&nbsp;method&nbsp;has&nbsp;been&nbsp;called,&nbsp;including<br>
+adding&nbsp;it&nbsp;to&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2DGrid-remove"><strong>remove</strong></a>(self, *groups)</dt><dd><tt>remove&nbsp;the&nbsp;sprite&nbsp;from&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#RectSprite2DGrid-remove">remove</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The&nbsp;<a href="#Sprite">Sprite</a><br>
+will&nbsp;be&nbsp;removed&nbsp;from&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;currently&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="RectSprite2DGrid-remove_internal"><strong>remove_internal</strong></a>(self, group)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="RectSprite2DGrid-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="RectSprite2DGrid-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Sprite">class <strong>Sprite</strong></a>(<a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="Sprite-__init__"><strong>__init__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Sprite-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Sprite-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Sprite-init"><strong>init</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Sprite-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="Sprite-update"><strong>update</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Sprite2D">class <strong>Sprite2D</strong></a>(<a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>, <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>)</font></td></tr>
+    
+<tr bgcolor="#ffc8d8"><td rowspan=2><tt>&nbsp;&nbsp;&nbsp;</tt></td>
+<td colspan=2><tt>Sprites&nbsp;are&nbsp;essentially&nbsp;rectangles&nbsp;with&nbsp;graphics&nbsp;drawn&nbsp;onto&nbsp;them.<br>
+Creating&nbsp;a&nbsp;sprite&nbsp;to&nbsp;render&nbsp;a&nbsp;graphic&nbsp;allows&nbsp;the&nbsp;renderer&nbsp;to&nbsp;efficiently<br>
+group&nbsp;the&nbsp;sprites&nbsp;together&nbsp;and&nbsp;draw&nbsp;them&nbsp;quickly&nbsp;(yet&nbsp;roughly).<br>&nbsp;</tt></td></tr>
+<tr><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a></dd>
+<dd><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a></dd>
+<dd><a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Sprite2D-__init__"><strong>__init__</strong></a>(self, image, offset<font color="#909090">=(0, 0)</font>, colorkey<font color="#909090">=(0, 0, 0)</font>)</dt></dl>
+
+<dl><dt><a name="Sprite2D-color_image"><strong>color_image</strong></a>(self, red, green, blue)</dt><dd><tt>RGB&nbsp;between&nbsp;0-1,&nbsp;or&nbsp;0-255:&nbsp;Sets&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue&nbsp;<br>
+colors&nbsp;of&nbsp;the&nbsp;image&nbsp;by&nbsp;the&nbsp;factors&nbsp;provided</tt></dd></dl>
+
+<dl><dt><a name="Sprite2D-init"><strong>init</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Should&nbsp;be&nbsp;used&nbsp;to&nbsp;initialize&nbsp;the&nbsp;graphics&nbsp;<br>
+of&nbsp;the&nbsp;sprite,&nbsp;in&nbsp;the&nbsp;same&nbsp;way&nbsp;that&nbsp;the<br>
+<a href="#Graphics">Graphics</a>&nbsp;system&nbsp;initializes&nbsp;displays.<br>
+&nbsp;<br>
+For&nbsp;instance,&nbsp;its&nbsp;image&nbsp;is&nbsp;'converted'&nbsp;to<br>
+turn&nbsp;disable&nbsp;alpha&nbsp;to&nbsp;speed&nbsp;up&nbsp;blitting.<br>
+&nbsp;<br>
+The&nbsp;reason&nbsp;to&nbsp;do&nbsp;this&nbsp;is&nbsp;because&nbsp;the&nbsp;display<br>
+needs&nbsp;to&nbsp;be&nbsp;initialized&nbsp;in&nbsp;order&nbsp;to&nbsp;convert<br>
+images.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2D-reset_scale_and_rotation"><strong>reset_scale_and_rotation</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Sprite2D-update"><strong>update</strong></a>(self, camera<font color="#909090">=None</font>)</dt><dd><tt>Matches&nbsp;the&nbsp;position&nbsp;of&nbsp;the&nbsp;sprite&nbsp;to&nbsp;the&nbsp;associated&nbsp;body.<br>
+&nbsp;<br>
+If&nbsp;no&nbsp;body&nbsp;is&nbsp;attached,&nbsp;just&nbsp;moves&nbsp;it&nbsp;to&nbsp;the&nbsp;appropriate&nbsp;offset.<br>
+&nbsp;<br>
+The&nbsp;object&nbsp;is&nbsp;then&nbsp;rotated&nbsp;by&nbsp;self.<strong>angle</strong>&nbsp;around&nbsp;the&nbsp;(0,&nbsp;0)&nbsp;relative&nbsp;to&nbsp;the&nbsp;offset.</tt></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>angle</strong></dt>
+</dl>
+<dl><dt><strong>color</strong></dt>
+</dl>
+<dl><dt><strong>image</strong></dt>
+</dl>
+<dl><dt><strong>position</strong></dt>
+</dl>
+<dl><dt><strong>scale</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><a name="Sprite2D-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><strong>visible</strong></dt>
+<dd><tt>you&nbsp;can&nbsp;make&nbsp;this&nbsp;sprite&nbsp;disappear&nbsp;without&nbsp;removing&nbsp;it&nbsp;from&nbsp;the&nbsp;group,<br>
+assign&nbsp;0&nbsp;for&nbsp;invisible&nbsp;and&nbsp;1&nbsp;for&nbsp;visible</tt></dd>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><a name="Sprite2D-add"><strong>add</strong></a>(self, *groups)</dt><dd><tt>add&nbsp;the&nbsp;sprite&nbsp;to&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2D-add">add</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The<br>
+<a href="#Sprite">Sprite</a>&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;not&nbsp;already&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2D-add_internal"><strong>add_internal</strong></a>(self, group)</dt></dl>
+
+<dl><dt><a name="Sprite2D-alive"><strong>alive</strong></a>(self)</dt><dd><tt>does&nbsp;the&nbsp;sprite&nbsp;belong&nbsp;to&nbsp;any&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2D-alive">alive</a>():&nbsp;return&nbsp;bool<br>
+&nbsp;<br>
+Returns&nbsp;True&nbsp;when&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;belongs&nbsp;to&nbsp;one&nbsp;or&nbsp;more&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2D-groups"><strong>groups</strong></a>(self)</dt><dd><tt>list&nbsp;of&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a><br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2D-groups">groups</a>():&nbsp;return&nbsp;group_list<br>
+&nbsp;<br>
+Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a>.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2D-kill"><strong>kill</strong></a>(self)</dt><dd><tt>remove&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;from&nbsp;all&nbsp;Groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2D-kill">kill</a>():&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+The&nbsp;<a href="#Sprite">Sprite</a>&nbsp;is&nbsp;removed&nbsp;from&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;it.&nbsp;This&nbsp;won't<br>
+change&nbsp;anything&nbsp;about&nbsp;the&nbsp;state&nbsp;of&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>.&nbsp;It&nbsp;is&nbsp;possible&nbsp;to<br>
+continue&nbsp;to&nbsp;use&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;after&nbsp;this&nbsp;method&nbsp;has&nbsp;been&nbsp;called,&nbsp;including<br>
+adding&nbsp;it&nbsp;to&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2D-remove"><strong>remove</strong></a>(self, *groups)</dt><dd><tt>remove&nbsp;the&nbsp;sprite&nbsp;from&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2D-remove">remove</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The&nbsp;<a href="#Sprite">Sprite</a><br>
+will&nbsp;be&nbsp;removed&nbsp;from&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;currently&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2D-remove_internal"><strong>remove_internal</strong></a>(self, group)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="Sprite2D-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Sprite2D-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#ffc8d8">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#000000" face="helvetica, arial"><a name="Sprite2DGrid">class <strong>Sprite2DGrid</strong></a>(<a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>)</font></td></tr>
+    
+<tr><td bgcolor="#ffc8d8"><tt>&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt>Method resolution order:</dt>
+<dd><a href="vgengine.systems.graphics.html#Sprite2DGrid">Sprite2DGrid</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a></dd>
+<dd><a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a></dd>
+<dd><a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#Sprite">Sprite</a></dd>
+<dd><a href="vgengine.systems.graphics.html#_GraphicsComponent">_GraphicsComponent</a></dd>
+<dd><a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a></dd>
+<dd><a href="__builtin__.html#object">__builtin__.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Sprite2DGrid-__init__"><strong>__init__</strong></a>(self, image)</dt></dl>
+
+<dl><dt><a name="Sprite2DGrid-update"><strong>update</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>offset</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><a name="Sprite2DGrid-color_image"><strong>color_image</strong></a>(self, red, green, blue)</dt><dd><tt>RGB&nbsp;between&nbsp;0-1,&nbsp;or&nbsp;0-255:&nbsp;Sets&nbsp;the&nbsp;red,&nbsp;green,&nbsp;blue&nbsp;<br>
+colors&nbsp;of&nbsp;the&nbsp;image&nbsp;by&nbsp;the&nbsp;factors&nbsp;provided</tt></dd></dl>
+
+<dl><dt><a name="Sprite2DGrid-init"><strong>init</strong></a>(self, display<font color="#909090">=None</font>, **kwargs)</dt><dd><tt>Should&nbsp;be&nbsp;used&nbsp;to&nbsp;initialize&nbsp;the&nbsp;graphics&nbsp;<br>
+of&nbsp;the&nbsp;sprite,&nbsp;in&nbsp;the&nbsp;same&nbsp;way&nbsp;that&nbsp;the<br>
+<a href="#Graphics">Graphics</a>&nbsp;system&nbsp;initializes&nbsp;displays.<br>
+&nbsp;<br>
+For&nbsp;instance,&nbsp;its&nbsp;image&nbsp;is&nbsp;'converted'&nbsp;to<br>
+turn&nbsp;disable&nbsp;alpha&nbsp;to&nbsp;speed&nbsp;up&nbsp;blitting.<br>
+&nbsp;<br>
+The&nbsp;reason&nbsp;to&nbsp;do&nbsp;this&nbsp;is&nbsp;because&nbsp;the&nbsp;display<br>
+needs&nbsp;to&nbsp;be&nbsp;initialized&nbsp;in&nbsp;order&nbsp;to&nbsp;convert<br>
+images.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2DGrid-reset_scale_and_rotation"><strong>reset_scale_and_rotation</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="vgengine.systems.graphics.html#Sprite2D">Sprite2D</a>:<br>
+<dl><dt><strong>angle</strong></dt>
+</dl>
+<dl><dt><strong>color</strong></dt>
+</dl>
+<dl><dt><strong>image</strong></dt>
+</dl>
+<dl><dt><strong>position</strong></dt>
+</dl>
+<dl><dt><strong>scale</strong></dt>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><a name="Sprite2DGrid-__repr__"><strong>__repr__</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#DirtySprite">pygame.sprite.DirtySprite</a>:<br>
+<dl><dt><strong>visible</strong></dt>
+<dd><tt>you&nbsp;can&nbsp;make&nbsp;this&nbsp;sprite&nbsp;disappear&nbsp;without&nbsp;removing&nbsp;it&nbsp;from&nbsp;the&nbsp;group,<br>
+assign&nbsp;0&nbsp;for&nbsp;invisible&nbsp;and&nbsp;1&nbsp;for&nbsp;visible</tt></dd>
+</dl>
+<hr>
+Methods inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><a name="Sprite2DGrid-add"><strong>add</strong></a>(self, *groups)</dt><dd><tt>add&nbsp;the&nbsp;sprite&nbsp;to&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2DGrid-add">add</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The<br>
+<a href="#Sprite">Sprite</a>&nbsp;will&nbsp;be&nbsp;added&nbsp;to&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;not&nbsp;already&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2DGrid-add_internal"><strong>add_internal</strong></a>(self, group)</dt></dl>
+
+<dl><dt><a name="Sprite2DGrid-alive"><strong>alive</strong></a>(self)</dt><dd><tt>does&nbsp;the&nbsp;sprite&nbsp;belong&nbsp;to&nbsp;any&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2DGrid-alive">alive</a>():&nbsp;return&nbsp;bool<br>
+&nbsp;<br>
+Returns&nbsp;True&nbsp;when&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;belongs&nbsp;to&nbsp;one&nbsp;or&nbsp;more&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2DGrid-groups"><strong>groups</strong></a>(self)</dt><dd><tt>list&nbsp;of&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a><br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2DGrid-groups">groups</a>():&nbsp;return&nbsp;group_list<br>
+&nbsp;<br>
+Returns&nbsp;a&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;this&nbsp;<a href="#Sprite">Sprite</a>.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2DGrid-kill"><strong>kill</strong></a>(self)</dt><dd><tt>remove&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;from&nbsp;all&nbsp;Groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2DGrid-kill">kill</a>():&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+The&nbsp;<a href="#Sprite">Sprite</a>&nbsp;is&nbsp;removed&nbsp;from&nbsp;all&nbsp;the&nbsp;Groups&nbsp;that&nbsp;contain&nbsp;it.&nbsp;This&nbsp;won't<br>
+change&nbsp;anything&nbsp;about&nbsp;the&nbsp;state&nbsp;of&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>.&nbsp;It&nbsp;is&nbsp;possible&nbsp;to<br>
+continue&nbsp;to&nbsp;use&nbsp;the&nbsp;<a href="#Sprite">Sprite</a>&nbsp;after&nbsp;this&nbsp;method&nbsp;has&nbsp;been&nbsp;called,&nbsp;including<br>
+adding&nbsp;it&nbsp;to&nbsp;Groups.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2DGrid-remove"><strong>remove</strong></a>(self, *groups)</dt><dd><tt>remove&nbsp;the&nbsp;sprite&nbsp;from&nbsp;groups<br>
+&nbsp;<br>
+<a href="#Sprite">Sprite</a>.<a href="#Sprite2DGrid-remove">remove</a>(*groups):&nbsp;return&nbsp;None<br>
+&nbsp;<br>
+Any&nbsp;number&nbsp;of&nbsp;Group&nbsp;instances&nbsp;can&nbsp;be&nbsp;passed&nbsp;as&nbsp;arguments.&nbsp;The&nbsp;<a href="#Sprite">Sprite</a><br>
+will&nbsp;be&nbsp;removed&nbsp;from&nbsp;the&nbsp;Groups&nbsp;it&nbsp;is&nbsp;currently&nbsp;a&nbsp;member&nbsp;of.</tt></dd></dl>
+
+<dl><dt><a name="Sprite2DGrid-remove_internal"><strong>remove_internal</strong></a>(self, group)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="pygame.sprite.html#Sprite">pygame.sprite.Sprite</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><tt>dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><tt>list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</tt></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="vgengine.systems.graphics.html#Sprite">Sprite</a>:<br>
+<dl><dt><strong>name</strong> = 'sprite'</dl>
+
+<hr>
+Methods inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><a name="Sprite2DGrid-__str__"><strong>__str__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Sprite2DGrid-quit"><strong>quit</strong></a>(self, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="cbd.component.html#ComponentABC">cbd.component.ComponentABC</a>:<br>
+<dl><dt><strong>parent</strong></dt>
+</dl>
+<dl><dt><strong>system</strong></dt>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table width="100%" cellspacing=0 cellpadding=2 border=0 summary="section">
+<tr bgcolor="#eeaa77">
+<td colspan=3 valign=bottom>&nbsp;<br>
+<font color="#ffffff" face="helvetica, arial"><big><strong>Functions</strong></big></font></td></tr>
+    
+<tr><td bgcolor="#eeaa77"><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></td><td>&nbsp;</td>
+<td width="100%"><dl><dt><a name="-load_image"><strong>load_image</strong></a>(image_file)</dt></dl>
+</td></tr></table>
+</body></html>

@@ -1,0 +1,100 @@
+Portals : game_type=BasicGame gravity=(0, 0) grid=True eos=(800, 800)
+	Classes
+		GridMover : body=Dynamic() grid=40
+		{
+			Player : shape=Square(40) 
+					 sprite=Image(avatar) 
+					 #sprite=Poly()
+					 actionset=Orientation()
+					 controller=Keyboard()
+					 color=BLUE
+					 score=RESOURCE(0, 100, 0)
+					 inv=INVENTORY(key)
+					 mass=60
+					 mask=2
+			Flicker : shape=Square(40)
+					sprite=Square(40)
+					actionset=Timer()
+					controller=Timer(5)
+					color=RED
+					mass=60
+					mask=0
+			Flicker2 : shape=Square(40)
+					sprite=Square(40)
+					actionset=Orientation()
+					controller=Walker(UP)
+					color=RED
+					mass=60
+					mask=0
+			NPC1: color=YELLOW
+				shape=Square(40)
+				sprite=Square(40)
+				actionset=OrientationNPC()
+				controller=Random(0.1)
+				mass=60
+				mask=4 
+			NPC2: color=PINK
+				shape=Square(40)
+				sprite=Square(40)
+				actionset=OrientationNPC()
+				controller=Random(0.1)
+				mass=60
+				mask=4 
+			NPC3: color=PURPLE
+				shape=Square(40)
+				sprite=Square(40)
+				actionset=OrientationNPC()
+				controller=Random(0.1)
+				mass=60
+				mask=4 
+		}
+	  	Barrier: color=WHITE 
+			  shape=Rect(40, 40) 
+			  sprite=Rect(40, 40)
+			  body=Static()
+			  mask=7 
+		Goal: color=GREEN
+			shape=Rect(40,40)
+			sprite=Rect(40,40)
+			body=Static()
+			mask=0 
+		Key: color=BROWN
+			shape=Rect(40,40)
+			sprite=Rect(40,40)
+			body=Static()
+			mask=0 
+
+	Groups
+		WhiteThings : color=WHITE
+		Bullets: color=ORANGE
+		Nothings: color=GREY
+
+	ActionSets
+		Orientation {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+			SPACE +> PlaceObjectAccordingToOrientation(Flicker2)
+		}
+		OrientationNPC {
+			LEFT +> Rotate(LEFT, 90)
+			RIGHT +> Rotate(RIGHT, 90)
+			UP +> ApplyImpulseRelativeToBodyOrientation(UP, 40)
+			DOWN +> ApplyImpulseRelativeToBodyOrientation(DOWN, 40)
+		}
+		Timer {
+			SPACE +> Kill()
+		}
+
+	Rules
+		# EOS(Flicker2) > Kill(Flicker2)
+		GridOverlap(Player, Goal) & InventoryEval(Player, inv, key, 1) > IncrementAttribute(Player, score, 1), WinGame()
+		GridOverlap(Player, NPC1) > Kill(Player)
+		GridOverlap(Flicker2, NPC1) > Kill(NPC1)
+		GridOverlap(Player, NPC2) > Kill(Player)
+		GridOverlap(Flicker2, NPC2) > Kill(NPC2)
+		GridOverlap(Player, NPC3) > Kill(Player)
+		GridOverlap(Flicker2, NPC3) > Kill(NPC3)
+		GridOverlap(Player, Key) > Kill(Key), SetAttribute(Player,inv,key)
+		InstanceCount(Player, 1, <) > LoseGame()

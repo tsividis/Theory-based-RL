@@ -1,0 +1,57 @@
+BasicGame
+	SpriteSet
+		wall > Immovable autotiling=true color=DARKGRAY
+		sword > Flicker color=PINK limit=5 singleton=True
+		exitdoor > Immovable color=GREEN
+		diamond > Resource color=YELLOW limit=10
+		moving >
+			avatar  > ShootAvatar   stype=sword frameRate=8 color=DARKBLUE
+			enemy > RandomNPC cons=1 cooldown=1
+				crab > color=GOLD
+				butterfly > color=RED
+		boulder > Missile orientation=DOWN color=GRAY speed=0.2
+		dirt > Immovable color=BROWN
+
+	LevelMapping
+		e > exitdoor
+		o > boulder
+		. > dirt
+		x > diamond
+		c > crab
+		b > butterfly
+
+	InteractionSet
+		dirt avatar > killSprite
+		dirt sword  > killSprite
+		diamond avatar > collectResource scoreChange=5
+		avatar wall > stepBack
+		crab wall > stepBack
+		butterfly wall > stepBack
+		#avatar boulder > stepBack
+		crab boulder > stepBack
+		butterfly boulder > stepBack
+		#avatar boulder > killIfFromAbove
+		avatar butterfly > killSprite
+		avatar crab > killSprite
+		boulder dirt > stepBack
+		boulder wall > stepBack
+		boulder diamond > stepBack
+		boulder boulder > stepBack
+		crab dirt > stepBack
+		butterfly dirt > stepBack
+		crab butterfly > killSprite
+		butterfly crab > transformTo stype=diamond scoreChange=1
+		exitdoor avatar > killIfOtherHasMore resource=diamond limit=9 scoreChange=100
+		exitdoor avatar > nothing
+
+		sword crab > nothing
+		sword butterfly > nothing
+		sword boulder > nothing
+		sword avatar > nothing
+		sword exitdoor > nothing
+		sword diamond > nothing
+		sword wall > nothing
+
+	TerminationSet
+		SpriteCounter stype=avatar limit=0 win=False
+		SpriteCounter stype=exitdoor limit=0 win=True

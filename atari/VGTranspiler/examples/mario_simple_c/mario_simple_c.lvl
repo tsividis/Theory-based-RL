@@ -1,0 +1,28 @@
+# TUPLE: (X, Y, Angle)
+
+
+Level : gravity=(0, -1000)
+	Instances
+		Player {(-200, -100, 0)}		# player
+		Wall   {(0, -150, 0)			# middle floor
+				(500, -150, 0)			# right floor
+				(-300,-150,0)			# left floor
+
+
+				(200,0,0)				# 1st step
+				(400,117,0)				# 2nd step
+				(600,235,0)				# 3th step
+
+				#RAILS
+				(520,0,90)				# right vertical rail
+				(-520,0,90)}			# left vertical rail
+
+		Goal	{
+			(-200, 50, 0)				# green goal
+
+		}
+
+		Horiz{
+		(0,-400,0)						# bottom death bar
+		}
+

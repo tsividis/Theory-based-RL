@@ -1,0 +1,68 @@
+ChainReaction: game_type=BasicGame gravity=(0, 0)
+	
+	Classes
+
+		Characters:  
+			body=Dynamic()
+		{
+			Player:  
+				shape=Rect(160,40) 
+				sprite=Rect(120,40) 
+				actionset=Move()
+				controller=Keyboard()
+				color=BLUE
+				score=RESOURCE(0, 100, 0)
+				mass=60
+				mask=15
+				elasticity=1
+		}
+		Projectiles: 
+			body=Dynamic()
+		{
+			Ball:  
+				controller=Keyboard()
+				actionset=MoveUp()
+				shape=Circle(17)
+				sprite=Circle(17)
+				color=ORANGE
+				mass=2
+				mask=15
+				elasticity=1
+		}
+		Inanimates:
+			body=Static()
+		{
+			Block:
+				shape=Square(40)
+				sprite=Square(40)
+				color=YELLOW
+				mask=15
+				elasticity=1
+		  	Barrier:
+		  		color=WHITE 
+				shape=Rect(40, 40) 
+				sprite=Rect(40, 40)
+				mask=15
+				elasticity=1
+		}
+
+	ActionSets
+		Move {
+			LEFT > GridMove(-40,0)
+			RIGHT > GridMove(40,0)
+			UP > GridMove(0,0)
+			DOWN > GridMove(0,0)
+			NONE > GridMove(0,0)
+		}
+		MoveUp {
+			SPACE +> Move(0,2000)
+		}
+
+	Rules
+		#Collision(Ball, Ball) > Kill(Ball)
+		Collision(Ball, Block) > Kill(Block)
+		#Collision(Ball, Block) > Debug(Ball)
+		#Collision(Ball, Barrier) > Kill(Barrier)
+		#AlwaysTrue() > Debug()
+		#Collision(Block, Ball) > Debug()
+		#EndCollision(Block, Ball) > Debug()

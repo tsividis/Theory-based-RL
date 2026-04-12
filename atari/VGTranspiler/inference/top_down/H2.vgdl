@@ -1,0 +1,40 @@
+H2 : game_type=BasicGame
+	
+	Classes
+		# Paddle
+		C1 : body=KINEMATIC()
+				 shape=RECT(80, 10) 
+		 		 color=BLUE
+
+		# Ball
+		C2 : body=DYNAMIC()
+			   shape=SQUARE(10)
+			   color=GOLD
+			   mask=0 # wrongly explains the ability to pass through barrier
+
+		# Barrier
+		C3 : body=STATIC()
+		     shape=RECT(750, 5)
+			 color=ORANGE
+
+
+		# Item
+		C4 : body=KINEMATIC()
+			   shape=SQUARE(10)
+			   color=YELLOW
+
+		# Wall
+		C5 : body=STATIC()
+			  shape=RECT(750, 50) 
+			  color=WHITE
+
+		# Brick Item
+		C6 : body=STATIC()
+				shape=RECT(80, 20)
+				color=GREEN
+
+		# Brick Regular
+		C7 : body=STATIC()
+			 color=RED
+			 shape=RECT(80, 20)
+	

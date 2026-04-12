@@ -1,0 +1,96 @@
+Mario : game_type=BasicGame gravity=(0, -1000)
+	Classes
+		EOS : body=Static()
+		{
+			Vert : shape=Rect(10,400) sprite=Rect(10,400) color=BLUE elasticity=1
+			Horiz: shape=Rect(2000,10) sprite=Rect(1200,10) color=WHITE elasticity=1
+		}
+		Character : body=Dynamic()
+		{
+			Player : shape=Rect(20, 40)
+					 sprite=Rect(20, 40)
+					 actionset=Run()
+					 controller=Keyboard()
+					 color=RED
+					 score=RESOURCE(0, 100, 0)
+
+					 mass=80
+			NPC    : shape=Square(25)
+					 sprite=Square(25)
+					 actionset=Walk()
+					 controller=Walker(LEFT)
+					 color=REDBROWN
+					 mass=200
+			Item   : shape=Square(15)
+					 sprite=Square(15)
+					 color=ORANGE
+					 actionset=Walk()
+					 controller=Walker(LEFT)
+					 velocity=(0, 100)
+			Chaser : shape=Square(25)
+				     sprite=Square(25)
+				     color=GOLD
+				     friction=1
+				     elasticity=0
+				     controller=ChaserController(Player)
+				     actionset=Run()
+				     mass=60
+		}
+		Block : body=Static()
+			    shape=Square(25)
+			    sprite=Square(25)
+		{
+			Question : color=YELLOW
+			Hit      : color=BROWN
+			MultiQuestion : color=PINK
+						    hits=RESOURCE(10)
+		}
+		Trigger: body=Static()
+				 shape=Square(50)
+		 		 sprite=Square(50)
+		 		 color=LIGHTGREEN
+
+		Nothing  : body=Static() shape=Square(25) sprite=Square(25) color=BLUE elasticity=1
+
+		NPC2	: body=Dynamic() shape=Circle(10) sprite=Circle(10) color=REDBROWN velocity=(100,0) elasticity=1 friction=0
+		#Mover  :  body=Kinematic() shape=Circle(10) sprite=Circle(10) color=FUCHSIA velocity=LEFT
+		Mover  :  body=Kinematic() shape=Rect(100,10) sprite=Rect(100,10) color=PURPLE velocity=(200,0)
+		LightBox : body=Static() shape=Square(25) sprite=Square(25) color=CYAN
+		Goal : body=Static() shape=Square(40) sprite=Square(40) color=GREEN
+
+		Platform : color=BLUE
+				   shape=Square(50)
+				   body=Static()
+				   sprite=Square(50)
+
+		Wall: color=WHITE
+			  shape=Rect(900, 30)
+			  sprite=Rect(900, 30)
+			  body=Static()
+
+	Groups
+		WhiteThings : color=WHITE
+
+	ActionSets
+		Run {
+			LEFT > Walk(-350), AirWalk(-500)
+			RIGHT > Walk(350), AirWalk(500)
+			SPACE > Jump(35000)
+			NONE > Walk(0, 3), AirWalk(0, 3)
+		}
+		Walk {
+			LEFT > Walk(-100), AirWalk(-50)
+			RIGHT > Walk(100), AirWalk(50)
+		}
+
+	Rules
+
+		VectorEval(Player, Velocity, 1, 0, >=) & Collision(Player, Question) > SpawnOnInstance(Item, Question), Kill(Question), SpawnOnInstance(Hit, Question)
+		ControllerEval(Player, UP) > Debug()
+		VectorEval(Player, Velocity, 1, 0, >=) & Collision(Player, MultiQuestion)
+			> SpawnOnInstance(Item, MultiQuestion), IncrementAttribute(MultiQuestion, hits, -1)
+
+		PropertyEval(MultiQuestion, hits, 0, =) > Kill(MultiQuestion), SpawnOnInstance(Hit, MultiQuestion)
+		#Collision(Item, Player) > Kill(Item), IncrementAttribute(Player, score, 1)
+		#StartCollision(Item, Player) > CycleAttribute(Mover, velocity)
+		#StartCollision(NPC2, Nothing) > MultiplyAttribute(NPC2, Velocity, -1), CycleAttribute(LightBox, color)

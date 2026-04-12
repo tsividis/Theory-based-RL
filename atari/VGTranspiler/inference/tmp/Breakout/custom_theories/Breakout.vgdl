@@ -1,0 +1,19 @@
+Breakout : game_type=BasicGame gravity=(0, 0)
+	Classes
+		Blank:
+			body=Dynamic()
+			shape=Circle(10)
+			sprite=Circle(10)
+			color=ORANGE
+			mass=1
+			mask=15
+			elasticity=1.0
+
+	ActionSets
+
+		Blank {
+			LEFT > Move(0, 0)
+		}
+	Rules
+		Collision(12, -2) > Kill(12)
+		Collision(12, -2) > LossOfLife(12)

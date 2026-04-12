@@ -1,0 +1,1 @@
+agent_type,subject_ID,modelrun_ID,condition,exploration_burn_ins,game_name,level_number,timestep,cumulative_timestep,entropy,score,level_max_score,cumulative_max_score,sparse_score,level_accumulated_score,episode_end,win,cumulative_wins,planner_settings,planner_nodes,cumulative_planner_nodes

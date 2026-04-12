@@ -1,0 +1,69 @@
+Okay : game_type=BasicGame gravity=(0, 0) eos=(1000, 1000)
+	Classes
+		Player : shape=Square(40) 
+				 sprite=Image(avatar)
+				 controller=Keyboard()
+				 actionset=Propel()
+				 body=Dynamic()
+				 color=WHITE
+				 mass=10
+				 drag=10
+				 angdamping=0.95
+				 mask=2
+		Bullet : shape=Circle(5)
+				 sprite=Circle(5)
+				 body=Dynamic()
+				 color=RED
+				 mass=1
+				 mask=4
+				 elasticity=1
+
+		Shape :
+			body=Kinematic()
+			mask=15
+			color=WHITE
+			elasticity=1
+		{
+			Square :
+				shape=Square(60)
+				sprite=Square(60)
+		}
+
+		Static :
+			body=Kinematic()
+			mask=15
+			color=GREEN
+			elasticity=1
+		{
+			Rect :
+				shape=Rect(30, 360)
+				sprite=Rect(30, 360)
+		}
+
+
+	ActionSets
+		Propel {
+			LEFT  > ApplyTorque(0.2) 
+			RIGHT > ApplyTorque(-0.2)
+			UP    > ApplyImpulse(30, 0)
+			DOWN  > ApplyImpulse(-30, 0)
+			SPACE >+ PlaceObjectAccordingToOrientation(Bullet)
+		}
+
+		PropelNoShoot {
+			LEFT  > ApplyTorque(0.2) 
+			RIGHT > ApplyTorque(-0.2)
+			UP    > ApplyImpulse(30, 0)
+			DOWN  > ApplyImpulse(-30, 0)
+		}
+
+	Rules
+		InstanceCount(Bullet, 1, =) > SwapActionSet(Player, PropelNoShoot)
+        InstanceCount(Bullet, 0, =) > SwapActionSet(Player, Propel)
+
+		EndCollision(Bullet, Shape) > Kill(Shape)
+
+		EOS(Bullet) > LoseGame()
+		PropertyEval(Bullet, age, 1, <=) > ApplyImpulse(Bullet, (500, 0))
+
+		InstanceCount(Shape, 0, =) > WinGame()

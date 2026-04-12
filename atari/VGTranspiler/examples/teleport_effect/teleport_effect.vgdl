@@ -1,0 +1,47 @@
+Ball : game_type=BasicGame gravity=(0, 0)
+    Classes
+        GridMover2 : body=Dynamic()
+        {
+
+            BallUp    : shape=Square(40)
+                     sprite=Square(40)
+                     actionset=GridWalk()
+                     controller=Walker(UP) 
+                     color=ORANGE
+                     mass=1
+                     mask=7 # (0b01)
+
+            BallLeft    : shape=Square(40)
+                     sprite=Square(40)
+                     actionset=GridWalk()
+                     controller=Walker(RIGHT) 
+                     color=ORANGE
+                     mass=60 
+                     mask=4 # (0b01)
+
+        }
+        Barrier: color=WHITE 
+              shape=Rect(40, 40) 
+              sprite=Rect(40, 40)
+              body=Static()
+              mask=7
+
+    ActionSets
+        GridWalk {
+            LEFT > Move(-500,0)
+            RIGHT > Move(500,0)
+            UP > Move(0,500)
+            DOWN > Move(0,-500)
+            NONE > Move(0,0)
+        }
+
+    Rules
+        AlwaysTrue() > Freeze(GridMover2, 1)
+        AlwaysTrue() > Debug(BallUp)
+        #LastMoveWasGrid(GridMover) > Freeze(GridMover, 40)
+        #LastMoveWasGrid(GridMover2) > Freeze(GridMover2, 1)
+
+        #Adjacent(Barrier, BallUp, 40) > ReverseDirection(BallUp)
+        #Adjacent(Barrier, BallLeft, 40) > ReverseDirection(BallLeft)
+
+        Adjacent(Barrier, BallUp, 39) > VerticalTeleport(BallUp, 40)

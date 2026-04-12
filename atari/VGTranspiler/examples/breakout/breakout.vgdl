@@ -1,0 +1,95 @@
+ChainReaction: game_type=BasicGame gravity=(0, 0)
+
+	Classes
+		Projectiles:
+			body=Dynamic()
+		{
+			Ball:
+				# controller=Keyboard()
+				controller=Timer(1)
+				# actionset=Drop()
+				shape=Circle(10)
+				sprite=Circle(10)
+				color=ORANGE
+				mass=1
+				mask=15
+				elasticity=1.0
+				maxvelocity=565.685
+		}
+		Characters:
+			body=Dynamic()
+		{
+			Player:
+				shape=Rect(120,20)
+				sprite=Rect(120,20)
+				actionset=Move()
+				controller=Keyboard()
+				# controller=EMPAgent()#IWAgent()
+				color=BLUE
+				score=RESOURCE(0, 100, 0)
+				mass=60
+				mask=15
+				elasticity=1
+		}
+
+		Inanimates:
+			body=Static()
+		{
+			Block:
+				shape=Square(40)
+				sprite=Square(40)
+				color=YELLOW
+				mask=15
+				elasticity=1
+		  	Barrier:
+		  		color=WHITE
+				shape=Rect(40, 40)
+				sprite=Rect(40, 40)
+				mask=15
+				elasticity=1
+
+			BottomBarrier:
+				color=GREY
+				shape=Rect(680, 20)
+				sprite=Rect(680, 20)
+				mask=15
+				elasticity=0
+
+			VerticalWall:
+				color=LIGHTGRAY
+				shape=Rect(40, 820)
+				sprite=Rect(40, 820)
+				mask=15
+				elasticity=1
+
+			HorizontalWall:
+				color=WHITE
+				shape=Rect(680, 20)
+				sprite=Rect(680, 20)
+				mask=15
+				elasticity=1
+			Poison:
+				color=PINK
+				shape=Rect(40,40)
+				sprite=Rect(40,40)
+				mask=15
+				elasticity=1
+		}
+
+	ActionSets
+		Move {
+			LEFT > ApplyImpulse(-10000, 0)
+			RIGHT > ApplyImpulse(10000, 0)
+			LEFT >+ SetVelocity(0, 0)
+			RIGHT >+ SetVelocity(0, 0)
+		}
+		Drop {
+			SPACE +> Move(-2000,-2000)
+		}
+
+	Rules
+		Collision(Block, Ball) > Kill(Block)
+		Collision(BottomBarrier, Ball) > LoseGame()
+		Collision(Player, VerticalWall) > SetAttribute(Player, velocity, (0,0))
+		Collision(Player, Poison) > Kill(Player), LoseGame()
+		InstanceCount(Block, 0, =) > WinGame()

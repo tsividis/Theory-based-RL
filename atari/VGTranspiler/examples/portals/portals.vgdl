@@ -1,0 +1,123 @@
+Agenttest: game_type=BasicGame gravity=(0, 0) grid=True
+    Classes
+        GridMover : body=Dynamic() grid=40
+        {
+            Player : shape=Square(40) 
+                     sprite=Square(40) 
+                     actionset=Grid()
+                     controller=Keyboard()
+                     color=BLUE
+                     score=RESOURCE(0, 100, 0)
+                     mass=60
+                     mask=8
+            Random1    : shape=Square(40)
+                     sprite=Square(40)
+                     actionset=Grid()
+                     controller=Random() 
+                     color=ORANGE
+                     body=Kinematic()
+                     mass=60
+                     mask=2 # (0b01)
+        }
+        GridMover2 : body=Dynamic() grid=1
+        {
+            Bullet1    : shape=Square(40)
+                     sprite=Square(40)
+                     actionset=BulletGrid()
+                     controller=Walker(RIGHT) 
+                     color=ORANGE
+                     body=Kinematic()
+                     mass=60
+                     mask=4
+            Bullet2    : shape=Square(40)
+                     sprite=Square(40)
+                     actionset=BulletGrid()
+                     controller=Walker(RIGHT) 
+                     color=ORANGE
+                     body=Kinematic()
+                     mass=60
+                     mask=4
+            Bullet3    : shape=Square(40)
+                     sprite=Square(40)
+                     actionset=BulletGrid()
+                     controller=Walker(DOWN) 
+                     color=ORANGE
+                     body=Kinematic()
+                     mass=60
+                     mask=4
+        }
+
+        Inanimates: grid=40
+        {
+            Barrier: color=WHITE 
+                shape=Square(40)
+                sprite=Square(40)
+                body=Static()
+                mask=15 # (0b11)
+            SBarrier: color=BLUE 
+                shape=Square(40)
+                sprite=Square(40)
+                body=Static()
+                mask=15 # (0b11)
+            Goal: color=GREEN
+                shape=Rect(40,40)
+                sprite=Rect(40,40)
+                body=Static()
+                mask=0 # (0b00)
+            Portal1: color=YELLOW
+                shape=Rect(40,40)
+                sprite=Rect(40,40)
+                body=Static()
+                mask=0 # (0b00)
+            PortalFinal: color=YELLOW2
+                shape=Rect(40,40)
+                sprite=Rect(40,40)
+                body=Static()
+                mask=0 # (0b00)
+            Trap: color=RED
+                shape=Rect(40,40)
+                sprite=Rect(40,40)
+                body=Static()
+                mask=0 # (0b00)
+            Nothing1: color=GREY
+                shape=Rect(40,40)
+                sprite=Rect(40,40)
+                body=Static()
+                mask=0 # (0b00)
+            NothingFinal: color=PINK
+                shape=Rect(40,40)
+                sprite=Rect(40,40)
+                body=Static()
+                mask=0 # (0b00)
+        }
+
+    ActionSets
+        Grid {
+            LEFT +> GridMove(-40,0)
+            RIGHT +> GridMove(40,0)
+            UP +> GridMove(0,40)
+            DOWN +> GridMove(0,-40)
+            NONE +> GridMove(0,0)
+        }
+        BulletGrid {
+            LEFT +> GridMove(-5,0)
+            RIGHT +> GridMove(5,0)
+            UP +> GridMove(0,5)
+            DOWN +> GridMove(0,-5)
+            NONE +> GridMove(0,0)
+        }
+
+    Rules
+
+        GridOverlap(Player, Goal) > IncrementAttribute(Player, score, 1), QuitGame()
+        GridOverlap(Player, Trap) > Kill(Player), QuitGame()
+        GridOverlap(Player, Portal1) > Teleport(Player, Nothing1)
+        GridOverlap(Player, PortalFinal) > Teleport(Player, NothingFinal)
+        GridOverlap(Player, Bullet1) > Kill(Player), QuitGame()
+        GridOverlap(Player, Bullet2) > Kill(Player), QuitGame()
+        GridOverlap(Player, Bullet3) > Kill(Player), QuitGame()
+        GridOverlap(Player, Random1) > Kill(Player), QuitGame()
+
+        GridAdjacent(Bullet1, Barrier, HORIZONTAL) > ReverseDirection(Bullet1)
+        GridAdjacent(Bullet2, Barrier, HORIZONTAL) > ReverseDirection(Bullet2)
+        GridAdjacent(Bullet3, Barrier, VERTICAL) > ReverseDirection(Bullet3)

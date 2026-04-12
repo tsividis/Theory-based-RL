@@ -1,0 +1,50 @@
+H20 : game_type=BasicGame gravity=(0, -1000)
+
+	Classes
+		# Player
+		C1 : body=DYNAMIC()
+			 shape=RECT(20, 40)
+			 color=(0, 0, 1)
+
+		# Floor
+		C2 : body=STATIC()
+			 shape=RECT(800, 30)
+			 color=(1, 1, 1)
+
+		# Platform
+	    C3 : body=KINEMATIC()
+	    	 shape=RECT(200, 10)
+	    	 gravity=(0, 0)
+	    	 color=(.7, .7, .7)
+
+	    # Goal
+	    C4 : body=STATIC()
+	         shape=RECT(30, 50)
+	         color=(1, .84, 0)
+
+	    # Baddy
+	    C5 : body=KINEMATIC()
+	    	 shape=SQUARE(10)
+	    	 color=(1, 0, 0)
+
+	    # WarpEntrance
+	    C6 : body=STATIC()
+	    	 shape=SQUARE(20)
+	    	 color=(0, 1, 1)
+
+	    # WarpExit
+	   	C7 : body=STATIC()
+	   		 shape=SQUARE(20)
+	   		 color=(1, .55, 0)
+
+	   	# PowerUp
+	   	C8 : body=STATIC()
+	   		 shape=CIRCLE(5)
+	   		 color=(0, 1, 0)
+
+	   	C9 : body=STATIC()
+	   		 shape=CIRCLE(5)
+	   		 color=(1, 1, 0)
+
+	Rules
+		Distance(C5, C6, 10, <) > Teleport(C5, C7)

@@ -1,0 +1,49 @@
+H16 : game_type=BasicGame
+	
+	Classes
+		# Paddle
+		C1 : body=KINEMATIC()
+				 shape=RECT(80, 10) 
+		 		 color=BLUE
+		 		 elasticity=1
+
+		# Ball
+		C2 : body=DYNAMIC()
+			   shape=SQUARE(10)
+			   color=GOLD
+			   elasticity=1
+
+		# Barrier
+		C3 : body=STATIC()
+		     shape=RECT(750, 5)
+			 color=ORANGE
+			 mask=0
+
+		# Item
+		C4 : body=STATIC()
+			   shape=SQUARE(10)
+			   color=YELLOW
+			   velocity=(0, -100)
+
+		# Wall
+		C5 : body=DYNAMIC()
+			  shape=RECT(750, 50) 
+			  color=WHITE
+			  elasticity=1
+
+		# Brick Item
+		C6 : body=STATIC()
+				shape=RECT(80, 20)
+				color=GREEN
+				elasticity=1
+
+		# Brick Regular
+		C7 : body=STATIC()
+			 color=RED
+			 shape=RECT(80, 20)
+			 elasticity=1
+	
+	Rules
+		Collision(C2, C6) > Kill(C6), SpawnOnInstance(C4, C6)
+		Collision(C2, C7) > Kill(C7)
+		Collision(C2, C4) > Kill(C4)

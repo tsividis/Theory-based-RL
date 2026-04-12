@@ -1,0 +1,64 @@
+TestGame : game_type=BasicGame gravity=(0, 0)
+	
+	Classes
+		GridMover : body=Dynamic(){
+
+			Player :controller=Keyboard() 
+					color=GREEN
+					mask=15
+					shape=Square(40) 
+					sprite=Square(40)
+		 			actionset=Disc()
+		 			mass=60 
+		 			inv=INVENTORY(key)
+
+			Button1:
+					#controller=Random()
+					shape=Square(40) 
+					sprite=Square(40)
+		 			mass=10 
+					color=RED
+					mask=15
+					actionset=Disc()
+
+			Button2:
+					#controller=Random()
+					shape=Square(40) 
+					sprite=Square(40)
+		 			mass=10 
+					color=BLUE
+					mask=15
+					score=RESOURCE(0,101,1)
+					actionset=Disc()
+		}
+
+		Barrier:color=WHITE 
+			  	shape=Rect(40, 40) 
+			  	sprite=Rect(40, 40)
+			  	body=Static()
+			  	mask=15
+
+	Groups
+		WhiteThings : color=WHITE
+	
+	ActionSets
+		Disc {
+			LEFT +> GridMove(-40, 0)
+			RIGHT +> GridMove(40, 0)
+			UP +> GridMove(0, 40)
+			DOWN +> GridMove(0, -40)
+			NONE +> GridMove(0,0)
+		}
+		Cont {
+			LEFT +> GridMove(-120, 0)
+			RIGHT +> GridMove(120, 0)
+			UP +> GridMove(0, 120)
+			DOWN +> GridMove(0, -120)
+			NONE +> GridMove(0,0)
+		}
+
+	Rules
+		AlwaysTrue() > Freeze(GridMover, 40)
+		Distance(Player, Button1, 100, <) > Kill(Button1)
+		TimeOut() > Debug(), QuitGame()
+

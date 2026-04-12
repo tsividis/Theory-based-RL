@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -ex
+
+#############################
+#                           #
+#   EMPA DEMO: Atari games  #
+#       (edit here)         #
+#                           #
+#############################
+env="atari"
+atari_game_name="Pong" # "Breakout" # "Carnival"  # "Freeway" # "Spaceinvaders"
+make_movie=True
+
+
+#############################
+#                           #
+#           Main            #
+#                           #
+#############################
+
+if [ $env == "atari" ]; then
+    echo "Running Atari "
+    bash atari.sh "$atari_game_name" "$make_movie"
+
+else
+    echo "Environment not valid"
+fi

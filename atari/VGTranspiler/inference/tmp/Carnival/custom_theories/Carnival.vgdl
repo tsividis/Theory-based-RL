@@ -1,0 +1,61 @@
+Carnival : game_type=BasicGame gravity=(0, 0)
+	Classes
+		Bullet : body = Dynamic()
+				shape=Rect(1, 5)
+				sprite=Rect(1, 5)
+				actionset=BulletMove()
+				controller=Walker(UP)
+				color=GREEN
+				mass=1
+				mask=15
+	ActionSets
+		BulletMove {
+			UP +> SetVelocity(0, 475)
+			DOWN +> SetVelocity(0,-475)
+		}
+		Blank {
+			LEFT > Move(0, 0)
+		}
+	Rules
+		# # Bullets type 10 kill aliens
+		# Collision(10, 0) > Kill(0)
+		# Collision(10, 3) > Kill(3)
+		# Collision(10, 4) > Kill(4)
+		# Collision(10, 5) > Kill(5)
+
+		# # Bullet collisions result in bullet destruction
+		# Collision(10, 0) > Kill(10)
+		# Collision(10, 3) > Kill(10)
+		# Collision(10, 4) > Kill(10)
+		# Collision(10, 5) > Kill(10)
+
+		# # Bullets type 12 kill aliens
+		# Collision(12, 0) > Kill(0)
+		# Collision(12, 3) > Kill(3)
+		# Collision(12, 4) > Kill(4)
+		# Collision(12, 5) > Kill(5)
+
+		# # Bullet collisions result in bullet destruction
+		# Collision(12, 0) > Kill(12)
+		# Collision(12, 3) > Kill(12)
+		# Collision(12, 4) > Kill(12)
+		# Collision(12, 5) > Kill(12)
+
+		# # Bullets type 10 kill aliens
+		Collision(Bullet, 0) > Kill(0)
+		Collision(Bullet, 3) > Kill(3)
+		Collision(Bullet, 4) > Kill(4)
+		Collision(Bullet, 5) > Kill(5)
+		Collision(Bullet, 13) > Kill(13)
+
+		# Bullet collisions result in bullet destruction
+		Collision(Bullet, 0) > Kill(Bullet)
+		Collision(Bullet, 3) > Kill(Bullet)
+		Collision(Bullet, 4) > Kill(Bullet)
+		Collision(Bullet, 5) > Kill(Bullet)
+		Collision(Bullet, -2) > Kill(Bullet)
+		Collision(Bullet, -1) > Kill(Bullet)
+		Collision(Bullet, 2) > Kill(Bullet)
+		Collision(Bullet, 8) > Kill(Bullet)
+		Collision(Bullet, 7) > Kill(Bullet)
+		Collision(Bullet, 13) > Kill(Bullet)

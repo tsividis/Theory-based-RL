@@ -1,0 +1,70 @@
+Montezuma : game_type=BasicGame gravity=(0, -5000)
+	Classes
+		Player : shape=Rect(20, 50) 
+				 sprite=Rect(20, 50)
+				 controller=Keyboard()
+				 actionset=Move()
+				 body=Dynamic()
+				 color=WHITE
+				 mass=10
+				 mask=2
+
+        Platform:
+				body=Static()
+				color=GREY
+				mask=2
+		{
+			TopPlatform:
+				shape=Rect(500, 10)
+				sprite=Rect(500, 10)
+			TopSidePlatform:
+				shape=Rect(150, 10)
+				sprite=Rect(150, 10)
+			BottomPlatform:
+				shape=Rect(700, 10)
+				sprite=Rect(700, 10)
+		}
+
+		Ladder:
+			body=Static()
+			color=ORANGE
+			mask=0
+			shape=Rect(50, 160)
+			sprite=Rect(50, 160)
+		InLadder:
+			body=Static()
+			color=ORANGE
+			mask=2
+			shape=Rect(50, 160)
+			sprite=Rect(50, 160)
+			# controller=Walker(UP, 60)
+			# actionset=Die()
+
+
+
+	ActionSets
+		Move {
+			LEFT > Move(-300, 0)
+			RIGHT > Move(300, 0)
+			LEFT >+ SetVelocity(0, 0)
+			RIGHT >+ SetVelocity(0, 0)
+			SPACE +> ApplyImpulse(0, 10000)
+		}
+		MoveLadderBase {
+			LEFT > Move(-300, 0)
+			RIGHT > Move(300, 0)
+			LEFT >+ SetVelocity(0, 0)
+			RIGHT >+ SetVelocity(0, 0)
+			UP > ApplyImpulse(0, 100)
+			UP >+ SetVelocity(0, 0)
+			DOWN > ApplyImpulse(0, -100)
+			DOWN >+ SetVelocity(0, 0)
+		}
+		Die {
+			UP > Kill()
+		}
+
+	Rules
+		Collision(Player, Ladder) > SetAttribute(Player, gravity, (0, 0)), SwapActionSet(Player, MoveLadderBase)
+		EndCollision(Player, Ladder) > SetAttribute(Player, gravity, (0, -5000)), SwapActionSet(Player, Move), Spawn(InLadder, Ladder)
+		Collision(Player, InLadder) > Kill(InLadder)

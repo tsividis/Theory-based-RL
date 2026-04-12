@@ -1,0 +1,82 @@
+TestGame: game_type = BasicGame gravity = (0, -1000)
+
+    Classes
+        Player: shape = Square(20)
+            body = Dynamic()
+            actionset = RunJump()
+            color = BLUE
+            controller = Walker()
+            friction = 1
+            mass = 10
+
+        Block: shape = Square(20)
+
+            {
+                StaticBlock: body = Static() mask = 0
+                {
+                    KillBlock: color = GOLD
+                    CreateBlock: color = RED
+                    PortalEnter: color = YELLOW
+                    PortalExit: color = ORANGE
+
+                    ColorBlock: color = GREEN
+
+                    # You can also just make up colors.
+                    SpawnTrigger: color = FUCHSIA
+                    SpawnPoint: color = LIGHTGREY
+
+                    KillCondition: color = GREY
+
+
+
+                }
+                DynamicBlock: body = Dynamic() friction = 1 mass = 1
+                {
+                    SpawnBlock: color = BROWN
+                    CloneBlock: color = CYAN
+                    AdjacentBlock: color = REDBROWN
+                }
+            }
+
+        Wall: shape = Rect(800, 20)
+            body = Static()
+            color = White
+            friction = 1
+
+    Groups
+        BlueThings: color = BLUE
+
+    ActionSets
+        Basic {
+            LEFT > Move(-1, 0)
+            RIGHT > Move(1, 0)
+            UP > Move(0, 1)
+            DOWN > Move(0, -1)
+            # NONE > Move(0, 0)
+        }
+
+        RunJump {
+            LEFT > Walk(-.5), AirWalk(-.25)
+            RIGHT > Walk(.5), AirWalk(.25)
+            SPACE > Jump(6)
+        }
+
+    Rules
+        Collision(Player, KillBlock) > Kill(BlueThings)
+        Collision(Player, CreateBlock) > SpawnAtLocation(
+            KillBlock, ((0, 0), (0, 0)), 0), Kill(CreateBlock)
+        Collision(Player, PortalEnter) > Teleport(Player, PortalExit)
+
+        VectorEval(Player, Velocity, 1, 0, <) & Collision(Player, KillCondition) > Kill(KillCondition)
+        VectorEval(Player, Velocity, 1, 0, >=) & Collision(Player, KillCondition) > Kill(Player)
+
+        Collision(SpawnBlock, CloneBlock) > Clone(CloneBlock), Kill(SpawnBlock)
+
+        Collision(Player, SpawnTrigger) > SpawnOnInstance(
+            SpawnBlock, SpawnPoint), Kill(SpawnTrigger)
+
+        Collision(Player, ColorBlock) > SetAttribute(
+            ColorBlock, color, FUCHSIA)
+
+        Adjacent(Player, AdjacentBlock, 50) > Teleport(
+            AdjacentBlock, PortalExit)

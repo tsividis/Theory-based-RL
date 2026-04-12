@@ -1,0 +1,66 @@
+TopDown : game_type=BasicGame
+	Classes
+		Paddle : body=KINEMATIC()
+				 shape=RECT(80, 10) 
+		 		 actionset=LeftRight()
+		 		 color=BLUE
+		 		 controller=KEYBOARD()
+		 		 elasticity=1
+		 		 mask=3
+		 		 score=RESOURCE(0, 10, 0)
+
+		Ball : body=DYNAMIC()
+			   shape=SQUARE(10)
+			   color=GOLD
+			   elasticity=1
+			   mass=5
+			   mask=1
+
+		Barrier : body=STATIC()
+				  shape=RECT(750, 5)
+				  color=ORANGE
+				  mask=2
+
+		Item : body=KINEMATIC()
+			   shape=SQUARE(10)
+			   color=YELLOW
+			   velocity=(0, -100)
+			   mask=0
+
+
+		Wall: body=STATIC()
+			  shape=RECT(750, 50) 
+			  elasticity=1
+			  color=WHITE
+			  mask=3
+
+		Brick : body=STATIC()
+				shape=RECT(80, 20)
+				elasticity=1
+				mask=3
+				{
+					ItemBrick : color=GREEN
+					RegularBrick : color=RED
+				}
+	
+	ActionSets
+		Movement {
+			LEFT  > Move(-1, 0)
+			RIGHT > Move(1, 0)
+			UP    > Move(0, 1)
+			DOWN  > Move(0, -1)
+			NONE  > Move(0, 0)
+		}
+
+		LeftRight {
+			LEFT > Set(velocity, (-1, 0))
+			RIGHT > Set(velocity, (1, 0))
+			NONE > Set(velocity, (0, 0))
+		}
+
+
+	Rules
+		Collision(Ball, Brick) > Kill(Brick)
+		Collision(Ball, ItemBrick) > SpawnOnInstance(Item, ItemBrick)
+		Collision(Paddle, Item) > Kill(Item), IncrementAttribute(Paddle, score, 1)
+		PropertyEval(Paddle, score, 10, =) > WinGame()
